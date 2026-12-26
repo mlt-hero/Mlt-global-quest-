@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08162c">
+<title>MLT Global Quest | Medical Microbiology Master Module 1</title>
+<style>
+:root{--bg:#071326;--panel:#10243f;--panel2:#142d4d;--text:#edf5ff;--muted:#afc1d8;--cyan:#53dff0;--violet:#b69cff;--green:#66e3b3;--gold:#ffd477;--pink:#ff9dc8;--line:#2d4b6d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 8% 0%,#1c3a65 0,transparent 34%),radial-gradient(circle at 95% 35%,#30265d66 0,transparent 30%),linear-gradient(145deg,#071326,#0a1930 62%,#111d3a);color:var(--text);font:16px/1.68 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:36px 18px 30px;text-align:center;background:linear-gradient(120deg,#12365cbb,#3a2b70aa);border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);font-size:.76rem;letter-spacing:.18em;font-weight:900;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.08;margin:12px 0}header p{max-width:800px;margin:12px auto;color:#d5e4f7}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}.chip{padding:6px 12px;border:1px solid #52779a;border-radius:999px;color:#e2faff;background:#102a49;font-size:.8rem}
+.wrap{max-width:1050px;margin:auto;padding:20px 15px 64px}.layout{display:grid;grid-template-columns:1fr;gap:15px}.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 12px;position:sticky;top:0;background:#08162ceF;z-index:4}.nav a{white-space:nowrap;text-decoration:none;color:#dffaff;background:#132c49;border:1px solid var(--line);padding:7px 11px;border-radius:99px;font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:16px 0}.card,.section{background:linear-gradient(145deg,#142d4b,#0c2039);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 30px #0003}.card .icon{font-size:1.9rem}.card h3{margin:5px 0;color:#e1faff}.muted{color:var(--muted)}
+h2{font-size:1.42rem;margin:0 0 12px;color:#8deafa}h3{color:#c8eaff;margin:17px 0 7px}.section{margin:15px 0;scroll-margin-top:70px}.section p{margin:8px 0}
+.callout{border-left:4px solid var(--gold);background:#3b321e77;padding:12px 14px;border-radius:9px;margin:13px 0}.info{border-left:4px solid var(--cyan);background:#12334c88;padding:12px 14px;border-radius:9px;margin:13px 0}
+.tag{display:inline-block;color:#062033;background:var(--green);font-weight:900;padding:2px 9px;border-radius:99px;font-size:.72rem}.tag.purple{background:#c7b2ff}.tag.gold{background:#ffdc91}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}th,td{border:1px solid #355473;padding:9px 10px;text-align:left;vertical-align:top}th{background:#1b4265;color:#d8faff}td{background:#0d2037}
+ul,ol{padding-left:23px}li{margin:5px 0}.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}.flow span{background:#173b5d;border:1px solid #3d7395;padding:10px 12px;border-radius:12px;text-align:center;font-weight:750}.arrow{color:var(--cyan);font-size:1.25rem}
+.diagram{background:linear-gradient(135deg,#0c1d34,#142b49);border:1px solid #345777;border-radius:16px;padding:14px;margin:14px 0;text-align:center}.micro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.micro{border:1px solid #426487;background:#102945;border-radius:12px;padding:12px}.micro b{display:block;color:var(--cyan)}.micro small{color:var(--muted)}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap}.pill{padding:5px 10px;border-radius:99px;background:#1b3a5c;color:#d7f8ff;border:1px solid #416486;font-size:.82rem}
+details{border:1px solid #34516f;border-radius:12px;margin:9px 0;background:#0d2038}summary{cursor:pointer;padding:11px 13px;font-weight:750;color:#c9f6ff}details .inside{padding:0 13px 13px;color:#d6e4f5}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid #426384;border-radius:12px;background:#102946;color:var(--text);font-size:1rem;cursor:pointer}.quiz button:hover{border-color:var(--cyan);background:#173858}.feedback{min-height:28px;margin-top:10px;color:var(--green);font-weight:750}
+.progress{height:9px;background:#263c57;border-radius:99px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s}
+.checklist label{display:flex;gap:9px;align-items:flex-start;margin:9px 0;color:#dceafa}.checklist input{margin-top:6px;accent-color:#53dff0}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:.84rem}
+@media(min-width:800px){.layout{grid-template-columns:1fr}.section{padding:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">MLT Global Quest · Core Laboratory Sciences</div>
+ <h1>🦠 Medical Microbiology</h1>
+ <p><strong>Master Module 1 — Foundations, Microbial World & Diagnostic Laboratory Principles</strong><br>Zero se advanced tak structured learning: concepts, morphology, specimen quality, microscopy, diagnostic methods, biosafety, interpretation and quality systems.</p>
+ <div class="chips"><span class="chip">BMLT + MMLT</span><span class="chip">Theory + Practical Concepts</span><span class="chip">Hinglish</span><span class="chip">Module 01</span><span class="chip">Interactive Revision</span></div>
+</header>
+<main class="wrap">
+ <nav class="nav">
+  <a href="#outcomes">Outcomes</a><a href="#intro">Basics</a><a href="#classification">Classification</a><a href="#morphology">Morphology</a><a href="#stains">Stains</a><a href="#specimen">Specimens</a><a href="#diagnosis">Diagnosis</a><a href="#safety">Biosafety</a><a href="#quality">Quality</a><a href="#quiz">MCQs</a>
+ </nav>
+
+ <div class="grid" id="outcomes">
+  <article class="card"><div class="icon">🎯</div><h3>Learning outcomes</h3><p class="muted">Microorganisms, classification, cell structures, morphology and diagnostic logic ko samajhna.</p></article>
+  <article class="card"><div class="icon">🔬</div><h3>Microscopy & stains</h3><p class="muted">Microscope principles, Gram stain interpretation and acid-fast staining ka conceptual base.</p></article>
+  <article class="card"><div class="icon">🧫</div><h3>Specimen quality</h3><p class="muted">Right patient, right specimen, correct container, transport and rejection criteria.</p></article>
+  <article class="card"><div class="icon">🛡️</div><h3>Safe diagnostics</h3><p class="muted">Risk assessment, containment, PPE, exposure response and quality assurance.</p></article>
+ </div>
+
+ <section class="section" id="intro">
+  <h2>1. Medical Microbiology kya hai?</h2>
+  <p>Medical Microbiology microorganisms aur infectious agents ka scientific study hai, especially unka human health ke saath relationship. Diagnostic microbiology ka kaam suitable patient specimen se clinically relevant organism ya uske components/evidence ko detect karna, identify karna aur result ko clinical context mein report karna hai.</p>
+  <div class="callout"><strong>Golden principle:</strong> Microorganism detect hona hamesha active infection ka proof nahi hota. Colonisation, contamination aur true infection ko specimen site, symptoms, microscopy, quantity/quality of growth, repeat findings aur clinical details ke saath interpret kiya jaata hai.</div>
+  <h3>Major branches</h3>
+  <div class="pillrow"><span class="pill">Bacteriology</span><span class="pill">Virology</span><span class="pill">Mycology</span><span class="pill">Parasitology</span><span class="pill">Immunology</span><span class="pill">Molecular diagnostics</span><span class="pill">Antimicrobial susceptibility</span></div>
+  <h3>Infection chain — conceptual model</h3>
+  <div class="flow"><span>Infectious agent</span><b class="arrow">→</b><span>Reservoir</span><b class="arrow">→</b><span>Exit route</span></div>
+  <div class="flow"><span>Transmission</span><b class="arrow">→</b><span>Entry route</span><b class="arrow">→</b><span>Susceptible host</span></div>
+  <p class="muted">Infection prevention ka goal chain ke kisi bhi link ko break karna hai: hand hygiene, safe practices, vaccination, environmental controls and appropriate isolation precautions.</p>
+ </section>
+
+ <section class="section" id="classification">
+  <h2>2. Microbial world: classification overview</h2>
+  <table><thead><tr><th>Group</th><th>Basic nature</th><th>Diagnostic evidence (examples)</th><th>Important note</th></tr></thead><tbody>
+   <tr><td>Bacteria</td><td>Prokaryotic cells; no membrane-bound nucleus</td><td>Microscopy, antigen, culture-based identification, molecular tests</td><td>Cell wall and morphology help classification.</td></tr>
+   <tr><td>Viruses</td><td>Acellular infectious agents; require host cells for replication</td><td>Antigen detection, nucleic-acid amplification, serology</td><td>Antibiotics do not treat viral infections.</td></tr>
+   <tr><td>Fungi</td><td>Eukaryotic yeasts, moulds and dimorphic forms</td><td>Microscopy, antigen, culture, molecular methods</td><td>Cell structure differs from bacteria.</td></tr>
+   <tr><td>Parasites</td><td>Protozoa and helminths; diverse life cycles</td><td>Microscopy, antigen, serology, molecular methods</td><td>Specimen and timing depend on suspected parasite.</td></tr>
+  </tbody></table>
+  <h3>Prokaryote vs eukaryote</h3>
+  <table><thead><tr><th>Feature</th><th>Prokaryotic cell (typical bacteria)</th><th>Eukaryotic cell (human cells, fungi, protozoa)</th></tr></thead><tbody>
+   <tr><td>Nucleus</td><td>No membrane-bound nucleus; DNA in nucleoid region</td><td>Membrane-bound nucleus</td></tr><tr><td>Organelles</td><td>No typical membrane-bound organelles</td><td>Membrane-bound organelles present</td></tr><tr><td>Ribosomes</td><td>70S (typical bacterial ribosomes)</td><td>80S cytoplasmic ribosomes (mitochondria have bacterial-like ribosomes)</td></tr><tr><td>Cell size</td><td>Usually smaller</td><td>Usually larger</td></tr>
+  </tbody></table>
+  <div class="info">Viruses are different from both: they are acellular and contain a DNA or RNA genome within a protein capsid; some also have a lipid envelope.</div>
+ </section>
+
+ <section class="section" id="morphology">
+  <h2>3. Bacterial morphology & arrangement</h2>
+  <p>Shape, size, arrangement and staining reaction are the first clues in direct microscopy. Morphology alone usually does not establish species identity.</p>
+  <div class="diagram">
+   <div class="micro-grid">
+    <div class="micro"><b>● Cocci</b><small>Round / spherical cells</small></div>
+    <div class="micro"><b>▰ Bacilli</b><small>Rod-shaped cells</small></div>
+    <div class="micro"><b>〰 Spirals</b><small>Curved or helical forms</small></div>
+    <div class="micro"><b>◖ Vibrios</b><small>Comma-shaped curved rods</small></div>
+   </div>
+   <p class="muted">Schematic symbols only — actual microscopic appearance varies with organism, preparation and microscope.</p>
+  </div>
+  <h3>Cocci arrangements</h3>
+  <div class="grid">
+   <article class="card"><h3>Diplococci</h3><p class="muted">Pairs of cocci.</p></article>
+   <article class="card"><h3>Chains</h3><p class="muted">Cocci arranged in chains.</p></article>
+   <article class="card"><h3>Clusters</h3><p class="muted">Irregular grape-like groups.</p></article>
+   <article class="card"><h3>Tetrads / packets</h3><p class="muted">Groups of four or cubical packets.</p></article>
+  </div>
+  <h3>Other useful descriptors</h3>
+  <ul><li><strong>Arrangement:</strong> single, pairs, chains, clusters, palisades or other patterns.</li><li><strong>Motility:</strong> may be assessed by validated laboratory methods; it is not reliably inferred from a static stained smear alone.</li><li><strong>Capsule:</strong> an external structure in some organisms; may contribute to immune evasion and virulence.</li><li><strong>Spores:</strong> specialised resistant structures formed by certain bacteria; not a reproductive structure in the usual bacterial life cycle.</li><li><strong>Cell wall:</strong> contributes to shape and staining behaviour; bacterial wall architecture is clinically important.</li></ul>
+  <div class="callout">Exam tip: Write morphology in a disciplined order — Gram reaction (if assessed), shape, arrangement and any special visible feature. Avoid naming a species from shape alone.</div>
+ </section>
+
+ <section class="section" id="stains">
+  <h2>4. Staining principles & microscopy</h2>
+  <h3>Gram stain: why do bacteria appear different?</h3>
+  <p>Gram staining separates many bacteria into Gram-positive and Gram-negative groups based on cell-envelope structure and their response to the staining/decolourisation process. It is a differential stain, not a complete identification test.</p>
+  <div class="grid">
+   <article class="card"><div class="icon">🟣</div><h3>Gram-positive</h3><p class="muted">Thick peptidoglycan layer; typically retains the primary stain and appears purple/violet in a properly performed Gram stain.</p></article>
+   <article class="card"><div class="icon">🔴</div><h3>Gram-negative</h3><p class="muted">Thin peptidoglycan plus outer membrane; typically takes the counterstain and appears pink/red.</p></article>
+  </div>
+  <h3>Other stain categories</h3>
+  <table><thead><tr><th>Stain / method</th><th>Broad purpose</th><th>Interpretation caution</th></tr></thead><tbody>
+   <tr><td>Acid-fast stain</td><td>Highlights organisms with waxy, mycolic-acid-rich cell walls</td><td>Positive result needs clinical and confirmatory correlation.</td></tr>
+   <tr><td>Negative staining / capsule demonstration</td><td>Can help visualise capsule-like halos in suitable preparations</td><td>Technique and artefacts affect appearance.</td></tr>
+   <tr><td>Endospore stain</td><td>Demonstrates bacterial endospores in appropriate preparations</td><td>Not a general-purpose organism identification test.</td></tr>
+   <tr><td>Wet mount / selected direct microscopy</td><td>May show cells, motility or elements in suitable specimens</td><td>Use validated SOPs and trained interpretation.</td></tr>
+  </tbody></table>
+  <h3>Microscope essentials</h3>
+  <ul><li><strong>Objective lens:</strong> provides primary magnification; oil immersion objectives are used only with the appropriate validated oil-immersion method.</li><li><strong>Eyepiece:</strong> further magnifies the image.</li><li><strong>Condenser and iris diaphragm:</strong> control illumination and contrast.</li><li><strong>Resolution:</strong> ability to distinguish two close points as separate; it is not the same as magnification.</li><li><strong>Quality:</strong> clean optics, correct illumination, suitable slide preparation and trained observation all matter.</li></ul>
+  <div class="info"><strong>Remember:</strong> Total magnification is commonly calculated as eyepiece magnification × objective magnification. Magnification does not compensate for poor resolution or poor specimen preparation.</div>
+ </section>
+
+ <section class="section" id="specimen">
+  <h2>5. Specimen collection, transport & rejection logic</h2>
+  <p>Diagnostic accuracy begins before the sample reaches the analyser or microbiology bench. The specimen must represent the suspected infection site and be collected using the laboratory's validated procedure.</p>
+  <table><thead><tr><th>Specimen category</th><th>Examples</th><th>Key quality considerations</th></tr></thead><tbody>
+   <tr><td>Blood</td><td>Blood culture specimens</td><td>Patient identification, aseptic collection, correct approved bottles, adequate volume as per SOP, prompt transport.</td></tr>
+   <tr><td>Urine</td><td>Urine for culture</td><td>Appropriate clean collection, correct container, avoid contamination, timely transport or approved preservation.</td></tr>
+   <tr><td>Respiratory</td><td>Sputum or other respiratory samples</td><td>Specimen should be from the intended site; saliva contamination may reduce diagnostic value.</td></tr>
+   <tr><td>Stool</td><td>Stool for enteric pathogen / parasite testing</td><td>Correct container, no contamination with urine or water, test-specific transport requirements.</td></tr>
+   <tr><td>Swabs / fluids / tissue</td><td>Wound, sterile-site fluid, tissue</td><td>Use appropriate specimen type and container; tissue or aspirate may be preferred to a superficial swab for some clinical questions.</td></tr>
+  </tbody></table>
+  <h3>Pre-analytical checklist</h3>
+  <ol><li>Confirm at least the required patient identifiers and match them to the request.</li><li>Check specimen source, collection date/time and requested investigation.</li><li>Check container, integrity, volume and any test-specific requirements.</li><li>Assess transport time, temperature and preservation requirements from the current SOP.</li><li>Document quality concerns and follow the laboratory's acceptance/rejection policy.</li></ol>
+  <div class="callout"><strong>Possible reasons for rejection / recollection:</strong> unlabelled or mismatched specimen, leaking container, wrong container, unsuitable specimen, compromised integrity or unacceptable transport conditions. The final decision must follow local policy and clinical escalation rules.</div>
+  <p class="muted">Never make up a universal transport time or temperature: requirements differ by specimen and test. Use current validated laboratory SOPs.</p>
+ </section>
+
+ <section class="section" id="diagnosis">
+  <h2>6. Diagnostic approaches: how a lab builds evidence</h2>
+  <div class="flow"><span>Clinical question</span><b class="arrow">→</b><span>Right specimen</span><b class="arrow">→</b><span>Suitable test</span><b class="arrow">→</b><span>Interpretation</span></div>
+  <table><thead><tr><th>Approach</th><th>What it detects / assesses</th><th>Strength</th><th>Limitations</th></tr></thead><tbody>
+   <tr><td>Direct microscopy</td><td>Organisms, cells or characteristic structures</td><td>Can provide rapid preliminary clues</td><td>Sensitivity and specificity vary; observer and specimen dependent.</td></tr>
+   <tr><td>Antigen detection</td><td>Specific microbial components</td><td>May provide relatively rapid evidence</td><td>Performance depends on target, timing and assay.</td></tr>
+   <tr><td>Antibody / serology</td><td>Host immune response</td><td>Can help assess exposure or immune response</td><td>May not distinguish current from past infection without context.</td></tr>
+   <tr><td>Nucleic-acid tests</td><td>Target DNA or RNA</td><td>High analytical sensitivity for selected targets</td><td>Detection does not always prove viable organism or active disease.</td></tr>
+   <tr><td>Culture-based methods</td><td>Viable organisms under validated laboratory conditions</td><td>Can support identification and susceptibility testing</td><td>May take time; prior treatment and specimen quality affect yield.</td></tr>
+   <tr><td>Antimicrobial susceptibility testing</td><td>In-vitro response to selected antimicrobial agents</td><td>Supports evidence-based treatment decisions</td><td>Interpret using current recognised standards, organism and test-specific criteria.</td></tr>
+  </tbody></table>
+  <h3>Culture and identification — safe conceptual overview</h3>
+  <p>Culture-based diagnosis is a controlled, quality-managed laboratory process performed only by trained personnel in appropriately equipped facilities under approved SOPs and biosafety controls. At a high level, the workflow includes specimen assessment, validated processing, observation of growth characteristics, identification using approved methods, and susceptibility testing when indicated.</p>
+  <div class="info">This learning page intentionally teaches the principles and interpretation rather than giving organism-propagation recipes, incubation settings or step-by-step pathogen handling instructions. In practice, follow your institution's approved SOP, biosafety risk assessment and supervisor direction.</div>
+  <h3>Colonisation vs contamination vs infection</h3>
+  <table><thead><tr><th>Term</th><th>Meaning</th><th>Interpretive clue</th></tr></thead><tbody>
+   <tr><td>Colonisation</td><td>Organism present at a body site without tissue invasion or symptoms attributable to it</td><td>Clinical context and site-specific guidance matter.</td></tr>
+   <tr><td>Contamination</td><td>Organism introduced into specimen during collection, handling or processing</td><td>Collection quality, organism pattern and repeat results may help.</td></tr>
+   <tr><td>Infection</td><td>Microorganism causes host response / disease in the relevant context</td><td>Symptoms, signs, specimen, lab findings and clinician assessment are integrated.</td></tr>
+  </tbody></table>
+ </section>
+
+ <section class="section" id="safety">
+  <h2>7. Biosafety & infection prevention</h2>
+  <p>Biosafety means practices and controls that prevent accidental exposure or release of biological material. The correct precautions depend on the risk assessment, specimen, procedure, facility and applicable rules.</p>
+  <div class="grid">
+   <article class="card"><div class="icon">🧤</div><h3>PPE</h3><p class="muted">Use task-appropriate gloves, coat/gown and eye/face protection as required by risk assessment and SOP.</p></article>
+   <article class="card"><div class="icon">🧼</div><h3>Hand hygiene</h3><p class="muted">Perform at the indicated moments, including after glove removal and before leaving work areas.</p></article>
+   <article class="card"><div class="icon">🧴</div><h3>Decontamination</h3><p class="muted">Use approved disinfectants and contact conditions specified by institutional SOP.</p></article>
+   <article class="card"><div class="icon">🗑️</div><h3>Waste safety</h3><p class="muted">Segregate biomedical waste and sharps in designated containers under local regulations.</p></article>
+  </div>
+  <h3>Core safe-work rules</h3>
+  <ul><li>Do not eat, drink, apply cosmetics or store food in laboratory work areas.</li><li>Never mouth-pipette; use appropriate mechanical pipetting devices.</li><li>Minimise splashes and aerosols; use certified containment equipment when the risk assessment and SOP require it.</li><li>Keep work surfaces organised and decontaminate according to approved procedure.</li><li>Report spills, exposure incidents, equipment failures and unsafe conditions promptly.</li><li>Know the local emergency contacts, exposure response procedure and incident documentation process.</li></ul>
+  <div class="callout"><strong>Exposure incident:</strong> Stop the task safely, follow the institution's immediate first-aid and exposure-response protocol, notify the supervisor/occupational health contact promptly and document the incident. Do not improvise or delay reporting.</div>
+  <p class="muted">Biosafety levels are facility and activity risk-management frameworks, not a simple label assigned to every organism in isolation. Work must be authorised and matched to the risk assessment.</p>
+ </section>
+
+ <section class="section" id="quality">
+  <h2>8. Quality management in microbiology</h2>
+  <p>Quality means that the reported result is accurate enough for its intended clinical use, timely, traceable and produced through a controlled process.</p>
+  <table><thead><tr><th>Quality element</th><th>What it means in practice</th></tr></thead><tbody>
+   <tr><td>Document control</td><td>Current approved SOPs, forms, versions and records.</td></tr>
+   <tr><td>Equipment management</td><td>Maintenance, calibration/verification where applicable, performance checks and service records.</td></tr>
+   <tr><td>Reagent / media control</td><td>Approved source, lot traceability, expiry, storage and performance checks as specified by SOP.</td></tr>
+   <tr><td>Internal quality control</td><td>Routine controls appropriate to the method; review before releasing affected results.</td></tr>
+   <tr><td>External quality assessment</td><td>Independent comparison / proficiency assessment to evaluate laboratory performance.</td></tr>
+   <tr><td>Nonconformity & corrective action</td><td>Document issue, assess impact, investigate cause, take action and verify effectiveness.</td></tr>
+   <tr><td>Competency</td><td>Training, observed practice, competency assessment and continuing education.</td></tr>
+  </tbody></table>
+  <h3>Result reporting essentials</h3>
+  <ul><li>Use clear organism names and comments according to the laboratory's validated reporting system.</li><li>Distinguish preliminary from final findings.</li><li>Apply current recognised interpretive standards for susceptibility results; do not mix criteria from different standards or versions.</li><li>Communicate urgent / critical findings through defined channels and document communication.</li><li>Protect patient confidentiality and maintain audit trails.</li></ul>
+ </section>
+
+ <section class="section">
+  <h2>9. Clinical correlation: mini cases</h2>
+  <details><summary>Case A — mixed growth in a poor-quality specimen</summary><div class="inside">A report shows mixed organisms from a specimen with collection-quality concerns. Do not automatically label it as a confirmed infection. Review the specimen source, collection method, clinical details, laboratory acceptance policy and whether recollection is appropriate.</div></details>
+  <details><summary>Case B — molecular test positive, culture negative</summary><div class="inside">Possible explanations include detection of nucleic acid when viable organisms are not recovered, prior antimicrobial exposure, low organism burden, specimen differences or test-specific limitations. Correlate with timing, target, method and clinical findings.</div></details>
+  <details><summary>Case C — organism detected at a colonised site</summary><div class="inside">Detection may represent colonisation rather than disease. Interpretation depends on the body site, symptoms, patient risk factors and current clinical guidance. A laboratory result is one part of the clinical decision.</div></details>
+ </section>
+
+ <section class="section checklist">
+  <h2>10. Revision checklist</h2>
+  <p class="muted">Tick each concept after you can explain it without looking at the notes.</p>
+  <div class="progress"><div id="bar"></div></div><p id="count" class="muted">0 of 8 concepts revised</p>
+  <label><input type="checkbox" onchange="updateProgress()"> Medical microbiology and its branches</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Prokaryote vs eukaryote vs virus</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Bacterial shapes and arrangements</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Gram stain principle and limitations</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Specimen quality and rejection logic</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Diagnostic methods and interpretation</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Biosafety and exposure reporting</label>
+  <label><input type="checkbox" onchange="updateProgress()"> Quality management and reporting</label>
+ </section>
+
+ <section class="section quiz" id="quiz">
+  <h2>11. Knowledge check <span class="tag">5 MCQs</span></h2>
+  <div class="q"><p><strong>Q1. Bacteria are generally classified as:</strong></p>
+   <button onclick="pick(this,0,1)">A. Prokaryotic cells</button><button onclick="pick(this,0,0)">B. Acellular agents</button><button onclick="pick(this,0,0)">C. Multicellular eukaryotes</button><div class="feedback" id="f0"></div></div>
+  <div class="q"><p><strong>Q2. A Gram-positive bacterium typically appears which colour after a correctly performed Gram stain?</strong></p>
+   <button onclick="pick(this,1,0)">A. Pink</button><button onclick="pick(this,1,1)">B. Purple / violet</button><button onclick="pick(this,1,0)">C. Colourless in every case</button><div class="feedback" id="f1"></div></div>
+  <div class="q"><p><strong>Q3. Which statement about a positive nucleic-acid test is most accurate?</strong></p>
+   <button onclick="pick(this,2,0)">A. It always proves viable organisms are present</button><button onclick="pick(this,2,1)">B. It detects the target nucleic acid; clinical interpretation still matters</button><button onclick="pick(this,2,0)">C. It always proves severe disease</button><div class="feedback" id="f2"></div></div>
+  <div class="q"><p><strong>Q4. The best general approach to specimen transport requirements is to:</strong></p>
+   <button onclick="pick(this,3,1)">A. Follow the test-specific validated SOP</button><button onclick="pick(this,3,0)">B. Use one universal time and temperature for all specimens</button><button onclick="pick(this,3,0)">C. Ignore transport conditions if the label is correct</button><div class="feedback" id="f3"></div></div>
+  <div class="q"><p><strong>Q5. Organism detection from a body site without attributable disease may represent:</strong></p>
+   <button onclick="pick(this,4,0)">A. Always contamination</button><button onclick="pick(this,4,1)">B. Colonisation</button><button onclick="pick(this,4,0)">C. Always invasive infection</button><div class="feedback" id="f4"></div></div>
+  <p id="score" class="muted">Score: 0 / 5 correct</p>
+ </section>
+
+ <footer>MLT Global Quest · Medical Microbiology Master Module 1<br>Educational content. Follow current institutional SOPs, risk assessments, applicable regulations and recognised diagnostic standards.</footer>
+</main>
+<script>
+const correct=[1,1,1,1,1],answered={};
+function pick(btn,q,val){
+ const box=document.getElementById('f'+q);
+ if(answered[q]!==undefined)return;
+ answered[q]=val;
+ if(val===correct[q])box.textContent='Correct — well done!';
+ else box.textContent='Review this concept and try explaining why the other options are incorrect.';
+ const total=Object.keys(answered).filter(k=>answered[k]===1).length;
+ document.getElementById('score').textContent='Score: '+total+' / 5 correct';
+}
+function updateProgress(){
+ const checks=[...document.querySelectorAll('.checklist input')];
+ const done=checks.filter(x=>x.checked).length;
+ document.getElementById('bar').style.width=(done/checks.length*100)+'%';
+ document.getElementById('count').textContent=done+' of '+checks.length+' concepts revised';
+}
+</script>
+</body>
+</html>
