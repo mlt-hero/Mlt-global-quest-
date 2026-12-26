@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLT Global Quest | Clinical Biochemistry Module 1</title>
+<style>
+:root{--bg:#071326;--panel:#10233d;--panel2:#142c4c;--text:#edf5ff;--muted:#a9bdd6;--cyan:#42d6e8;--violet:#a78bfa;--green:#5ee0ae;--gold:#ffd166;--line:#294563}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#18345b 0,transparent 34%),linear-gradient(145deg,#071326,#0b1830 65%,#101d3a);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:34px 18px 26px;text-align:center;background:linear-gradient(120deg,#12345a99,#3d287799);border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);font-size:.78rem;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;margin:10px 0}header p{max-width:720px;margin:12px auto;color:#d3e2f6}
+.wrap{max-width:980px;margin:auto;padding:22px 15px 60px}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}.chip{padding:6px 12px;border:1px solid #477092;border-radius:999px;color:#d9f7ff;background:#102a48;font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:18px 0}
+.card,.section{background:linear-gradient(145deg,#132b49,#0d2038);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 30px #0003}
+.card .icon{font-size:1.8rem}.card h3{margin:5px 0;color:#dffaff}.muted{color:var(--muted)}
+h2{font-size:1.45rem;margin:0 0 12px;color:#8eeafa}.section{margin:16px 0}.section p{margin:8px 0}
+.callout{border-left:4px solid var(--gold);background:#3a321d66;padding:12px 14px;border-radius:8px;margin:12px 0}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+.flow span{background:#173b5d;border:1px solid #3c7194;padding:10px 13px;border-radius:12px;text-align:center;font-weight:700}
+.arrow{color:var(--cyan);font-size:1.3rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid #35516e;padding:10px;text-align:left}th{background:#1b4265;color:#c9f7ff}td{background:#0d1e34}
+ul{padding-left:22px}li{margin:5px 0}.tag{display:inline-block;color:#062033;background:var(--green);font-weight:800;padding:2px 9px;border-radius:99px;font-size:.75rem}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid #426384;border-radius:12px;background:#102946;color:var(--text);font-size:1rem;cursor:pointer}
+.quiz button:hover{border-color:var(--cyan);background:#173858}.feedback{min-height:28px;margin-top:10px;color:var(--green);font-weight:700}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">MLT Global Quest · Learning Academy</div>
+  <h1>🧪 Clinical Biochemistry</h1>
+  <p><strong>Module 1: Foundations of Laboratory Biochemistry</strong><br>Zero se advanced learning ki shuruaat — concepts, specimen handling, analytical methods aur quality basics.</p>
+  <div class="chips"><span class="chip">BMLT + MMLT</span><span class="chip">Theory + Practical</span><span class="chip">Hinglish</span><span class="chip">Module 01</span></div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <article class="card"><div class="icon">🎯</div><h3>Learning outcomes</h3><p class="muted">Biochemistry lab ka purpose, specimen types, analytes aur basic workflow samajhna.</p></article>
+    <article class="card"><div class="icon">🧫</div><h3>Specimen knowledge</h3><p class="muted">Serum, plasma aur urine ke basic differences aur correct sample selection.</p></article>
+    <article class="card"><div class="icon">⚙️</div><h3>Methods & instruments</h3><p class="muted">Photometry, spectrophotometry, calibration aur quality control ka introduction.</p></article>
+  </div>
+
+  <section class="section">
+    <h2>1. Clinical Biochemistry kya hai?</h2>
+    <p>Clinical Biochemistry laboratory medicine ki branch hai jisme blood, urine aur doosre suitable body-fluid samples mein chemical constituents (analytes) measure kiye jaate hain. Results ko patient ki clinical information ke saath interpret kiya jaata hai.</p>
+    <p><strong>Examples:</strong> glucose, urea, creatinine, bilirubin, enzymes, electrolytes, proteins aur lipids.</p>
+    <div class="callout"><strong>Core idea:</strong> Test result sirf ek number nahi hota. Sample quality, method, calibration, quality control aur clinical context — sab result ki reliability ko affect karte hain.</div>
+  </section>
+
+  <section class="section">
+    <h2>2. Laboratory workflow: sample se report tak</h2>
+    <div class="flow"><span>Patient preparation</span><b class="arrow">→</b><span>Collection</span><b class="arrow">→</b><span>Processing</span></div>
+    <div class="flow"><span>Analysis</span><b class="arrow">→</b><span>Quality review</span><b class="arrow">→</b><span>Reporting</span></div>
+    <p class="muted">Is workflow ko broadly pre-analytical, analytical aur post-analytical phases mein divide karte hain.</p>
+    <table><thead><tr><th>Phase</th><th>Examples</th><th>Common concern</th></tr></thead><tbody>
+    <tr><td>Pre-analytical</td><td>Patient preparation, collection, transport, centrifugation</td><td>Wrong tube, mislabelling, haemolysis, delay</td></tr>
+    <tr><td>Analytical</td><td>Reagent, calibration, instrument run, internal QC</td><td>Calibration drift, reagent deterioration, imprecision</td></tr>
+    <tr><td>Post-analytical</td><td>Result validation, reporting, critical-result communication</td><td>Transcription error, delayed communication</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="section">
+    <h2>3. Serum vs Plasma</h2>
+    <p><strong>Serum:</strong> Blood ko clot hone dene ke baad centrifugation se milne wala liquid portion. Clotting ke dauran fibrinogen largely clot mein use ho jaata hai.</p>
+    <p><strong>Plasma:</strong> Anticoagulant-treated blood ko centrifuge karne par milne wala liquid portion. Ismein fibrinogen aur doosre clotting factors present rehte hain.</p>
+    <table><thead><tr><th>Feature</th><th>Serum</th><th>Plasma</th></tr></thead><tbody>
+    <tr><td>Sample</td><td>Clotted blood</td><td>Anticoagulated blood</td></tr>
+    <tr><td>Fibrinogen</td><td>Largely absent</td><td>Present</td></tr>
+    <tr><td>Use</td><td>Many routine chemistry tests</td><td>Selected chemistry tests; method-dependent</td></tr>
+    </tbody></table>
+    <div class="callout">Important: Har test ke liye serum ya plasma interchangeable nahi hote. Hamesha validated method aur laboratory SOP ke sample requirements follow karein.</div>
+  </section>
+
+  <section class="section">
+    <h2>4. Common biochemistry analytes</h2>
+    <table><thead><tr><th>Group</th><th>Examples</th><th>Broad laboratory relevance</th></tr></thead><tbody>
+    <tr><td>Carbohydrate</td><td>Glucose, HbA1c</td><td>Glucose regulation assessment</td></tr>
+    <tr><td>Renal-related</td><td>Urea, creatinine, uric acid</td><td>Kidney function assessment in context</td></tr>
+    <tr><td>Liver-related</td><td>ALT, AST, ALP, bilirubin, albumin</td><td>Liver and biliary system assessment</td></tr>
+    <tr><td>Lipids</td><td>Total cholesterol, HDL-C, LDL-C, triglycerides</td><td>Lipid profile</td></tr>
+    <tr><td>Electrolytes</td><td>Sodium, potassium, chloride</td><td>Fluid and electrolyte balance</td></tr>
+    </tbody></table>
+    <p class="muted">Interpretation age, clinical history, method, units aur laboratory-specific reference interval par depend karti hai. Ek isolated result se diagnosis nahi karna chahiye.</p>
+  </section>
+
+  <section class="section">
+    <h2>5. Measurement principles: introduction</h2>
+    <p><strong>Photometry / spectrophotometry:</strong> Selected wavelength par sample ke through ya sample se interact karne ke baad light measurement ki jaati hai. Kai colorimetric assays mein analyte ki concentration aur absorbance ke beech relationship use hota hai, defined method conditions ke andar.</p>
+    <div class="flow"><span>Light source</span><b class="arrow">→</b><span>Wavelength selector</span><b class="arrow">→</b><span>Sample</span><b class="arrow">→</b><span>Detector</span></div>
+    <p><strong>Calibration:</strong> Known value wale calibrator(s) se instrument/method response aur concentration relationship establish ya verify karna.</p>
+    <p><strong>Quality control (QC):</strong> Control material ke results monitor karke check karna ki analytical process expected performance mein hai ya nahi.</p>
+  </section>
+
+  <section class="section">
+    <h2>6. Practical laboratory habits</h2>
+    <ul>
+      <li>Patient identity aur specimen label ko approved procedure ke mutabik verify karein.</li>
+      <li>Correct collection tube, sample type, volume aur transport condition check karein.</li>
+      <li>Haemolysis, lipaemia, icterus, clot ya insufficient sample jaise interference/quality flags note karein.</li>
+      <li>Reagent lot, expiry, storage aur instrument maintenance records maintain karein.</li>
+      <li>QC acceptability aur SOP ke bina patient results release na karein.</li>
+      <li>Biohazard precautions, PPE aur waste segregation follow karein.</li>
+    </ul>
+  </section>
+
+  <section class="section quiz">
+    <h2>7. Knowledge check <span class="tag">1 MCQ</span></h2>
+    <p><strong>Question:</strong> Anticoagulant-treated blood ko centrifuge karne par kaunsa liquid portion milta hai?</p>
+    <button onclick="answer(false)">A. Serum</button>
+    <button onclick="answer(true)">B. Plasma</button>
+    <button onclick="answer(false)">C. Clot</button>
+    <button onclick="answer(false)">D. Buffy coat</button>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+  </section>
+  <footer>MLT Global Quest · Clinical Biochemistry Module 1 · Educational content; follow your institution's SOPs and validated methods.</footer>
+</main>
+<script>
+function answer(correct){
+ const box=document.getElementById('feedback');
+ if(correct){box.textContent='Correct! Plasma is obtained from anticoagulated blood after centrifugation.';}
+ else{box.textContent='Not quite. Remember: anticoagulant-treated blood gives plasma after centrifugation.';}
+}
+</script>
+</body>
+</html>
