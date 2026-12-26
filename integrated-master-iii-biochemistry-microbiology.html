@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081526">
+<title>MLT Global Quest | Integrated Master III</title>
+<style>
+:root{--bg:#081526;--panel:#10243a;--line:#2a4a65;--ink:#edf6ff;--muted:#aec3d7;--cyan:#5de0e9;--gold:#ffd27b;--green:#82e3b2;--red:#ff9ba8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0,#153956 0,transparent 35rem),var(--bg);color:var(--ink);font:15px/1.68 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:0 17px}header{background:#081526ed;border-bottom:1px solid var(--line);padding:17px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--cyan)}.chip{border:1px solid #39728c;border-radius:99px;padding:5px 11px;color:var(--cyan);font-size:12px}
+h1{font-size:clamp(29px,5vw,49px);line-height:1.1;margin:20px 0 10px}h2{font-size:26px;line-height:1.2;margin:0 0 13px}h3{font-size:19px;color:#c2f2ff;margin:20px 0 7px}p{color:#d9e8f5;margin:8px 0}.muted,.small{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);font-weight:850}
+.hero{padding:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}.card,.lesson{background:linear-gradient(145deg,#132d46,#0d2033);border:1px solid var(--line);border-radius:17px;padding:17px}.stat{font-size:28px;color:var(--cyan);font-weight:900}.progress{height:9px;background:#1b354c;border-radius:99px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#42c9d8,#83e4b1);transition:.25s}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}nav a{color:var(--ink);text-decoration:none;background:#112a41;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}nav a:hover{border-color:var(--cyan)}
+section{scroll-margin-top:15px;margin:30px 0}.lesson{margin:13px 0;background:#0d2032}table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--cyan);background:#17334d}.callout{border-left:3px solid var(--cyan);padding:10px 13px;background:#15324a;border-radius:0 10px 10px 0;margin:13px 0}.warn{border-color:var(--gold)}.danger{border-color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#091827;padding:15px;border-radius:13px;margin:13px 0}.node{background:#15344e;border:1px solid #42718f;padding:9px 12px;border-radius:10px;text-align:center}.arrow{color:var(--gold);font-size:20px}
+button{background:linear-gradient(100deg,#2ebccc,#78a8f5);color:#061724;border:0;border-radius:10px;padding:10px 14px;font-weight:850;cursor:pointer;margin:5px 4px 5px 0}button.secondary{background:#1a3954;color:var(--ink);border:1px solid #42627c}.option{display:block;border:1px solid #35546e;border-radius:10px;padding:9px;margin:7px 0;cursor:pointer}.option input{margin-right:8px}.feedback{display:none;padding:10px;border-radius:9px;margin-top:8px}.good{display:block;background:#123d34;color:#b3f5d0}.bad{display:block;background:#49331e;color:#ffe1aa}.quiz{padding:15px;background:#10283d;border:1px solid var(--line);border-radius:14px;margin:13px 0}
+details{background:#10283d;border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:9px 0}summary{cursor:pointer;color:#c5f2ff;font-weight:750}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted)}
+@media(max-width:600px){th,td{padding:7px;font-size:12px}.lesson,.card{padding:14px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand">🧬 MLT <span>GLOBAL QUEST</span></div><div class="chip">INTEGRATED MASTER · III</div></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Advanced subject integration · BMLT to MMLT</div>
+<h1>Clinical Biochemistry, Microbiology & Laboratory Systems</h1>
+<p>यह अगला integrated master कई बड़े subjects को जोड़ता है: clinical biochemistry, organ-function testing, electrolytes और acid–base concepts, endocrine testing, microbiology diagnostics, antimicrobial susceptibility principles, laboratory instruments, method validation, quality statistics और result interpretation. हर section को isolated facts की जगह laboratory workflow से जोड़ा गया है।</p>
+<div class="grid">
+<div class="card"><div class="stat">7</div><b>Major learning domains</b><p class="muted">एक consolidated study file</p></div>
+<div class="card"><div class="stat">50+</div><b>Core concepts</b><p class="muted">Methods, interpretation, troubleshooting</p></div>
+<div class="card"><div class="stat">18</div><b>MCQs with explanations</b><p class="muted">Self-check assessment</p></div>
+<div class="card"><div class="stat" id="pct">0%</div><b>Study progress</b><p class="muted">Saved in this browser</p></div>
+</div><div class="progress" style="margin-top:14px"><div id="bar"></div></div></div>
+<nav><a href="#biochem">Biochemistry</a><a href="#organ">Organ function</a><a href="#electrolytes">Electrolytes & ABG</a><a href="#endocrine">Endocrinology</a><a href="#micro">Microbiology</a><a href="#ast">AST</a><a href="#instruments">Instruments</a><a href="#validation">Validation & QC</a><a href="#cases">Cases</a><a href="#quiz">MCQs</a><a href="#tracker">Tracker</a></nav>
+
+<section id="biochem"><div class="eyebrow">Domain 01</div><h2>Clinical Biochemistry — principles, analytes and metabolism</h2>
+<div class="lesson">
+<h3>1.1 What clinical biochemistry measures</h3><p>Clinical biochemistry studies chemical constituents of blood, urine and other body fluids to support diagnosis, monitoring and risk assessment. A result is meaningful only when the specimen, method, reference interval, biological variation and clinical question are considered together.</p>
+<div class="flow"><div class="node">Patient preparation</div><span class="arrow">→</span><div class="node">Specimen collection</div><span class="arrow">→</span><div class="node">Separation & analysis</div><span class="arrow">→</span><div class="node">Verification</div><span class="arrow">→</span><div class="node">Clinical report</div></div>
+<h3>1.2 Carbohydrate metabolism and glucose testing</h3><p>Glucose homeostasis is regulated mainly through insulin, glucagon and counter-regulatory hormones. Laboratory assessment may include fasting plasma glucose, random glucose, oral glucose tolerance testing and HbA1c, selected according to the clinical question and current diagnostic guidance.</p>
+<table><tr><th>Test</th><th>What it reflects</th><th>Interpretive cautions</th></tr>
+<tr><td>Fasting plasma glucose</td><td>Glucose after a defined fasting period</td><td>Confirm preparation and sample handling; glycolysis can lower glucose if processing is delayed.</td></tr>
+<tr><td>Random plasma glucose</td><td>Glucose at time of collection</td><td>Interpret with symptoms and diagnostic criteria.</td></tr>
+<tr><td>OGTT</td><td>Response to a standardized glucose challenge</td><td>Preparation, timing, dose and sample schedule must follow current protocol.</td></tr>
+<tr><td>HbA1c</td><td>Glycation over the RBC lifespan, reflecting longer-term glycaemia</td><td>RBC lifespan changes, haemoglobin variants, transfusion and some conditions can affect interpretation.</td></tr>
+</table>
+<h3>1.3 Protein metabolism and plasma proteins</h3><p>Total protein is broadly albumin plus globulins. Albumin contributes to oncotic pressure and transport; globulins include immunoglobulins and other proteins. The albumin-to-globulin ratio is a calculated summary and should not replace inspection of the individual components or protein electrophoresis when indicated.</p>
+<h3>1.4 Enzymes and isoenzymes</h3><table><tr><th>Analyte</th><th>High-yield association</th><th>Interpretation reminder</th></tr>
+<tr><td>ALT and AST</td><td>Cell injury, often hepatocellular pattern</td><td>AST also occurs in muscle and other tissues; pattern and magnitude are not a diagnosis.</td></tr>
+<tr><td>ALP</td><td>Cholestatic and bone-related processes</td><td>GGT or other tests may help identify source.</td></tr>
+<tr><td>GGT</td><td>Hepatobiliary enzyme; can be induced by medicines/alcohol exposure</td><td>Non-specific; correlate with ALP and context.</td></tr>
+<tr><td>Amylase/lipase</td><td>Pancreatic evaluation</td><td>Lipase is generally more pancreas-focused; timing and clinical criteria matter.</td></tr>
+<tr><td>CK</td><td>Skeletal/cardiac muscle injury context</td><td>Interpret with symptoms, exercise, medicines and assay-specific limits.</td></tr>
+<tr><td>LDH</td><td>Cell turnover or injury in many tissues</td><td>Highly non-specific and sensitive to in-vitro haemolysis.</td></tr></table>
+<h3>1.5 Lipid profile</h3><p>Total cholesterol, HDL-C, triglycerides and calculated or directly measured LDL-C support cardiovascular risk assessment. Calculated LDL equations have limitations at high triglyceride concentrations and in selected clinical settings. Non-HDL cholesterol represents cholesterol in atherogenic lipoproteins. Use current clinical guidelines for risk decisions rather than interpreting one number in isolation.</p>
+<h3>1.6 Photometry and Beer–Lambert principle</h3><p>In a simplified absorbance measurement, absorbance is related to concentration, path length and molar absorptivity: A = ε × l × c. Real assays also depend on reaction chemistry, wavelength, blanking, calibration, linearity and instrument optics. Turbidity, haemolysis, icterus and lipaemia can interfere with selected methods.</p>
+<div class="callout">Remember: calibration establishes the measurement relationship; quality control monitors whether the analytical system continues to perform acceptably. They are related but not interchangeable.</div>
+</div></section>
+
+<section id="organ"><div class="eyebrow">Domain 02</div><h2>Organ-function testing and clinical pattern recognition</h2>
+<div class="lesson">
+<h3>2.1 Liver function assessment: pattern, not one test</h3><p>“Liver function tests” is a common label, but some tests indicate injury while others better reflect synthetic function or excretory handling. Review ALT/AST, ALP/GGT, bilirubin, albumin and coagulation results as a pattern.</p>
+<table><tr><th>Pattern</th><th>Laboratory clue</th><th>Reasoning direction</th></tr>
+<tr><td>Hepatocellular</td><td>ALT/AST rise is more prominent</td><td>Consider hepatocyte injury causes; evaluate history and targeted testing.</td></tr>
+<tr><td>Cholestatic</td><td>ALP/GGT rise is more prominent</td><td>Consider impaired bile flow or biliary disease; confirm source of ALP.</td></tr>
+<tr><td>Synthetic function concern</td><td>Reduced albumin and/or prolonged PT/INR in context</td><td>Consider chronicity, nutrition, inflammation, vitamin K status and other causes.</td></tr>
+<tr><td>Excretory handling</td><td>Bilirubin fraction pattern changes</td><td>Differentiate conjugated and unconjugated patterns with clinical correlation.</td></tr></table>
+<h3>2.2 Renal function</h3><p>Creatinine is influenced by muscle mass, diet and other factors. Estimated GFR equations use demographic and biochemical variables and are not reliable in every rapidly changing clinical state. Urea is affected by hydration, protein intake, catabolism and renal handling. Urine albumin-to-creatinine ratio can help assess kidney damage in appropriate settings.</p>
+<h3>2.3 Cardiac biomarkers</h3><p>Cardiac troponins are central biomarkers for myocardial injury. A result above the assay-specific 99th percentile indicates myocardial injury, not automatically myocardial infarction. Diagnosis requires clinical context, serial change where appropriate, symptoms, ECG and evidence of ischemia. BNP/NT-proBNP support assessment of heart failure but are influenced by age, renal function and other factors.</p>
+<h3>2.4 Pancreatic and muscle markers</h3><p>Interpret lipase with symptoms and timing. CK can rise with skeletal muscle injury, strenuous exercise, medicines and other conditions. A laboratory result should not be used as a stand-alone diagnosis without appropriate clinical criteria.</p>
+<h3>2.5 Bilirubin pathway</h3><div class="flow"><div class="node">Heme breakdown</div><span class="arrow">→</span><div class="node">Unconjugated bilirubin</div><span class="arrow">→</span><div class="node">Hepatic conjugation</div><span class="arrow">→</span><div class="node">Bile excretion</div></div><p>Unconjugated bilirubin is albumin-bound and not water-soluble; conjugated bilirubin is more water-soluble. Increased bilirubin can result from increased production, impaired uptake/conjugation or impaired excretion. Fractionation and clinical findings guide further work-up.</p>
+</div></section>
+
+<section id="electrolytes"><div class="eyebrow">Domain 03</div><h2>Electrolytes, osmolality and acid–base fundamentals</h2>
+<div class="lesson">
+<h3>3.1 Major electrolytes</h3><table><tr><th>Analyte</th><th>Physiological role</th><th>Laboratory considerations</th></tr>
+<tr><td>Sodium</td><td>Main extracellular cation; water balance and osmolality</td><td>Consider glucose, water balance, method and pseudohyponatremia in selected samples.</td></tr>
+<tr><td>Potassium</td><td>Membrane potential and muscle/cardiac function</td><td>Haemolysis, fist clenching, delayed separation and contamination can falsely increase it.</td></tr>
+<tr><td>Chloride</td><td>Major extracellular anion; acid–base balance</td><td>Interpret alongside sodium and bicarbonate/total CO₂.</td></tr>
+<tr><td>Bicarbonate / total CO₂</td><td>Major buffer component</td><td>Sample exposure to air and processing delay can affect values.</td></tr>
+<tr><td>Calcium</td><td>Bone, neuromuscular and signalling functions</td><td>Albumin affects total calcium; ionized calcium has strict collection/handling needs.</td></tr>
+<tr><td>Magnesium</td><td>Enzyme activity and neuromuscular function</td><td>Haemolysis and renal function may affect interpretation.</td></tr>
+<tr><td>Phosphate</td><td>Energy metabolism, bone and cell function</td><td>Diurnal variation, haemolysis and sample handling matter.</td></tr></table>
+<h3>3.2 Potassium: pseudohyperkalemia concept</h3><p>A falsely elevated potassium can arise from in-vitro haemolysis, prolonged tourniquet use, fist clenching, difficult collection, delayed separation or marked cell counts in some settings. Check the haemolysis index, specimen quality, collection notes and clinical plausibility. Follow critical-result and recollection policy; never dismiss a potentially real critical value without authorized review.</p>
+<h3>3.3 Acid–base framework</h3><p>Arterial blood gas interpretation starts with pH, PaCO₂ and bicarbonate. Determine whether the primary pattern is respiratory or metabolic, then assess expected compensation and consider a mixed disorder. Oxygenation assessment also requires clinical context, inspired oxygen and sample type.</p>
+<table><tr><th>Primary pattern</th><th>pH direction</th><th>Primary change</th></tr><tr><td>Metabolic acidosis</td><td>Lower</td><td>Reduced bicarbonate</td></tr><tr><td>Metabolic alkalosis</td><td>Higher</td><td>Increased bicarbonate</td></tr><tr><td>Respiratory acidosis</td><td>Lower</td><td>Increased PaCO₂</td></tr><tr><td>Respiratory alkalosis</td><td>Higher</td><td>Reduced PaCO₂</td></tr></table>
+<h3>3.4 Anion gap: concept</h3><p>A commonly used calculation is AG = Na⁺ − (Cl⁻ + HCO₃⁻). Some laboratories include potassium; reference limits depend on the formula and analyser. Albumin is a major unmeasured anion, so low albumin can reduce the observed gap. Use local calculation policy and interpret with the clinical picture.</p>
+<h3>3.5 ABG pre-analytics</h3><ul><li>Confirm arterial versus venous source and correct patient/sample identification.</li><li>Use the correct balanced-heparin collection device and avoid air contamination according to SOP.</li><li>Mix as specified, remove air bubbles safely and transport/process within validated time.</li><li>Record oxygen therapy or ventilator context when required.</li></ul>
+<div class="callout warn">ABG results can change rapidly. Critical findings require immediate communication under local policy; do not delay urgent escalation for educational calculations.</div>
+</div></section>
+
+<section id="endocrine"><div class="eyebrow">Domain 04</div><h2>Endocrinology and hormone testing</h2>
+<div class="lesson">
+<h3>4.1 Hormone testing is dynamic</h3><p>Hormone concentrations vary by time of day, meals, stress, menstrual cycle, pregnancy, age, medicines and feedback loops. Some tests require fasting, timed collection, stimulation or suppression protocols. Follow the exact validated protocol and document timing.</p>
+<table><tr><th>Axis</th><th>Common tests</th><th>Interpretive framework</th></tr>
+<tr><td>Thyroid</td><td>TSH, free T4, sometimes free T3 and antibodies</td><td>Use TSH/free T4 pattern; pregnancy, illness, medicines and assay interference can alter results.</td></tr>
+<tr><td>Adrenal</td><td>Cortisol, ACTH and dynamic tests</td><td>Collection time and stimulation/suppression protocol are essential.</td></tr>
+<tr><td>Reproductive</td><td>FSH, LH, estradiol, progesterone, testosterone, prolactin</td><td>Age, sex, cycle phase, pregnancy and collection timing matter.</td></tr>
+<tr><td>Parathyroid/mineral</td><td>PTH, calcium, phosphate, vitamin D</td><td>Interpret together with renal function, albumin and calcium status.</td></tr>
+<tr><td>Growth axis</td><td>IGF-1 and selected dynamic GH testing</td><td>GH is pulsatile; a random GH value is often not informative.</td></tr></table>
+<h3>4.2 Thyroid pattern examples</h3><ul><li>Raised TSH with low free T4 can fit primary hypothyroid pattern.</li><li>Suppressed TSH with raised free T4 and/or free T3 can fit thyrotoxic pattern.</li><li>Low/normal TSH with low free T4 requires broader assessment, including central causes and non-thyroidal illness.</li></ul>
+<p>These are pattern-recognition examples, not a substitute for diagnostic criteria. Biotin and other interferences can distort selected immunoassays; ask about supplements and follow laboratory guidance.</p>
+<h3>4.3 Immunoassay interference</h3><p>Heterophile antibodies, human anti-animal antibodies, biotin, macro-hormone complexes and high-dose analyte effects can produce discordant results. Suspect interference when results conflict with clinical findings or related tests. Laboratory investigation may include repeat on another platform, dilution studies or blocking reagents under validated procedures.</p>
+</div></section>
+
+<section id="micro"><div class="eyebrow">Domain 05</div><h2>Medical microbiology — specimen to identification</h2>
+<div class="lesson">
+<h3>5.1 Diagnostic pathway</h3><div class="flow"><div class="node">Clinical question</div><span class="arrow">→</span><div class="node">Correct specimen</div><span class="arrow">→</span><div class="node">Direct detection</div><span class="arrow">→</span><div class="node">Validated identification</div><span class="arrow">→</span><div class="node">Interpret & report</div></div>
+<p>Microbiology is highly dependent on specimen quality. The best test cannot compensate for a sample collected from the wrong site, in the wrong container or after inappropriate transport. Always assess whether the isolate represents infection, colonization or contamination.</p>
+<h3>5.2 Specimen quality matrix</h3><table><tr><th>Specimen</th><th>Quality focus</th><th>Common pitfall</th></tr>
+<tr><td>Urine</td><td>Clean collection, correct container, prompt transport</td><td>Contamination from skin/genital flora; delayed processing.</td></tr>
+<tr><td>Blood culture</td><td>Correct patient, collection site, adequate collection according to adult/paediatric protocol</td><td>Skin flora contamination; insufficient volume can reduce yield.</td></tr>
+<tr><td>Respiratory sample</td><td>Representative lower respiratory material when requested</td><td>Salivary contamination can make results misleading.</td></tr>
+<tr><td>Wound/tissue</td><td>Deep representative sample preferred when clinically appropriate</td><td>Surface swab may reflect colonizers rather than deep infection.</td></tr>
+<tr><td>CSF</td><td>Urgent transport and rapid communication</td><td>Delay can compromise cellular and microbiological assessment.</td></tr>
+<tr><td>Stool</td><td>Correct container and requested preservative/test pathway</td><td>Wrong transport medium or delay can affect organism recovery.</td></tr></table>
+<h3>5.3 Microscopy and stains</h3><p>Gram stain provides an early broad classification based on cell-wall staining behaviour and morphology. Acid-fast stains target organisms with waxy cell-wall components. Other stains and direct antigen methods answer specific questions. A stain result is a preliminary observation and must be correlated with culture, molecular tests and specimen quality.</p>
+<h3>5.4 Culture interpretation concepts</h3><p>Culture demonstrates viable organisms under the selected conditions. Growth depends on specimen, transport, atmosphere, media and prior antimicrobial exposure. Mixed growth may reflect contamination, colonization or true polymicrobial infection depending on source and clinical context. No growth does not always exclude infection.</p>
+<h3>5.5 Identification methods</h3><ul><li>Colony and microscopic characteristics provide preliminary information.</li><li>Biochemical reactions identify metabolic characteristics.</li><li>Automated identification systems compare reaction patterns against validated databases.</li><li>MALDI-TOF mass spectrometry identifies organisms using protein spectral patterns when the method is validated for the organism and specimen context.</li><li>Targeted molecular assays can detect specific organisms or resistance markers, but target panels do not detect every possible pathogen.</li></ul>
+<h3>5.6 Infection prevention and biosafety</h3><p>Use risk assessment, standard precautions, appropriate containment, PPE, safe transport and validated decontamination. Work with unknown or potentially high-risk material only under authorized institutional procedures and the appropriate facility and training. This module teaches diagnostic principles, not unsupervised organism propagation.</p>
+</div></section>
+
+<section id="ast"><div class="eyebrow">Domain 06</div><h2>Antimicrobial susceptibility testing (AST) and resistance interpretation</h2>
+<div class="lesson">
+<h3>6.1 What AST can and cannot say</h3><p>AST estimates how an organism responds to selected antimicrobial agents under standardized test conditions. It supports therapy decisions but does not independently prescribe treatment. Interpretation depends on organism identity, infection site, drug exposure, dosing assumptions, current breakpoint standard and local policy.</p>
+<h3>6.2 Common AST approaches</h3><table><tr><th>Method</th><th>Principle</th><th>Output / limitation</th></tr>
+<tr><td>Disk diffusion</td><td>Growth inhibition around antimicrobial discs on standardized medium</td><td>Zone diameter interpreted using current organism-drug breakpoints; not a direct MIC.</td></tr>
+<tr><td>Broth dilution</td><td>Growth assessed across defined antimicrobial concentrations</td><td>Can determine MIC under standardized conditions.</td></tr>
+<tr><td>Gradient diffusion</td><td>Concentration gradient across a strip</td><td>Ellipse intersection estimates MIC; method-specific reading rules apply.</td></tr>
+<tr><td>Automated AST</td><td>Instrument measures growth response using validated cards/panels</td><td>May require confirmatory testing for selected organisms or resistance patterns.</td></tr></table>
+<h3>6.3 MIC and breakpoint</h3><p>MIC is the lowest tested antimicrobial concentration that prevents visible growth under defined conditions. Clinical categories such as susceptible, intermediate or resistant are assigned using current standard-specific breakpoints and exposure assumptions. MIC values from different methods should not be compared without considering method and standard.</p>
+<h3>6.4 Resistance mechanisms — conceptual overview</h3><ul><li>Enzymatic drug inactivation, such as beta-lactamase activity.</li><li>Altered drug target, reducing antimicrobial binding.</li><li>Reduced permeability or porin changes.</li><li>Efflux pumps that reduce intracellular drug concentration.</li><li>Metabolic bypass or target protection mechanisms.</li></ul>
+<h3>6.5 Reporting and stewardship</h3><p>Use the current CLSI or EUCAST standard adopted by the laboratory, including current tables, QC ranges and reporting rules. Avoid outdated breakpoints. Selective reporting and cascade reporting should follow antimicrobial stewardship policy. Communicate unusual or critical resistance patterns promptly to the responsible clinical team.</p>
+<div class="callout warn">Never infer a drug recommendation from an isolated zone or MIC without organism, infection site, current breakpoint, exposure and clinical context.</div>
+</div></section>
+
+<section id="instruments"><div class="eyebrow">Domain 07</div><h2>Laboratory instrumentation, automation and troubleshooting</h2>
+<div class="lesson">
+<h3>7.1 Core instrument families</h3><table><tr><th>Instrument</th><th>Principle / role</th><th>Daily quality focus</th></tr>
+<tr><td>Spectrophotometer</td><td>Measures light absorbance/transmission</td><td>Wavelength, blank, cuvette cleanliness, linearity and calibration.</td></tr>
+<tr><td>Electrolyte analyser</td><td>Often uses ion-selective electrodes</td><td>Electrode condition, calibration, QC, sample type and interference.</td></tr>
+<tr><td>Blood gas analyser</td><td>Measures gases and pH; may calculate related values</td><td>Sample integrity, calibration, QC, air contamination and timely analysis.</td></tr>
+<tr><td>Immunoassay analyser</td><td>Antigen-antibody binding with enzyme, chemiluminescent or other signal</td><td>Calibration, reagent stability, carryover, interference and QC.</td></tr>
+<tr><td>Automated chemistry analyser</td><td>Photometric, ISE and other assay modules</td><td>Probe cleanliness, reagent status, calibration, QC, flags and maintenance.</td></tr>
+<tr><td>Automated microbiology system</td><td>Identification and/or growth-response analysis</td><td>Database/software version, panel QC, inoculum standardization and verification.</td></tr>
+<tr><td>Microscope</td><td>Optical magnification and resolution</td><td>Clean optics, illumination, alignment and correct objective use.</td></tr></table>
+<h3>7.2 Calibration versus verification versus maintenance</h3><ul><li><b>Calibration:</b> establishes relationship between instrument response and known reference values.</li><li><b>Calibration verification:</b> checks that calibration remains valid across the reportable range as required.</li><li><b>Maintenance:</b> preserves instrument function through scheduled cleaning, inspection and part replacement.</li><li><b>Method verification:</b> confirms that a method performs as expected in the local laboratory before routine use.</li></ul>
+<h3>7.3 Common troubleshooting logic</h3><div class="flow"><div class="node">Observe error / QC shift</div><span class="arrow">→</span><div class="node">Protect patient results</div><span class="arrow">→</span><div class="node">Check sample, reagent, calibration, instrument</div><span class="arrow">→</span><div class="node">Correct under SOP</div><span class="arrow">→</span><div class="node">Document & verify</div></div>
+<p>Do not repeatedly rerun samples without a hypothesis. Review error codes, sample integrity, reagent lot/expiry, maintenance history, calibration status and QC trend. If the cause is unresolved, stop affected testing, notify the supervisor and use the approved contingency pathway.</p>
+<h3>7.4 Automation and LIS</h3><p>Laboratory information systems support orders, accessioning, sample tracking, result entry, validation, critical alerts and audit trails. Interface errors, unit mismatches, mapping problems and patient-identification errors can be serious. Verify interface changes, access permissions and downtime/recovery plans.</p>
+</div></section>
+
+<section id="validation"><div class="eyebrow">Quality systems</div><h2>Method validation, uncertainty and advanced QC</h2>
+<div class="lesson">
+<h3>8.1 Verification and validation</h3><p>Verification asks whether an established method performs as claimed in the local setting. Validation establishes performance characteristics for a new or modified method. Requirements depend on regulation, accreditation, method type and intended use.</p>
+<table><tr><th>Characteristic</th><th>Meaning</th><th>Question to ask</th></tr>
+<tr><td>Precision</td><td>Agreement of repeated measurements</td><td>How much random variation occurs?</td></tr>
+<tr><td>Trueness / bias</td><td>Closeness of mean result to reference value</td><td>Is there systematic deviation?</td></tr>
+<tr><td>Analytical measuring range</td><td>Range where method performance is established</td><td>Where can results be measured reliably?</td></tr>
+<tr><td>Limit of detection</td><td>Lowest amount distinguishable from absence under defined conditions</td><td>Can the method detect very low target levels?</td></tr>
+<tr><td>Limit of quantitation</td><td>Lowest amount measurable with defined acceptable performance</td><td>Can it quantify with suitable precision/bias?</td></tr>
+<tr><td>Interference</td><td>Effect of substances or conditions on result</td><td>Can haemolysis, lipaemia, bilirubin or drugs alter the assay?</td></tr>
+<tr><td>Carryover</td><td>Transfer of material between samples</td><td>Can a high sample affect the next sample?</td></tr></table>
+<h3>8.2 Levey–Jennings and Westgard concepts</h3><p>Control results plotted over time can reveal shifts, trends and increased random variation. Westgard multirules help decide whether a run is acceptable or requires investigation. Rule selection depends on the method's risk, QC design and laboratory policy; do not apply rules mechanically without understanding their purpose.</p>
+<h3>8.3 Measurement uncertainty</h3><p>Measurement uncertainty describes the dispersion of values reasonably attributable to a measurand. It can include contributions from calibration, repeatability, bias, sample preparation and other sources. It is not the same as an error or a confidence interval for a patient outcome.</p>
+<h3>8.4 Biological variation and reference intervals</h3><p>Within-person and between-person biological variation affect how results should be interpreted. Reference intervals are method- and population-dependent; a change within the reference interval can still be meaningful for an individual. Reference change values may help assess whether serial differences exceed expected combined analytical and biological variation.</p>
+<h3>8.5 Critical results and autoverification</h3><p>Critical limits, notification timeframes, read-back and documentation must be defined locally. Autoverification rules should include validated ranges, delta checks, instrument flags, QC status, sample quality and exclusions. A result that fails a rule must route to manual review, not bypass safeguards.</p>
+</div></section>
+
+<section id="cases"><div class="eyebrow">Integration workshop</div><h2>Cross-domain cases: think like a senior technologist</h2>
+<div class="lesson">
+<details open><summary>Case 1 — Glucose and delayed processing</summary><p>A glucose sample was collected but separation was delayed. The result is unexpectedly low compared with the clinical picture.</p><p><b>Reasoning:</b> Cellular glycolysis can lower glucose after collection. Review specimen type, time, processing and local stability requirements. Consider recollection or an approved glycolysis-inhibiting tube if appropriate.</p></details>
+<details><summary>Case 2 — High potassium with haemolysis flag</summary><p>Potassium is markedly increased and the sample has a haemolysis flag.</p><p><b>Reasoning:</b> Haemolysis can release intracellular potassium, but a true critical result is also possible. Follow urgent communication and repeat-sample policy; do not independently dismiss the result.</p></details>
+<details><summary>Case 3 — Discordant thyroid results</summary><p>Laboratory thyroid results do not fit the clinical presentation and the patient reports taking a high-dose supplement.</p><p><b>Reasoning:</b> Consider assay interference such as biotin effect. Notify the laboratory lead/clinician and follow validated alternate-method or repeat-testing protocol.</p></details>
+<details><summary>Case 4 — Positive culture from a poor specimen</summary><p>A superficial sample grows mixed organisms, but the request suggests a deep infection.</p><p><b>Reasoning:</b> Assess specimen quality and likely colonization/contamination. Communicate limitations and recommend a representative sample according to clinical policy.</p></details>
+<details><summary>Case 5 — AST result near breakpoint</summary><p>An MIC is close to a category breakpoint and an unusual resistance phenotype is suspected.</p><p><b>Reasoning:</b> Confirm organism identification, method validity, QC and current breakpoint version. Follow confirmatory and escalation rules; do not use an outdated table.</p></details>
+<details><summary>Case 6 — QC shift after reagent lot change</summary><p>Control values shift after a new reagent lot is introduced.</p><p><b>Reasoning:</b> Hold affected patient-result release as required, check lot acceptance, calibration, reagent handling, instrument maintenance and control material. Document investigation and authorize release only when criteria are met.</p></details>
+</div></section>
+
+<section id="quiz"><div class="eyebrow">Assessment</div><h2>18 MCQs — integrated advanced practice</h2><div id="quizBox"></div><div class="card"><b id="score">Score: 0 / 18</b><p class="muted" id="attempts">Attempted: 0 / 18</p><button class="secondary" onclick="resetQuiz()">Reset assessment</button></div></section>
+<section id="tracker"><div class="eyebrow">Study control</div><h2>Domain completion tracker</h2><div class="lesson" id="track"></div><p class="small">Progress is stored locally in this browser on this device. Clearing site data may remove it.</p></section>
+</main>
+<footer><div class="wrap">MLT Global Quest · Integrated Master III</div><p class="small">Educational content only. Use current validated standards, manufacturer instructions, national regulations and institutional SOPs. Clinical decisions must be made by qualified professionals.</p></footer>
+<script>
+const qs=[
+["Which test best reflects longer-term average glycaemia, subject to RBC-related limitations?","HbA1c","Random urine glucose","Serum amylase","CRP",0,"HbA1c reflects glycation over the RBC lifespan; altered RBC survival and haemoglobin variants can affect interpretation."],
+["Which enzyme is also found substantially in skeletal muscle?","AST","ALT only","ALP only","GGT only",0,"AST is present in multiple tissues including skeletal muscle; interpret with the full pattern."],
+["Which sample issue can falsely increase potassium?","In-vitro haemolysis","Low room lighting","Serum separation alone","Correct tube inversion",0,"Cell disruption can release intracellular potassium; check haemolysis and specimen quality."],
+["The primary change in respiratory acidosis is:","Increased PaCO2","Reduced bicarbonate first","Increased sodium","Reduced albumin",0,"Respiratory acidosis is driven by increased carbon dioxide; compensation depends on timing and physiology."],
+["Which test is central to assessment of myocardial injury?","Cardiac troponin","Amylase","ALP","Urobilinogen",0,"Troponin supports myocardial injury assessment; myocardial infarction requires clinical evidence of ischemia."],
+["A random growth hormone result is often unhelpful because GH is:","Pulsatile","Always constant","Not a hormone","Only present in urine",0,"GH secretion is pulsatile; dynamic tests or IGF-1 may be more appropriate depending on the question."],
+["A good microbiology specimen should be:","Representative of the infection site","Any available surface swab","Unlabelled","Always collected after antibiotics",0,"Correct site, collection, container and transport are essential for meaningful microbiology."],
+["A negative molecular result means:","Target not detected above assay capability in that specimen","Disease is impossible","The patient has immunity","The sample was definitely perfect",0,"Sensitivity, timing, specimen quality and target coverage limit interpretation."],
+["MIC means:","Lowest tested concentration preventing visible growth under defined conditions","Highest dose given to patient","Number of colonies on a plate","Time to positivity",0,"MIC is a standardized in-vitro measure; clinical categories depend on current breakpoints."],
+["AST categories should be assigned using:","Current adopted CLSI/EUCAST standard","An old internet table","Visual guess","Only the zone size without organism",0,"Breakpoints are organism-drug and standard specific and are updated."],
+["Which instrument principle measures absorbance?","Spectrophotometry","Flow cytometry only","Centrifugation","Electrophoresis only",0,"Spectrophotometers measure light absorbance or transmission at selected wavelengths."],
+["Calibration primarily:","Establishes relationship between response and known values","Replaces QC","Cleans the probe","Confirms patient identity",0,"Calibration establishes the measurement relationship; QC monitors ongoing performance."],
+["A control chart shift can indicate:","Systematic change in analytical process","Patient diagnosis","Correct sample labelling","A guaranteed random error",0,"A sustained shift may indicate a systematic change requiring investigation."],
+["Method verification asks whether:","An established method performs as expected locally","A patient has a disease","A reagent is inexpensive","An instrument has a touchscreen",0,"Verification confirms local performance against predefined acceptance criteria."],
+["A critical result communication policy should include:","Timely notification and documentation","Only a verbal message without record","Waiting for next shift","Ignoring repeat values",0,"Defined communication, read-back and documentation support patient safety."],
+["Which statement about correlation is correct?","It does not prove causation","It always proves agreement","It removes bias","It proves a test is accurate",0,"Correlation measures association, not causality or agreement."],
+["Which factor can affect HbA1c independently of average glucose?","Altered RBC lifespan","Urine pH","Serum sodium only","Platelet count alone",0,"Changes in RBC survival can change HbA1c interpretation."],
+["Which specimen is most time-sensitive for cell integrity among these?","CSF","A properly stored serum sample for routine stable analyte","Fixed tissue block","A sealed reagent bottle",0,"CSF cellular components can deteriorate quickly; follow urgent handling protocol."]
+];
+let answers={};function renderQuiz(){let box=document.getElementById('quizBox');box.innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='quiz';d.innerHTML=`<b>${i+1}. ${q[0]}</b><div>${q.slice(1,5).map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${v}</label>`).join('')}</div><button onclick="mark(${i})">Check answer</button><div id="fb${i}" class="feedback"></div>`;box.appendChild(d)})}
+function mark(i){let c=document.querySelector(`input[name=q${i}]:checked`),f=document.getElementById('fb'+i);if(!c){f.className='feedback bad';f.textContent='Select an option first.';return}let ok=+c.value===qs[i][5];answers[i]=ok;f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'Correct. ':'Review: correct answer is '+qs[i][1]+'. ')+qs[i][6];score()}
+function score(){document.getElementById('score').textContent=`Score: ${Object.values(answers).filter(Boolean).length} / 18`;document.getElementById('attempts').textContent=`Attempted: ${Object.keys(answers).length} / 18`}
+function resetQuiz(){answers={};renderQuiz();score()}
+const domains=['Clinical Biochemistry','Organ Function Testing','Electrolytes & Acid–Base','Endocrinology','Medical Microbiology','AST & Resistance','Instrumentation','Method Validation & Advanced QC','Integrated Clinical Cases','MCQ Assessment'];
+function init(){let saved=JSON.parse(localStorage.getItem('mltMasterIII')||'[]'),el=document.getElementById('track');el.innerHTML=domains.map((n,i)=>`<label class="option"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}> ${n}</label>`).join('');el.querySelectorAll('input').forEach(x=>x.addEventListener('change',update));progress()}
+function update(){let a=[...document.querySelectorAll('#track input:checked')].map(x=>+x.dataset.i);localStorage.setItem('mltMasterIII',JSON.stringify(a));progress()}
+function progress(){let a=JSON.parse(localStorage.getItem('mltMasterIII')||'[]'),p=Math.round(a.length/domains.length*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%'}
+renderQuiz();init();score();
+</script></body></html>
