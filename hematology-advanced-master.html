@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071525">
+<title>MLT Global Quest | Hematology Advanced Master</title>
+<style>
+:root{--bg:#071525;--panel:#10243a;--panel2:#142d46;--ink:#eaf4ff;--muted:#a8bfd5;--cyan:#52d6e8;--blue:#79aaff;--gold:#ffd27a;--green:#76e0ad;--red:#ff8f9b;--line:#29445f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#153a57 0,#071525 38rem);color:var(--ink);font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 20px 22px;border-bottom:1px solid var(--line);background:#081827dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.wrap{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.3px}.brand span{color:var(--cyan)}.pill{border:1px solid #35617e;border-radius:99px;padding:5px 11px;color:var(--cyan);font-size:12px}
+h1{font-size:clamp(27px,5vw,46px);line-height:1.12;margin:22px 0 10px}h2{font-size:25px;margin:0 0 14px}h3{font-size:18px;color:#bceeff;margin:18px 0 8px}p{margin:8px 0;color:#d6e6f5}.muted{color:var(--muted)}.hero{padding:24px 0 12px}.hero p{max-width:850px;font-size:16px}
+main{padding:22px 16px 70px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:linear-gradient(145deg,#122b43,#0d2033);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 10px 28px #0002}.stat{font-size:26px;font-weight:850;color:var(--cyan)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#10243a;font-size:13px}.nav a:hover{border-color:var(--cyan)}
+section{scroll-margin-top:125px;margin:24px 0}.lesson{background:#0c1d2e;border:1px solid var(--line);border-radius:17px;padding:20px;margin:14px 0}.tag{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:800}.callout{border-left:3px solid var(--cyan);padding:10px 14px;background:#14314a;border-radius:0 10px 10px 0;margin:13px 0}.warn{border-left-color:var(--gold)}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--cyan);background:#132b42}tr:hover td{background:#10283c}
+.diagram{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:15px;background:#091827;border-radius:12px;margin:13px 0}.node{padding:10px 13px;border:1px solid #3d7594;border-radius:10px;background:#12324b;text-align:center}.arrow{color:var(--gold);font-size:20px}
+ul,ol{padding-left:22px}li{margin:5px 0;color:#d6e6f5}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+button{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(100deg,#27b6c9,#5d9cf2);color:#041521;font-weight:800;cursor:pointer;margin:5px 4px 5px 0}button.secondary{background:#1a3853;color:var(--ink);border:1px solid #3a607c}button:focus,input:focus{outline:2px solid var(--gold);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--cyan)}.progress{height:9px;background:#1a344b;border-radius:99px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#35c8d7,#80e3ae);transition:width .3s}
+.quiz{border:1px solid #31536d;border-radius:13px;padding:15px;margin:13px 0;background:#10263b}.option{display:block;padding:9px;border:1px solid #31506a;border-radius:9px;margin:7px 0;cursor:pointer}.option input{margin-right:8px}.feedback{padding:10px;border-radius:9px;margin-top:8px;display:none}.good{background:#123c34;color:#a8f2cd}.bad{background:#49321d;color:#ffe0a4}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line)}.small{font-size:12px;color:var(--muted)}
+.cellbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.cell{width:112px;height:112px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#e99ba8 0 23%,#c84f69 25% 43%,#8e294d 65%,#641c3c 100%);box-shadow:inset 0 0 17px #4b1028,0 0 24px #d45b7a55;transform:rotateX(55deg);transition:transform .2s}
+@media(max-width:600px){header{position:static}.lesson{padding:15px}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">🧬 MLT <span>GLOBAL QUEST</span></div><div class="pill">ADVANCED MASTER • HEMATOLOGY</div></div></header>
+<main class="wrap">
+<div class="hero">
+<div class="tag">Integrated module 02 · Foundation to advanced</div>
+<h1>Hematology Advanced Master</h1>
+<p>Peripheral smear interpretation, anemia approach, leukocyte disorders, platelet evaluation, hemostasis, coagulation testing, transfusion science, laboratory quality and clinical correlation — arranged as one connected learning module.</p>
+<div class="grid">
+<div class="card"><div class="stat">8</div><b>Major learning blocks</b><p class="muted">Morphology to clinical correlation</p></div>
+<div class="card"><div class="stat">20+</div><b>Core interpretation patterns</b><p class="muted">Structured laboratory reasoning</p></div>
+<div class="card"><div class="stat">12</div><b>Practice questions</b><p class="muted">Instant explanations</p></div>
+<div class="card"><div class="stat" id="doneCount">0%</div><b>Learning progress</b><p class="muted">Saved on this device</p></div>
+</div>
+<div class="progress" style="margin-top:14px"><div id="bar"></div></div>
+</div>
+<nav class="nav">
+<a href="#smear">Smear morphology</a><a href="#anemia">Anemia approach</a><a href="#wbc">WBC disorders</a><a href="#platelet">Platelets</a><a href="#coag">Hemostasis</a><a href="#transfusion">Transfusion</a><a href="#quality">Quality</a><a href="#cases">Cases</a><a href="#quiz">MCQ practice</a>
+</nav>
+
+<section id="smear"><div class="tag">Block 01</div><h2>Peripheral blood smear: morphology to meaning</h2>
+<div class="lesson"><h3>1.1 Why the smear matters</h3><p>A CBC gives numerical measurements; the peripheral blood smear shows cell appearance, distribution, inclusions and abnormal populations. It is a complementary test, not a replacement for automated counts. Always connect morphology with the CBC, patient context, specimen quality and instrument flags.</p>
+<div class="callout"><b>Smear review sequence:</b> confirm slide quality → scan at low power → assess monolayer → review RBCs → WBC differential and morphology → platelets → correlate with CBC → document significant findings.</div>
+<h3>1.2 Red-cell size, colour and shape</h3>
+<table><tr><th>Finding</th><th>What it describes</th><th>Possible associations (not diagnostic alone)</th></tr>
+<tr><td>Microcytosis</td><td>Smaller-than-expected RBCs; correlate with MCV</td><td>Iron deficiency, thalassemia patterns, some chronic disorders</td></tr>
+<tr><td>Macrocytosis</td><td>Larger RBCs; correlate with MCV</td><td>B12/folate deficiency, liver disease, reticulocytosis, marrow disorders</td></tr>
+<tr><td>Hypochromia</td><td>Increased central pallor</td><td>Reduced haemoglobinization, often iron-restricted erythropoiesis</td></tr>
+<tr><td>Anisocytosis</td><td>Variation in RBC size</td><td>Mixed populations, nutritional deficiency, recovery states</td></tr>
+<tr><td>Poikilocytosis</td><td>Variation in RBC shape</td><td>Many acquired or inherited RBC disorders; specify actual forms</td></tr>
+<tr><td>Polychromasia</td><td>Bluish young RBCs on Romanowsky stain</td><td>Increased circulating reticulocytes; verify with reticulocyte count</td></tr></table>
+<h3>1.3 Common RBC forms</h3>
+<div class="two">
+<div class="card"><b>Spherocytes</b><p>Dense round cells with reduced or absent central pallor. Consider immune haemolysis or hereditary membrane disorders; use DAT, family history and other tests as indicated.</p></div>
+<div class="card"><b>Schistocytes</b><p>Fragmented RBCs. Can indicate mechanical or microangiopathic haemolysis. Quantification and urgent clinical correlation are important when suspected.</p></div>
+<div class="card"><b>Target cells</b><p>Central haemoglobinized area with surrounding pallor and peripheral rim. May occur in haemoglobin disorders, liver disease or after splenectomy.</p></div>
+<div class="card"><b>Teardrop cells</b><p>Dacrocytes. May be seen with marrow fibrosis or marrow infiltration; interpret with nucleated RBCs and other findings.</p></div>
+<div class="card"><b>Sickle-shaped cells</b><p>Elongated curved forms in sickling disorders. Confirm disease status with appropriate haemoglobin analysis; morphology alone is not sufficient.</p></div>
+<div class="card"><b>Elliptocytes</b><p>Oval or elongated RBCs. Can occur in inherited membrane conditions or acquired nutritional/marrow disorders.</p></div></div>
+<h3>1.4 Interactive RBC orientation</h3><p class="muted">A simplified educational visual. Drag the slider to rotate the biconcave-disc illustration; this is not a diagnostic image.</p>
+<div class="card cellbox"><div class="cell" id="rbc"></div><div style="flex:1;min-width:180px"><label for="angle">View angle: <b id="angleText">55°</b></label><input id="angle" type="range" min="0" max="85" value="55"><p class="small">The central pallor is a 2D visual cue; real morphology is assessed on a properly prepared stained smear.</p></div></div>
+<h3>1.5 RBC inclusions: recognition framework</h3>
+<table><tr><th>Inclusion</th><th>Key concept</th><th>Laboratory note</th></tr>
+<tr><td>Howell–Jolly bodies</td><td>DNA remnants</td><td>May be seen with reduced splenic function</td></tr>
+<tr><td>Basophilic stippling</td><td>Aggregated ribosomal RNA</td><td>Can occur in several disorders; investigate context</td></tr>
+<tr><td>Heinz bodies</td><td>Denatured haemoglobin</td><td>Require supravital stain for demonstration</td></tr>
+<tr><td>Pappenheimer bodies</td><td>Iron-containing granules</td><td>Confirm with iron stain when needed</td></tr>
+<tr><td>Cabot rings</td><td>Rare ring-like remnants</td><td>May occur in severe dyserythropoiesis</td></tr></table>
+</div>
+</section>
+
+<section id="anemia"><div class="tag">Block 02</div><h2>Anemia: a systematic laboratory approach</h2>
+<div class="lesson"><h3>2.1 Start with the definition and the patient context</h3><p>Anemia means haemoglobin is below the appropriate reference threshold for the person’s age, sex, pregnancy status and applicable guideline. Do not diagnose from RBC count alone. Review Hb, Hct, RBC count, MCV, MCH, RDW, reticulocytes, smear and clinical context.</p>
+<div class="diagram"><div class="node">Low Hb confirmed</div><span class="arrow">→</span><div class="node">MCV + reticulocytes</div><span class="arrow">→</span><div class="node">Smear + targeted tests</div><span class="arrow">→</span><div class="node">Clinical correlation</div></div>
+<h3>2.2 Classify by MCV</h3>
+<table><tr><th>Pattern</th><th>Think about</th><th>Useful next investigations</th></tr>
+<tr><td>Microcytic</td><td>Iron deficiency, thalassemia trait, inflammation-related iron restriction, selected sideroblastic conditions</td><td>Ferritin with inflammation context, iron/TIBC or transferrin saturation, CRP when relevant, Hb analysis if indicated</td></tr>
+<tr><td>Normocytic</td><td>Acute blood loss, haemolysis, chronic disease, renal causes, early nutritional deficiency, marrow underproduction</td><td>Reticulocyte count, renal profile, haemolysis panel, iron/B12/folate as indicated</td></tr>
+<tr><td>Macrocytic</td><td>B12/folate deficiency, alcohol/liver-related changes, medicines, reticulocytosis, marrow disorders</td><td>B12, folate according to local practice, liver tests, reticulocytes, smear review</td></tr></table>
+<h3>2.3 Reticulocytes: production response</h3><p>Reticulocytes are young RBCs recently released from marrow. A raised reticulocyte response can support blood loss or haemolysis when marrow function is adequate. A low or inappropriately normal response in anemia suggests inadequate production. Correct interpretation may require an absolute reticulocyte count or corrected index rather than percentage alone.</p>
+<div class="callout warn"><b>Common pitfall:</b> A reticulocyte percentage can look “normal” while the absolute production response is inadequate in a patient with a low RBC count. Use the laboratory’s validated calculation and reference interval.</div>
+<h3>2.4 Iron studies: interpret as a pattern</h3>
+<table><tr><th>Marker</th><th>Iron deficiency pattern (typical)</th><th>Important caveat</th></tr>
+<tr><td>Ferritin</td><td>Often low</td><td>Acute-phase reactant; inflammation can raise it</td></tr>
+<tr><td>Serum iron</td><td>Often low</td><td>Variable; not reliable alone</td></tr>
+<tr><td>Transferrin/TIBC</td><td>Often increased</td><td>Can be reduced in inflammation or liver-related conditions</td></tr>
+<tr><td>Transferrin saturation</td><td>Often reduced</td><td>Interpret with ferritin and clinical context</td></tr></table>
+<h3>2.5 Haemolysis laboratory pattern</h3><p>Possible supportive findings include increased unconjugated bilirubin, increased LDH, reduced haptoglobin and increased reticulocytes. The pattern varies with intravascular versus extravascular processes and timing. A direct antiglobulin test (DAT) helps assess immune coating of RBCs; it does not by itself establish the complete diagnosis.</p>
+</div></section>
+
+<section id="wbc"><div class="tag">Block 03</div><h2>White-cell differential and abnormal populations</h2>
+<div class="lesson"><h3>3.1 Differential count: absolute counts matter</h3><p>Percentages can mislead when the total WBC count is high or low. Calculate or review absolute neutrophil, lymphocyte, monocyte, eosinophil and basophil counts. Use the laboratory’s age-specific reference intervals.</p>
+<table><tr><th>Cell</th><th>General role</th><th>Interpretive considerations</th></tr>
+<tr><td>Neutrophil</td><td>Innate defence, especially bacterial/fungal response</td><td>Neutrophilia, left shift, toxic change, neutropenia</td></tr>
+<tr><td>Lymphocyte</td><td>Adaptive immune response and related functions</td><td>Reactive lymphocytes versus persistent clonal populations</td></tr>
+<tr><td>Monocyte</td><td>Phagocytosis and antigen presentation</td><td>Persistent monocytosis needs clinical and laboratory evaluation</td></tr>
+<tr><td>Eosinophil</td><td>Allergic/parasite-associated immune pathways</td><td>Medication, allergic, infectious and other causes</td></tr>
+<tr><td>Basophil</td><td>Mediator release and immune signalling</td><td>Persistent basophilia can warrant evaluation for myeloid disease</td></tr></table>
+<h3>3.2 Left shift and reactive change</h3><p>A left shift means increased immature granulocyte forms in peripheral blood, often in response to inflammation or marrow stress. Toxic granulation, Döhle bodies and cytoplasmic vacuolation may accompany reactive neutrophil changes. None is independently specific; correlate with symptoms, counts and other investigations.</p>
+<h3>3.3 Blasts and urgent escalation</h3><p>Blasts are immature precursor cells. Suspected circulating blasts, unexplained severe cytopenias or a concerning abnormal differential require prompt review under the laboratory’s escalation policy and confirmation by appropriate specialist testing. Morphology is an important first signal, not the final classification of a hematologic malignancy.</p>
+<div class="callout warn">Never report a suspected malignant population casually or delay escalation. Follow local critical-result, smear-review and pathologist/hematologist referral procedures.</div>
+<h3>3.4 Flow cytometry: where it fits</h3><p>Flow cytometry evaluates cell populations using antigen-expression patterns. It supports lineage assignment and characterization of abnormal populations alongside morphology, clinical data, cytogenetics and molecular studies. Panel selection, gating and interpretation require validated procedures and trained personnel.</p>
+</div></section>
+
+<section id="platelet"><div class="tag">Block 04</div><h2>Platelet evaluation and thrombocytopenia</h2>
+<div class="lesson"><h3>4.1 First exclude an artefact</h3><p>A low platelet count may be caused by platelet clumping in the collection tube, sample clotting, difficult collection or analyzer limitations. Review flags and smear. If EDTA-dependent clumping is suspected, follow the laboratory’s validated recollection and alternate-anticoagulant protocol; report limitations clearly.</p>
+<h3>4.2 Platelet morphology and count</h3><p>Assess platelet number, distribution, clumps, satellitism and size. Large platelets may be undercounted by some impedance methods. Compare automated results with smear findings and alternate methods according to SOP.</p>
+<h3>4.3 Primary hemostasis</h3><div class="diagram"><div class="node">Vessel injury</div><span class="arrow">→</span><div class="node">Adhesion (vWF)</div><span class="arrow">→</span><div class="node">Activation</div><span class="arrow">→</span><div class="node">Aggregation</div></div>
+<p>Primary hemostasis forms the initial platelet plug. Platelet count, platelet function and von Willebrand factor pathways all influence this stage. A normal platelet count does not guarantee normal platelet function.</p>
+<h3>4.4 Thrombocytopenia: broad categories</h3>
+<ul><li>Reduced production: marrow suppression, infiltration or selected nutritional/infectious causes.</li><li>Increased destruction or consumption: immune processes, microangiopathy, disseminated coagulation and other clinical conditions.</li><li>Sequestration: commonly associated with splenic enlargement.</li><li>Dilution or artefact: massive fluid/blood replacement, clumping or specimen problems.</li></ul>
+</div></section>
+
+<section id="coag"><div class="tag">Block 05</div><h2>Hemostasis and coagulation testing</h2>
+<div class="lesson"><h3>5.1 The pathway map</h3><div class="diagram"><div class="node">Extrinsic: TF + VII</div><span class="arrow">↘</span><div class="node">Common: X, V, II, I</div><span class="arrow">↗</span><div class="node">Intrinsic: XII, XI, IX, VIII</div></div>
+<p>This simplified cascade is useful for understanding screening tests. In vivo coagulation is a coordinated cell-based process; the pathway diagram is not a complete representation of physiology.</p>
+<h3>5.2 Screening tests</h3>
+<table><tr><th>Test</th><th>Broad pathway sensitivity</th><th>Common interpretive points</th></tr>
+<tr><td>PT / INR</td><td>Extrinsic and common pathway</td><td>Vitamin K antagonist monitoring, factor deficiency, liver-related changes and other causes</td></tr>
+<tr><td>aPTT</td><td>Intrinsic and common pathway</td><td>Heparin effect, factor deficiencies, inhibitors and other causes</td></tr>
+<tr><td>Thrombin time</td><td>Fibrin formation from fibrinogen</td><td>Can be affected by heparin, direct thrombin inhibitors or abnormal/low fibrinogen</td></tr>
+<tr><td>Fibrinogen</td><td>Substrate for fibrin clot</td><td>May be reduced in consumption or severe synthesis problems; can rise as an acute-phase protein</td></tr>
+<tr><td>D-dimer</td><td>Breakdown product of cross-linked fibrin</td><td>Sensitive but nonspecific; use only within an appropriate clinical pathway</td></tr></table>
+<h3>5.3 Pre-analytical requirements</h3><ul><li>Use the correct citrate tube and validated fill volume; underfilling changes the blood-to-anticoagulant ratio.</li><li>Check for clots, wrong tube, haemolysis where relevant, delayed processing and transport issues.</li><li>For patients with high hematocrit, the citrate volume may require adjustment under the laboratory SOP.</li><li>Document anticoagulant therapy and collection timing when required for interpretation.</li></ul>
+<div class="callout warn"><b>Important:</b> Never interpret PT/aPTT in isolation. Review medication history, sample quality, clinical context and local reference intervals. Critical values must follow local escalation policy.</div>
+<h3>5.4 Mixing study: concept</h3><p>A mixing study combines patient plasma with normal pooled plasma under a validated protocol. Correction may support a factor deficiency; failure to correct may suggest an inhibitor or anticoagulant effect. Time-dependent inhibitors can behave differently after incubation. Interpretation belongs within a full coagulation work-up.</p>
+</div></section>
+
+<section id="transfusion"><div class="tag">Block 06</div><h2>Transfusion science and compatibility</h2>
+<div class="lesson"><h3>6.1 Core pre-transfusion checks</h3><ul><li>Correct patient identification and sample labelling at collection.</li><li>ABO and RhD typing using validated methods and required controls.</li><li>Antibody screen to detect clinically significant unexpected antibodies.</li><li>Compatibility testing/crossmatch according to patient and component requirements.</li><li>Review historical antibodies and special transfusion requirements.</li></ul>
+<h3>6.2 ABO principle</h3><p>ABO antigens are present on RBCs and corresponding antibodies may be present in plasma. Forward grouping tests RBC antigens; reverse grouping tests plasma antibodies. The two results should agree. Any discrepancy must be investigated and resolved under SOP before routine issue.</p>
+<table><tr><th>Group</th><th>RBC antigen pattern</th><th>Expected plasma antibody pattern*</th></tr>
+<tr><td>A</td><td>A</td><td>Anti-B</td></tr><tr><td>B</td><td>B</td><td>Anti-A</td></tr><tr><td>AB</td><td>A and B</td><td>Usually neither anti-A nor anti-B</td></tr><tr><td>O</td><td>Neither A nor B</td><td>Anti-A and anti-B</td></tr></table>
+<p class="small">*Simplified teaching pattern. Age, immune status, recent transfusion, transplantation and technical factors can affect results.</p>
+<h3>6.3 Transfusion reactions: laboratory role</h3><p>If a reaction is suspected, follow the institutional transfusion-reaction protocol immediately. The laboratory may perform identity checks, visual inspection, repeat grouping/compatibility checks, DAT and additional investigations as directed. Do not independently decide to restart or continue a transfusion; clinical teams follow policy.</p>
+<h3>6.4 Component quality concepts</h3><p>Know the locally approved specifications for component identity, storage, temperature monitoring, expiry, transport, visual inspection and traceability. Never substitute remembered universal numbers for the current national standard, product label or institutional SOP.</p>
+</div></section>
+
+<section id="quality"><div class="tag">Block 07</div><h2>Hematology quality assurance and troubleshooting</h2>
+<div class="lesson"><h3>7.1 Total testing process</h3><div class="diagram"><div class="node">Pre-analytical</div><span class="arrow">→</span><div class="node">Analytical</div><span class="arrow">→</span><div class="node">Post-analytical</div></div>
+<p>Many laboratory errors occur before analysis: patient/sample identification, collection, tube selection, mixing, transport and storage. Analytical quality cannot rescue an incorrectly identified or unsuitable specimen.</p>
+<h3>7.2 Internal quality control</h3><p>Run appropriate control materials at defined intervals and after relevant maintenance, calibration or reagent events as specified by SOP. Review trends and shifts, not only whether a value falls within limits. Do not release patient results when QC acceptance criteria are not met.</p>
+<h3>7.3 Accuracy, precision and bias</h3><table><tr><th>Term</th><th>Meaning</th><th>Example concept</th></tr>
+<tr><td>Accuracy</td><td>Closeness to an accepted reference value</td><td>How close the measured Hb is to the target</td></tr>
+<tr><td>Precision</td><td>Agreement among repeated measurements</td><td>How tightly repeated control results cluster</td></tr>
+<tr><td>Bias</td><td>Systematic difference from a reference</td><td>Repeatedly reading high or low</td></tr>
+<tr><td>Random error</td><td>Unpredictable variation</td><td>Scatter between replicate measurements</td></tr></table>
+<h3>7.4 Analyzer flags and delta checks</h3><p>Flags are prompts for review, not diagnoses. Delta checks compare current and previous results to identify unexpected changes. Confirm patient identity, sample integrity and clinical plausibility before deciding whether to repeat, recollect, smear-review or escalate.</p>
+<h3>7.5 Documentation essentials</h3><ul><li>Record QC, maintenance, lot numbers and corrective actions as required.</li><li>Document repeats, dilution, manual review and amended reports.</li><li>Use controlled SOP versions and competency records.</li><li>Participate in external quality assessment/proficiency testing and investigate unsatisfactory performance.</li></ul>
+</div></section>
+
+<section id="cases"><div class="tag">Block 08</div><h2>Clinical laboratory reasoning cases</h2>
+<div class="lesson"><h3>Case 1 — Microcytic pattern</h3><p>A CBC shows reduced Hb and low MCV. RDW is increased. The smear shows microcytosis and hypochromia. What is the next best laboratory reasoning step?</p><p><b>Learning point:</b> Evaluate iron status using ferritin and complementary iron studies in context; consider inflammation and other causes. Do not label iron deficiency from MCV alone.</p>
+<h3>Case 2 — Unexpected low platelet count</h3><p>The analyzer reports thrombocytopenia and a platelet-clump flag. The smear shows platelet aggregates.</p><p><b>Learning point:</b> Suspect pseudothrombocytopenia. Follow validated recollection/alternate anticoagulant procedure and report the limitation. Do not treat the number as a confirmed in-vivo platelet count.</p>
+<h3>Case 3 — Prolonged aPTT</h3><p>A patient sample has prolonged aPTT with a normal PT.</p><p><b>Learning point:</b> First verify specimen quality and anticoagulant/medication context. A structured work-up may include repeat testing, thrombin time, anti-Xa or mixing study depending on local protocol and clinical question.</p>
+<h3>Case 4 — Possible haemolysis</h3><p>Hb is reduced, reticulocytes are increased, LDH and indirect bilirubin are elevated, and haptoglobin is reduced.</p><p><b>Learning point:</b> This combination supports haemolysis but does not identify its cause. Correlate smear, DAT and clinical findings; distinguish immune from non-immune causes through appropriate testing.</p>
+</div></section>
+
+<section id="quiz"><div class="tag">Knowledge check</div><h2>12 MCQs with instant explanations</h2>
+<div id="quizArea"></div><div class="card"><b id="score">Score: 0 / 12</b><p class="muted" id="scoreNote">Attempt each question to track your score.</p><button class="secondary" onclick="resetQuiz()">Reset quiz</button></div>
+</section>
+<section id="checklist"><div class="tag">Revision tracker</div><h2>Mark your learning blocks complete</h2><div class="lesson" id="checks"></div></section>
+</main>
+<footer><div class="wrap">MLT Global Quest · Learn carefully, correlate clinically, follow validated SOPs.</div><p class="small">Educational content only. It does not replace institutional procedures, specialist interpretation, current standards or clinical judgement.</p></footer>
+<script>
+const questions=[
+["Which parameter primarily describes average RBC size?","MCV","MCH","MCHC","RDW",0,"MCV is the mean corpuscular volume and reflects average RBC size."],
+["A smear shows increased central pallor. Which term describes this?","Anisocytosis","Hypochromia","Poikilocytosis","Polychromasia",1,"Hypochromia describes reduced haemoglobinization and increased central pallor."],
+["Which test helps assess immune coating of red cells?","DAT","PT","Bleeding time","D-dimer",0,"The direct antiglobulin test detects immunoglobulin and/or complement bound to RBCs."],
+["Why can reticulocyte percentage alone mislead in anemia?","It measures platelets","It may not reflect absolute production","It measures iron stores","It is a coagulation test",1,"An absolute count or corrected index may better represent marrow response."],
+["What should be checked first when a low platelet count has a clump flag?","Assume marrow failure","Ignore the flag","Review smear and specimen","Release without comment",2,"Clumping can cause pseudothrombocytopenia; follow the validated recollection protocol."],
+["PT/INR broadly evaluates which pathway grouping?","Intrinsic only","Extrinsic and common","Platelet adhesion","Fibrinolysis only",1,"PT is sensitive to the extrinsic and common pathway factors."],
+["An underfilled citrate tube can cause which problem?","Incorrect blood-to-anticoagulant ratio","Higher platelet production","More RBC antigens","False ABO group",0,"Citrate tube fill is important for valid coagulation testing."],
+["Which is a DNA-remnant RBC inclusion?","Howell–Jolly body","Heinz body","Pappenheimer body","Basophilic stippling",0,"Howell–Jolly bodies are nuclear DNA remnants."],
+["A mixing study that corrects may support which possibility?","Factor deficiency","Always lupus anticoagulant","High platelet count","Iron deficiency",0,"Correction can support a factor deficiency, but interpretation depends on protocol and context."],
+["Forward ABO grouping tests for:","Plasma antibodies","RBC antigens","Fibrinogen","Platelet function",1,"Forward grouping identifies A/B antigens on patient red cells."],
+["Which QC property means repeated results agree closely?","Precision","Bias","Sensitivity","Specificity",0,"Precision describes agreement among repeated measurements."],
+["Analyzer flags should be treated as:","Final diagnosis","Prompts for review and correlation","Proof of malignancy","A reason to ignore the smear",1,"Flags require review with sample quality, CBC, smear and clinical context."]
+];
+let answers={};
+function renderQuiz(){const area=document.getElementById('quizArea');area.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='quiz';d.innerHTML=`<b>${i+1}. ${q[0]}</b><div>${q.slice(1,5).map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${v}</label>`).join('')}</div><button onclick="check(${i})">Check answer</button><div class="feedback" id="f${i}"></div>`;area.appendChild(d)})}
+function check(i){let chosen=document.querySelector(`input[name=q${i}]:checked`);let f=document.getElementById('f'+i);if(!chosen){f.style.display='block';f.className='feedback bad';f.textContent='Choose one option first.';return}let ok=Number(chosen.value)===questions[i][5];answers[i]=ok;f.style.display='block';f.className='feedback '+(ok?'good':'bad');f.textContent=(ok?'Correct. ':'Not quite. Correct answer: '+questions[i][1]+'. ')+questions[i][6];updateScore()}
+function updateScore(){let n=Object.values(answers).filter(Boolean).length;document.getElementById('score').textContent=`Score: ${n} / 12`;document.getElementById('scoreNote').textContent=`Attempted: ${Object.keys(answers).length} / 12`}
+function resetQuiz(){answers={};renderQuiz();updateScore()}
+const blocks=['Peripheral smear morphology','Anemia approach','WBC differential and abnormal populations','Platelet evaluation','Hemostasis and coagulation','Transfusion science','Quality assurance','Clinical reasoning cases','MCQ practice'];
+function loadChecks(){let el=document.getElementById('checks');let saved=JSON.parse(localStorage.getItem('mltHemaAdvDone')||'[]');el.innerHTML=blocks.map((b,i)=>`<label class="option"><input type="checkbox" data-i="${i}" ${saved.includes(i)?'checked':''}> ${b}</label>`).join('');el.querySelectorAll('input').forEach(x=>x.addEventListener('change',saveChecks));updateProgress()}
+function saveChecks(){let a=[...document.querySelectorAll('#checks input:checked')].map(x=>Number(x.dataset.i));localStorage.setItem('mltHemaAdvDone',JSON.stringify(a));updateProgress()}
+function updateProgress(){let a=JSON.parse(localStorage.getItem('mltHemaAdvDone')||'[]');let p=Math.round(a.length/blocks.length*100);document.getElementById('bar').style.width=p+'%';document.getElementById('doneCount').textContent=p+'%'}
+document.getElementById('angle').addEventListener('input',e=>{document.getElementById('rbc').style.transform=`rotateX(${e.target.value}deg)`;document.getElementById('angleText').textContent=e.target.value+'°'});
+renderQuiz();loadChecks();
+</script>
+</body></html>
