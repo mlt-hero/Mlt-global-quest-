@@ -118,7 +118,7 @@
 <article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
 <article class="card" data-title="bone marrow aspiration biopsy hematopoiesis leukemia myeloma" data-status="roadmap"><div class="card-top"><span class="number">TRACK 10</span><span class="status plan">Roadmap</span></div><div class="ico">🦴</div><h3>Bone Marrow & Hematological Disorders</h3><p>Marrow architecture, lineage assessment, broad neoplastic categories and diagnostic work-up principles.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="9">Mark complete</button></div></article>
 <article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="available"><div class="card-top"><span class="number">TRACK 11</span><span class="status live">Available lesson</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders, HPLC/electrophoresis and interpretation cases.</p><div class="card-bottom"><a href="#hemoglobinopathy-masterclass">Open hemoglobinopathy masterclass ↗</a><button type="button" data-done="10">Mark complete</button></div></article>
-<article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="roadmap"><div class="card-top"><span class="number">TRACK 12</span><span class="status plan">Roadmap</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Measurement principles, histograms, scattergrams, flags, calibration, QC and error investigation.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="11">Mark complete</button></div></article>
+<article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="available"><div class="card-top"><span class="number">TRACK 12</span><span class="status live">Available lesson</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Analyzer principles, 3-part vs 5-part systems, CBC flags, QC interpretation, Westgard rules and troubleshooting.</p><div class="card-bottom"><a href="#hematology-analyzer-qc-advanced">Open analyzer & QC masterclass ↗</a><button type="button" data-done="11">Mark complete</button></div></article>
 <article class="card" data-title="laboratory quality assurance pre analytical analytical post analytical safety" data-status="roadmap"><div class="card-top"><span class="number">TRACK 13</span><span class="status plan">Roadmap</span></div><div class="ico">🛡️</div><h3>Quality, Safety & Professional Practice</h3><p>Pre-analytical to post-analytical quality, biosafety, documentation and professional communication.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="12">Mark complete</button></div></article>
 <article class="card" data-title="exam pyq mcq cases integrated diagnostics revision" data-status="roadmap"><div class="card-top"><span class="number">TRACK 14</span><span class="status plan">Roadmap</span></div><div class="ico">🎯</div><h3>Integrated Cases & Exam Practice</h3><p>Case-based interpretation, PYQ mapping, MCQ explanations, revision cycles and exam strategy.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="13">Mark complete</button></div></article>
 </div><div class="empty" id="empty">No matching track. Try a different keyword or filter.</div></section>
@@ -2396,5 +2396,111 @@ draw();
 })();
 </script>
 </section>
+
+
+<section id="hematology-analyzer-qc-advanced" aria-labelledby="haqc-title" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
+<style>
+#hematology-analyzer-qc-advanced{--ha-cyan:#55d9e8;--ha-gold:#ffcf70;--ha-muted:#a9bfd3}
+#hematology-analyzer-qc-advanced .ha-kicker{font-size:11px;letter-spacing:1.4px;font-weight:900;color:var(--ha-cyan)}
+#hematology-analyzer-qc-advanced h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#hematology-analyzer-qc-advanced h3{color:#bceeff;margin:18px 0 9px}
+#hematology-analyzer-qc-advanced p,#hematology-analyzer-qc-advanced li{line-height:1.6;color:#d4e5f3}
+#hematology-analyzer-qc-advanced .ha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hematology-analyzer-qc-advanced .ha-card{background:#0b1b2c;border:1px solid #34536d;border-radius:14px;padding:14px;min-width:0}
+#hematology-analyzer-qc-advanced .ha-tag{display:inline-block;border:1px solid #39728a;color:#9cebf0;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}
+#hematology-analyzer-qc-advanced table{width:100%;border-collapse:collapse;font-size:13px}
+#hematology-analyzer-qc-advanced th,#hematology-analyzer-qc-advanced td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hematology-analyzer-qc-advanced th{background:#173650;color:#bceeff}
+#hematology-analyzer-qc-advanced .ha-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hematology-analyzer-qc-advanced button:focus-visible{outline:3px solid var(--ha-gold);outline-offset:3px}
+#hematology-analyzer-qc-advanced .ha-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;margin-top:10px;min-height:48px}
+@media(max-width:650px){#hematology-analyzer-qc-advanced table{font-size:11px}#hematology-analyzer-qc-advanced th,#hematology-analyzer-qc-advanced td{padding:6px}}
+</style>
+<div class="ha-kicker">HEMATOLOGY · TRACK 12 · ADVANCED INSTRUMENTATION & QUALITY CONTROL</div>
+<h2 id="haqc-title">Analyzer QC & Troubleshooting: Advanced Bench Masterclass</h2>
+<p>इस extension में पहले से मौजूद analyzer principles, histogram/scattergram atlas और CBC practical simulator को दोहराया नहीं गया है। यहाँ उन gaps पर focus है: 3-part vs 5-part differential, QC chart reasoning, Westgard rule patterns और documented corrective-action logic.</p>
+<div class="ha-grid">
+<div class="ha-card"><span class="ha-tag">EXISTING MODULE</span><h3>Analyzer principles</h3><p>Impedance, optical/flow methods, hemoglobin photometry, histograms और illustrative scattergrams पहले से Visual Atlas में हैं।</p><p><a href="#cbc-analyzer-visual-atlas">Open existing visual atlas ↗</a></p></div>
+<div class="ha-card"><span class="ha-tag">EXISTING MODULE</span><h3>Flag-to-smear cases</h3><p>Microcytic, macrocytic और platelet-clump simulated cases पहले से practical simulator में हैं।</p><p><a href="#hematology-analyzer-practical-simulator">Open existing practical simulator ↗</a></p></div>
+</div>
+<h3>1 · 3-part vs 5-part differential analyzers</h3>
+<div class="ha-card">
+<table><thead><tr><th>Feature</th><th>3-part differential</th><th>5-part differential</th></tr></thead><tbody>
+<tr><td>Typical WBC groups</td><td>Three broad populations: lymphocytes, mid-sized cells (MID), granulocytes (GRAN)</td><td>Neutrophils, lymphocytes, monocytes, eosinophils and basophils reported separately</td></tr>
+<tr><td>Common principle</td><td>Often impedance-based volume distribution with platform-specific lysis/reagent steps</td><td>Often combines volume, optical scatter and/or fluorescence channels; exact design varies</td></tr>
+<tr><td>Information</td><td>Useful routine differential grouping, less lineage detail</td><td>More detailed differential and additional flags/parameters on supported systems</td></tr>
+<tr><td>Limitations</td><td>Abnormal or overlapping populations may not be resolved into individual leukocyte classes</td><td>Flags and scattergrams still require model-specific interpretation and smear correlation when indicated</td></tr>
+</tbody></table>
+<p><b>Remember:</b> “3-part” and “5-part” describe differential reporting capability, not a universal analyzer architecture. Manufacturers use different channels, reagents, algorithms and flag thresholds.</p>
+</div>
+<h3>2 · Internal quality control (IQC): what the chart tells you</h3>
+<div class="ha-card">
+<p>Levey–Jennings chart में control result को time/run के साथ plot करते हैं. Centre line mean है; ±1 SD, ±2 SD और ±3 SD bands expected analytical variation को visualize करते हैं. नीचे का plot illustrative है.</p>
+<svg viewBox="0 0 720 300" role="img" aria-label="Illustrative Levey Jennings chart showing mean and standard deviation control limits" style="width:100%;height:auto">
+<rect x="70" y="25" width="610" height="225" rx="10" fill="#0a1929" stroke="#35536d"/>
+<g stroke="#35536d" stroke-dasharray="5 5"><path d="M70 55H680 M70 85H680 M70 115H680 M70 145H680 M70 175H680 M70 205H680 M70 235H680"/></g>
+<g fill="#bceeff" font-size="12" text-anchor="end"><text x="62" y="59">+3SD</text><text x="62" y="89">+2SD</text><text x="62" y="119">+1SD</text><text x="62" y="149">Mean</text><text x="62" y="179">−1SD</text><text x="62" y="209">−2SD</text><text x="62" y="239">−3SD</text></g>
+<path d="M70 145H680" stroke="#55d9e8" stroke-width="2.5"/>
+<path d="M70 85H680 M70 205H680" stroke="#ffcf70" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M70 55H680 M70 235H680" stroke="#ef8e83" stroke-width="2" stroke-dasharray="3 5"/>
+<polyline points="95,139 155,128 215,151 275,116 335,124 395,101 455,94 515,77 575,64 635,49" fill="none" stroke="#9c9bff" stroke-width="3"/>
+<g fill="#9c9bff"><circle cx="95" cy="139" r="5"/><circle cx="155" cy="128" r="5"/><circle cx="215" cy="151" r="5"/><circle cx="275" cy="116" r="5"/><circle cx="335" cy="124" r="5"/><circle cx="395" cy="101" r="5"/><circle cx="455" cy="94" r="5"/><circle cx="515" cy="77" r="5"/><circle cx="575" cy="64" r="5"/><circle cx="635" cy="49" r="6" stroke="#ffcf70" stroke-width="2"/></g>
+<g fill="#a9bfd3" font-size="11" text-anchor="middle"><text x="95" y="270">1</text><text x="215" y="270">3</text><text x="335" y="270">5</text><text x="455" y="270">7</text><text x="575" y="270">9</text><text x="635" y="270">10</text><text x="375" y="291">Sequential QC run</text></g>
+</svg>
+<p><b>Chart reading:</b> A gradual one-direction movement suggests a possible trend; repeated results on one side of the mean suggest a possible shift. A single point beyond a limit can indicate an out-of-control event. Always apply the laboratory’s predefined QC plan rather than judging by appearance alone.</p>
+</div>
+<h3>3 · Westgard rules: pattern recognition</h3>
+<div class="ha-card">
+<table><thead><tr><th>Rule</th><th>Teaching interpretation</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>1₂s</td><td>One control exceeds ±2 SD</td><td>Usually a warning trigger in a multi-rule scheme; investigate other rules/context.</td></tr>
+<tr><td>1₃s</td><td>One control exceeds ±3 SD</td><td>Common rejection signal; investigate the run according to QC plan.</td></tr>
+<tr><td>2₂s</td><td>Two consecutive control results exceed the same ±2 SD side</td><td>Suggests systematic error.</td></tr>
+<tr><td>R₄s</td><td>Two results in a run differ by more than 4 SD in opposite directions</td><td>Suggests random error; interpretation depends on the control design.</td></tr>
+<tr><td>4₁s</td><td>Four consecutive results exceed the same ±1 SD side</td><td>Suggests systematic shift.</td></tr>
+<tr><td>10x</td><td>Ten consecutive results fall on one side of the mean</td><td>Suggests persistent systematic shift.</td></tr>
+</tbody></table>
+<p>Rule sets are not universal. Select rules according to number of control levels, analytical performance, allowable error, clinical risk and the laboratory’s validated SOP. Do not apply a rule mechanically outside its defined design.</p>
+</div>
+<h3>4 · QC failure: corrective-action pathway</h3>
+<div class="ha-grid">
+<div class="ha-card"><b>01 · Hold affected release</b><p>Follow local policy for results since the last acceptable QC event; do not release results that the laboratory has placed on hold.</p></div>
+<div class="ha-card"><b>02 · Verify the QC event</b><p>Check control identity, lot, expiry, preparation, storage, mixing, target/limits and transcription.</p></div>
+<div class="ha-card"><b>03 · Inspect analytical system</b><p>Review reagent status, calibration status, maintenance messages, temperature, aspiration/probe issues and instrument flags according to manufacturer instructions.</p></div>
+<div class="ha-card"><b>04 · Correct and document</b><p>Perform only approved corrective steps, rerun controls as required, document root cause and acceptance, then assess patient-result impact.</p></div>
+</div>
+<h3>5 · Troubleshooting matrix</h3>
+<div class="ha-card">
+<table><thead><tr><th>Observed pattern</th><th>Possible source to investigate</th><th>Review principle</th></tr></thead><tbody>
+<tr><td>Sudden QC shift after reagent lot change</td><td>Lot-to-lot difference, target assignment, reagent condition</td><td>Verify lot acceptance and assigned ranges; compare per SOP.</td></tr>
+<tr><td>Gradual QC trend</td><td>Reagent deterioration, environmental drift, gradual instrument change</td><td>Review trend, maintenance and stability history.</td></tr>
+<tr><td>Random scattered QC points</td><td>Imprecision, inconsistent preparation, aspiration or environmental variation</td><td>Check repeatability and handling; investigate instrument messages.</td></tr>
+<tr><td>Patient result conflicts with clinical picture</td><td>Clot, sample mix-up, interference, flags or delta discrepancy</td><td>Pause and verify identity/specimen, review flags and smear as indicated.</td></tr>
+<tr><td>Unexpected platelet low with clump flag</td><td>Platelet aggregation or specimen issue</td><td>Use smear review and validated recollection/alternate-count procedure.</td></tr>
+</tbody></table>
+</div>
+<h3>6 · Interactive QC reasoning quiz</h3>
+<div class="ha-card ha-quiz" id="ha-qc-quiz">
+<div class="ha-tag" id="ha-qcount">CASE 1 / 5</div><h3 id="ha-question">Loading…</h3><div id="ha-options"></div>
+<div class="ha-feedback" id="ha-feedback" aria-live="polite">Choose the best interpretation.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="ha-next" style="width:auto;padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next case →</button><button type="button" id="ha-restart" style="width:auto;padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div>
+</div>
+<p style="color:#9fb5c9;font-size:12px">Educational module only. Analyzer-specific flags, maintenance, calibration and QC acceptance must follow the instrument operator manual, validated method and laboratory SOP. This lesson does not replace supervised bench training.</p>
+</section>
+<script>
+(()=>{const root=document.getElementById('hematology-analyzer-qc-advanced');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const cases=[
+{q:'One control result is just beyond +2 SD, but not beyond +3 SD. In a typical multi-rule scheme, what is 1₂s?',o:['A warning rule that prompts evaluation of other rules','Automatic proof of random error','Always an automatic rejection by itself'],a:0,e:'Correct. 1₂s is commonly used as a warning rule in a multi-rule system. Apply the laboratory’s validated QC strategy.'},
+{q:'One control result exceeds +3 SD. Which rule is represented?',o:['1₃s','10x','R₄s'],a:0,e:'Correct. 1₃s is a common rejection signal. Follow the defined hold, investigation and corrective-action workflow.'},
+{q:'Four consecutive QC results lie above +1 SD on the same side of the mean. Which pattern may be present?',o:['4₁s','R₄s','1₂s only'],a:0,e:'Correct. 4₁s indicates four consecutive results beyond 1 SD on the same side and suggests systematic error.'},
+{q:'A QC chart shows a gradual upward drift over multiple runs. What is the best interpretation?',o:['Possible trend; investigate reagent, environment and instrument stability','A confirmed patient diagnosis','Proof that every patient result is falsely high'],a:0,e:'Correct. A trend can reflect gradual systematic change. Investigate the process and evaluate patient-result impact per SOP.'},
+{q:'After QC rejection, what should happen before affected patient results are released?',o:['Follow the hold and corrective-action SOP, restore acceptable QC and assess impact','Ignore the QC if patient values look plausible','Delete the failed QC point'],a:0,e:'Correct. Preserve records, investigate, correct, document acceptable QC and assess any patient results potentially affected.'}
+];let i=0,answered=false;
+const $=id=>root.querySelector('#'+id);
+function draw(){answered=false;const c=cases[i];$('ha-qcount').textContent='CASE '+(i+1)+' / '+cases.length;$('ha-question').textContent=c.q;$('ha-options').innerHTML=c.o.map((x,n)=>'<button type="button" data-ha-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+x+'</button>').join('');$('ha-feedback').textContent='Choose the best interpretation.';}
+$('ha-options').addEventListener('click',e=>{const b=e.target.closest('[data-ha-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('ha-feedback').textContent=(Number(b.dataset.haOpt)===c.a?'✓ Correct. ':'Review this concept. ')+c.e;root.querySelectorAll('[data-ha-opt]').forEach(x=>x.disabled=true);});
+$('ha-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});
+$('ha-restart').addEventListener('click',()=>{i=0;draw();});draw();
+})();
+</script>
 
 </body></html>
