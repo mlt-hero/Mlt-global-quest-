@@ -16,6 +16,59 @@
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><b>MLT GLOBAL QUEST</b><small>Hematology Learning Center</small></div></div><nav class="links"><a href="mlt-global-quest-home-dashboard.html">← Dashboard</a><a href="mlt-global-quest-complete-subject-hub.html">All Subjects</a></nav></header>
 <section class="hero"><div class="eyebrow">SUBJECT COMMAND CENTER · BMLT / MMLT / PROFESSIONAL</div><h1>Hematology<br><span style="color:var(--cyan)">Learning Center</span></h1><p>Build hematology knowledge in the right order — from blood-cell foundations to morphology, diagnostic reasoning, hemostasis and transfusion science. Learn the concept, understand the laboratory connection, then test your reasoning.</p><div class="chips"><span class="chip">Foundation → Advanced</span><span class="chip">Theory + Morphology</span><span class="chip">Clinical Correlation</span><span class="chip">Exam Preparation</span></div></section>
 <div class="stats"><div class="stat"><b>14</b><span>Learning tracks mapped</span></div><div class="stat"><b>3</b><span>Existing learning resources linked</span></div><div class="stat"><b>4</b><span>Progressive learning phases</span></div><div class="stat"><b>1</b><span>Unified subject pathway</span></div></div>
+
+<section class="section visual-lab" id="visual-foundation">
+<style>
+.visual-lab .visual-card{background:linear-gradient(145deg,#102a42,#0a1b2c);border:1px solid #31516c;border-radius:18px;padding:16px;margin:12px 0;overflow:hidden}
+.visual-lab .visual-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visual-lab .visual-head small{color:var(--cyan);font-weight:900;letter-spacing:1.3px}
+.visual-lab .flowline{display:grid;grid-template-columns:repeat(6,minmax(105px,1fr));gap:17px;align-items:center;overflow-x:auto;padding:20px 4px 12px}
+.visual-lab .flow-node{position:relative;min-height:104px;border:1px solid #47718e;border-radius:14px;background:#153650;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px;cursor:pointer;color:var(--text);transition:.2s}
+.visual-lab .flow-node:after{content:"➜";position:absolute;right:-17px;color:var(--gold);font-size:19px;top:38px}
+.visual-lab .flow-node:last-child:after{display:none}
+.visual-lab .flow-node[aria-pressed=true]{border-color:var(--cyan);box-shadow:0 0 0 2px #65e2eb35,0 0 22px #65e2eb25;transform:translateY(-3px)}
+.visual-lab .cell-dot{width:33px;height:33px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffd2d9,#d85b79 48%,#792442 78%);box-shadow:inset 0 0 8px #5e1831,0 0 14px #dc668455;margin-bottom:7px;animation:cellPulse 2.5s ease-in-out infinite}
+.visual-lab .flow-node:nth-child(2) .cell-dot{background:radial-gradient(circle,#f4d3a0,#bd8658 65%,#74452f)}
+.visual-lab .flow-node:nth-child(3) .cell-dot{background:radial-gradient(circle,#ffd0a8,#d98a72 65%,#874b50)}
+.visual-lab .flow-node:nth-child(4) .cell-dot{background:radial-gradient(circle,#ffc0cb,#d85a72 65%,#782b49)}
+.visual-lab .flow-node:nth-child(5) .cell-dot{background:radial-gradient(circle,#f5a6ba,#b94265 65%,#6e2042)}
+.visual-lab .flow-node:nth-child(6) .cell-dot{width:42px;height:28px;border-radius:50%;background:radial-gradient(ellipse,#f3a4b1 0 27%,#c74c68 55%,#7a2446 100%);transform:rotateX(55deg)}
+.visual-lab .flow-node b{font-size:11px}.visual-lab .flow-node span{font-size:9px;color:#b9cede;margin-top:3px}
+.visual-lab .explain{background:#091a2a;border:1px solid #294963;border-radius:12px;padding:13px;min-height:68px;color:#d5e7f5;font-size:12px}
+.visual-lab .life-track{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.visual-lab .life-step{border:1px solid #31516c;border-radius:12px;padding:12px;background:#0b1e30;position:relative}
+.visual-lab .life-step strong{display:block;color:var(--cyan);font-size:11px}.visual-lab .life-step p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.visual-lab .pulse-bar{height:5px;border-radius:10px;background:linear-gradient(90deg,#65e2eb,#aaa1ff,#ff8f9b);background-size:200% 100%;animation:flowGlow 3s linear infinite;margin-top:13px}
+@keyframes cellPulse{50%{transform:scale(1.12);filter:brightness(1.2)}}@keyframes flowGlow{to{background-position:200% 0}}
+@media(max-width:650px){.visual-lab .life-track{grid-template-columns:repeat(2,1fr)}.visual-lab .flowline{grid-template-columns:repeat(6,112px)}}
+@media(prefers-reduced-motion:reduce){.visual-lab *{animation:none!important;transition:none!important}}
+</style>
+<div class="section-head"><div><h2>Visual Biology Lab</h2><p>Animated learning diagrams — select a stage to understand what changes.</p></div></div>
+<div class="visual-card">
+<div class="visual-head"><div><small>DIAGRAM 01 · ERYTHROPOIESIS</small><h3 style="margin:5px 0">How a red blood cell develops</h3></div><span class="status live">Interactive pathway</span></div>
+<p class="muted" style="font-size:11px">A simplified teaching pathway. Real marrow development includes additional intermediate stages and regulatory signals.</p>
+<div class="flowline" role="group" aria-label="Erythroid development stages">
+<button class="flow-node" data-stage="0" aria-pressed="true"><i class="cell-dot"></i><b>Hematopoietic stem cell</b><span>Multipotent origin</span></button>
+<button class="flow-node" data-stage="1" aria-pressed="false"><i class="cell-dot"></i><b>Myeloid progenitor</b><span>Lineage commitment</span></button>
+<button class="flow-node" data-stage="2" aria-pressed="false"><i class="cell-dot"></i><b>Erythroid progenitor</b><span>BFU-E / CFU-E</span></button>
+<button class="flow-node" data-stage="3" aria-pressed="false"><i class="cell-dot"></i><b>Proerythroblast</b><span>Early nucleated cell</span></button>
+<button class="flow-node" data-stage="4" aria-pressed="false"><i class="cell-dot"></i><b>Reticulocyte</b><span>RNA remnants remain</span></button>
+<button class="flow-node" data-stage="5" aria-pressed="false"><i class="cell-dot"></i><b>Mature RBC</b><span>Flexible, anucleate cell</span></button>
+</div>
+<div class="explain" id="erythroExplain" aria-live="polite"><b>Hematopoietic stem cell:</b> A self-renewing marrow cell capable of producing multiple blood-cell lineages. Signals and lineage commitment guide later differentiation.</div>
+<div class="pulse-bar"></div>
+</div>
+<div class="visual-card">
+<div class="visual-head"><div><small>DIAGRAM 02 · RBC LIFE CYCLE</small><h3 style="margin:5px 0">From marrow to circulation and clearance</h3></div><span class="status live">Animated process map</span></div>
+<div class="life-track">
+<div class="life-step"><strong>01 · Production</strong><p>Marrow erythropoiesis is regulated partly by erythropoietin, iron, B12, folate and marrow health.</p></div>
+<div class="life-step"><strong>02 · Maturation</strong><p>Reticulocytes enter blood and mature as residual RNA decreases.</p></div>
+<div class="life-step"><strong>03 · Circulation</strong><p>Mature RBCs transport oxygen and carbon dioxide while maintaining deformability.</p></div>
+<div class="life-step"><strong>04 · Clearance</strong><p>Ageing RBCs are removed mainly by macrophages in the reticuloendothelial system; iron is recycled.</p></div>
+</div>
+<div class="explain" style="margin-top:10px"><b>MLT connection:</b> Reticulocyte count reflects marrow response; CBC indices describe circulating RBC populations; smear morphology adds visual evidence. Interpret them together.</div>
+</div>
+</section>
 <section class="section"><div class="section-head"><div><h2>Your learning progress</h2><p>Mark tracks as you study. Progress saves locally on this device.</p></div></div><div class="progress"><div class="progress-meta"><span id="progressLabel">0 of 14 tracks completed</span><b id="progressPct">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div><button class="btn" id="resetProgress" type="button">Reset track progress</button></div></section>
 <section class="section" id="tracks"><div class="section-head"><div><h2>Explore the hematology curriculum</h2><p>Search or filter the tracks. “Available lesson” opens a current learning file; roadmap tracks are mapped for future content development.</p></div></div>
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Search topics: anemia, CBC, coagulation..." aria-label="Search hematology tracks"><div class="filters" role="group" aria-label="Filter tracks"><button class="active" data-filter="all">All</button><button data-filter="available">Available lessons</button><button data-filter="roadmap">Roadmap</button></div></div>
@@ -49,6 +102,19 @@ function filter(){const q=search.value.trim().toLowerCase(),mode=document.queryS
 cards.forEach(card=>card.querySelector('[data-done]').addEventListener('click',()=>{const id=Number(card.querySelector('[data-done]').dataset.done);done=done.includes(id)?done.filter(x=>x!==id):[...done,id].sort((a,b)=>a-b);try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}update();}));
 search.addEventListener('input',filter);document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter();}));
 document.getElementById('resetProgress').addEventListener('click',()=>{if(confirm('Reset hematology track progress on this device?')){done=[];try{localStorage.removeItem(KEY);}catch(e){}update();}});
+const stageNotes=[
+'<b>Hematopoietic stem cell:</b> A self-renewing marrow cell capable of producing multiple blood-cell lineages. Signals and lineage commitment guide later differentiation.',
+'<b>Myeloid progenitor:</b> A committed branch that can produce erythroid, megakaryocytic, granulocytic and monocytic lineages. This diagram follows its erythroid branch.',
+'<b>Erythroid progenitors:</b> BFU-E and CFU-E represent progressively committed erythroid progenitors. Erythropoietin supports survival and proliferation, especially at later progenitor stages.',
+'<b>Proerythroblast:</b> The first morphologically recognizable erythroid precursor. The nucleus is prominent; successive erythroblast stages accumulate haemoglobin and condense the nucleus.',
+'<b>Reticulocyte:</b> A recently released, anucleate young RBC containing residual ribosomal RNA. Supravital staining can demonstrate this RNA; the reticulocyte count helps assess marrow response.',
+'<b>Mature RBC:</b> A flexible, biconcave, anucleate cell specialized for gas transport. Its morphology and indices are assessed with CBC and peripheral smear.'
+];
+document.querySelectorAll('.flow-node').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.flow-node').forEach(x=>x.setAttribute('aria-pressed','false'));
+ btn.setAttribute('aria-pressed','true');
+ document.getElementById('erythroExplain').innerHTML=stageNotes[Number(btn.dataset.stage)];
+}));
 update();filter();
 })();
 </script></body></html>
