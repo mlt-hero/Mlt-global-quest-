@@ -1879,4 +1879,110 @@ render();
 </script>
 </section>
 
+
+<section id="peripheral-blood-smear-master-lab" aria-labelledby="pbsm-title" style="margin:34px 0;padding:clamp(16px,3vw,28px);border:1px solid #36536e;border-radius:22px;background:linear-gradient(145deg,#101b2d,#172b40);color:#edf5fc">
+<style>
+#peripheral-blood-smear-master-lab{--pb-cyan:#65ddeb;--pb-gold:#ffd27a;--pb-muted:#b1c2d3}
+#peripheral-blood-smear-master-lab .pb-kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pb-cyan);font-weight:800}
+#peripheral-blood-smear-master-lab .pb-lead{color:#c4d5e4;line-height:1.65;max-width:940px}
+#peripheral-blood-smear-master-lab .pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#peripheral-blood-smear-master-lab .pb-card{background:#0d1d2e;border:1px solid #35516c;border-radius:15px;padding:15px;min-width:0}
+#peripheral-blood-smear-master-lab .pb-card h3{margin-top:0;color:#f5f9ff}
+#peripheral-blood-smear-master-lab .pb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#peripheral-blood-smear-master-lab button{font:inherit;cursor:pointer}
+#peripheral-blood-smear-master-lab .pb-tabs button,#peripheral-blood-smear-master-lab .pb-option{border:1px solid #49637c;border-radius:10px;background:#172f47;color:#edf5fc;padding:10px 12px}
+#peripheral-blood-smear-master-lab button[aria-pressed=true]{border-color:var(--pb-cyan);background:#17475a;box-shadow:inset 0 0 0 1px var(--pb-cyan)}
+#peripheral-blood-smear-master-lab .pb-diagram{background:#091827;border:1px solid #29465f;border-radius:13px;padding:8px}
+#peripheral-blood-smear-master-lab svg{display:block;width:100%;height:auto}
+#peripheral-blood-smear-master-lab .pb-muted{color:var(--pb-muted);font-size:.9rem;line-height:1.55}
+#peripheral-blood-smear-master-lab .pb-label{fill:#e7f2fc;font-size:13px}
+#peripheral-blood-smear-master-lab .pb-morph{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center}
+#peripheral-blood-smear-master-lab .pb-feedback{padding:13px;border-radius:12px;background:#102d40;border:1px solid #3b687d;margin-top:12px;min-height:48px}
+#peripheral-blood-smear-master-lab .pb-option{display:block;width:100%;text-align:left;margin:7px 0}
+#peripheral-blood-smear-master-lab button:focus-visible{outline:3px solid var(--pb-gold);outline-offset:3px}
+@media(max-width:680px){#peripheral-blood-smear-master-lab .pb-grid{grid-template-columns:1fr}#peripheral-blood-smear-master-lab .pb-morph{grid-template-columns:1fr}}
+</style>
+<div class="pb-kicker">Hematology · Microscopy Practical Lab 03</div>
+<h2 id="pbsm-title">Peripheral Blood Smear Master Lab</h2>
+<p class="pb-lead">एक good smear केवल slide पर blood फैलाना नहीं है। सही preparation, staining, monolayer selection और systematic review मिलकर reliable morphology assessment देते हैं। इस lab में smear map, RBC morphology atlas और reporting workflow को interactively explore करो।</p>
+<div class="pb-grid">
+<div class="pb-card">
+<h3>1 · Smear anatomy: किस zone में पढ़ना है?</h3>
+<div class="pb-diagram"><svg viewBox="0 0 560 245" role="img" aria-label="Schematic wedge-shaped peripheral blood smear showing thick head, body, monolayer and feathered edge">
+<defs><linearGradient id="pbGlass" x2="0" y2="1"><stop stop-color="#18364d"/><stop offset="1" stop-color="#0d2438"/></linearGradient></defs>
+<rect x="12" y="12" width="536" height="220" rx="13" fill="url(#pbGlass)" stroke="#365a76"/>
+<path d="M64 54 Q88 38 118 54 L490 104 Q515 111 500 128 L118 190 Q87 201 64 182 Z" fill="#9b5361" opacity=".6" stroke="#e7a2a2" stroke-width="2"/>
+<path d="M64 54 Q88 38 118 54 L205 88 L205 158 L118 190 Q87 201 64 182 Z" fill="#773c50" opacity=".8"/>
+<path d="M205 88 L490 104 Q515 111 500 128 L205 158 Z" fill="#c06d76" opacity=".45"/>
+<path d="M405 101 L490 104 Q515 111 500 128 L405 130 Z" fill="#e49a9d" opacity=".6"/>
+<g fill="#f2b4ad" stroke="#f8d7d0" stroke-width="1"><circle cx="104" cy="91" r="7"/><circle cx="142" cy="125" r="8"/><circle cx="174" cy="96" r="7"/><circle cx="228" cy="121" r="6"/><circle cx="265" cy="111" r="6"/><circle cx="294" cy="132" r="6"/><circle cx="328" cy="115" r="6"/><circle cx="363" cy="126" r="6"/><circle cx="397" cy="112" r="5"/><circle cx="426" cy="119" r="5"/><circle cx="455" cy="116" r="4"/></g>
+<g stroke="#65ddeb" stroke-width="1.6" fill="none"><path d="M110 42 L100 65"/><path d="M280 62 L280 101"/><path d="M438 62 L438 105"/></g>
+<g class="pb-label" text-anchor="middle"><text x="104" y="33">Thick head</text><text x="280" y="51">Body / transition</text><text x="438" y="51">Feathered edge</text><text x="280" y="218">Illustrative smear shape — not to scale</text></g>
+<rect x="240" y="170" width="80" height="22" rx="7" fill="#17475a" stroke="#65ddeb"/><text x="280" y="185" class="pb-label" text-anchor="middle">Monolayer</text>
+</svg></div>
+<p class="pb-muted"><b>Review area:</b> choose the monolayer just behind the feathered edge, where RBCs are close but generally not significantly overlapping. Scan the whole film for distribution, clumps, parasites or unusual cells as per SOP.</p>
+</div>
+<div class="pb-card">
+<h3>2 · Preparation → stain → microscopy</h3>
+<div class="pb-diagram"><svg viewBox="0 0 560 245" role="img" aria-label="Peripheral smear workflow with slide preparation, air drying, Romanowsky staining, rinse and microscope review">
+<g font-size="14" text-anchor="middle" fill="#edf5fc">
+<rect x="12" y="28" width="118" height="66" rx="10" fill="#173b55" stroke="#65ddeb"/><text x="71" y="53">Fresh EDTA</text><text x="71" y="73">specimen</text>
+<rect x="154" y="28" width="118" height="66" rx="10" fill="#173b55" stroke="#65ddeb"/><text x="213" y="53">Make</text><text x="213" y="73">wedge film</text>
+<rect x="296" y="28" width="118" height="66" rx="10" fill="#173b55" stroke="#ffd27a"/><text x="355" y="53">Air dry</text><text x="355" y="73">completely</text>
+<rect x="438" y="28" width="110" height="66" rx="10" fill="#173b55" stroke="#ffd27a"/><text x="493" y="53">Romanowsky</text><text x="493" y="73">stain</text>
+<path d="M130 61 H154 M272 61 H296 M414 61 H438" stroke="#65ddeb" stroke-width="3"/><path d="M147 55 L154 61 L147 67 M289 55 L296 61 L289 67 M431 55 L438 61 L431 67" stroke="#65ddeb" stroke-width="2" fill="none"/>
+<path d="M493 94 V139 H355" stroke="#65ddeb" stroke-width="3" fill="none"/><path d="M362 132 L355 139 L362 146" stroke="#65ddeb" stroke-width="2" fill="none"/>
+<rect x="296" y="139" width="118" height="66" rx="10" fill="#173b55" stroke="#65ddeb"/><text x="355" y="165">Rinse / dry</text><text x="355" y="185">per SOP</text>
+<path d="M296 172 H272" stroke="#65ddeb" stroke-width="3"/><path d="M279 165 L272 172 L279 179" stroke="#65ddeb" stroke-width="2" fill="none"/>
+<rect x="154" y="139" width="118" height="66" rx="10" fill="#173b55" stroke="#65ddeb"/><text x="213" y="165">Microscope</text><text x="213" y="185">systematic scan</text>
+<path d="M154 172 H130" stroke="#65ddeb" stroke-width="3"/><path d="M137 165 L130 172 L137 179" stroke="#65ddeb" stroke-width="2" fill="none"/>
+<rect x="12" y="139" width="118" height="66" rx="10" fill="#173b55" stroke="#ffd27a"/><text x="71" y="165">Document</text><text x="71" y="185">findings</text>
+</g></svg></div>
+<p class="pb-muted">Stain formulation, timing, buffer pH, rinse and microscope magnification must follow the laboratory's validated SOP and stain manufacturer's instructions. Poor staining can mimic or obscure morphology.</p>
+</div>
+</div>
+<div class="pb-card">
+<h3>3 · RBC morphology atlas — select a cell</h3>
+<div class="pb-tabs" role="group" aria-label="Select RBC morphology"><button type="button" data-morph="0" aria-pressed="true">Normal discocyte</button><button type="button" data-morph="1" aria-pressed="false">Spherocyte</button><button type="button" data-morph="2" aria-pressed="false">Target cell</button><button type="button" data-morph="3" aria-pressed="false">Schistocyte</button><button type="button" data-morph="4" aria-pressed="false">Sickle cell</button><button type="button" data-morph="5" aria-pressed="false">Teardrop</button></div>
+<div class="pb-morph">
+<div class="pb-diagram"><svg id="pb-morph-svg" viewBox="0 0 220 180" role="img" aria-label="Schematic selected red blood cell morphology"><ellipse id="pb-cell-shadow" cx="110" cy="90" rx="68" ry="48" fill="#9e4b56" stroke="#f1b0a7" stroke-width="3"/><ellipse id="pb-cell-center" cx="110" cy="90" rx="35" ry="22" fill="#eaa19a" opacity=".72"/><path id="pb-cell-detail" d="" fill="none" stroke="#f9d1c8" stroke-width="3"/></svg></div>
+<div><h4 id="pb-morph-name" style="margin:0 0 8px;color:#65ddeb">Normal discocyte</h4><p id="pb-morph-description">Biconcave RBC; central pallor is usually about one-third of the cell diameter on a well-made, well-stained smear.</p><p id="pb-morph-correlation" class="pb-muted">Interpret alongside MCV, MCHC, RDW and the overall film. A schematic is not a substitute for a real stained smear.</p></div>
+</div>
+</div>
+<div class="pb-grid">
+<div class="pb-card"><h3>4 · Systematic film review</h3>
+<div class="pb-step"><b style="color:#ffd27a">A</b><span><strong>RBCs</strong><br><span class="pb-muted">Size, colour, shape, inclusions, arrangement, polychromasia and nucleated RBCs.</span></span></div>
+<div class="pb-step"><b style="color:#ffd27a">B</b><span><strong>WBCs</strong><br><span class="pb-muted">Differential estimate, maturation, toxic change, atypical cells, blasts or dysplasia concerns.</span></span></div>
+<div class="pb-step"><b style="color:#ffd27a">C</b><span><strong>Platelets</strong><br><span class="pb-muted">Estimate, size variation, giant forms, clumps and satellitism.</span></span></div>
+<div class="pb-step"><b style="color:#ffd27a">D</b><span><strong>Background</strong><br><span class="pb-muted">Stain quality, precipitate, organisms or other unexpected material; escalate suspicious findings.</span></span></div>
+</div>
+<div class="pb-card"><h3>5 · Morphology words matter</h3>
+<ul><li><b>Anisocytosis:</b> variation in RBC size.</li><li><b>Poikilocytosis:</b> variation in RBC shape.</li><li><b>Hypochromia:</b> increased central pallor due to reduced haemoglobinization.</li><li><b>Polychromasia:</b> bluish-grey larger RBCs reflecting residual RNA, often reticulocytes.</li><li><b>Rouleaux:</b> coin-stack-like RBC arrangement; distinguish from agglutination.</li></ul>
+<p class="pb-muted">Use standardized terminology and grading rules defined by the lab. Do not infer a disease from one isolated morphology term.</p>
+</div>
+</div>
+<div class="pb-card">
+<h3>6 · Bench challenge</h3>
+<p id="pb-question">A smear shows many small RBCs with increased central pallor. Which terms best describe these findings?</p>
+<div id="pb-options"><button class="pb-option" type="button" data-answer="0">A. Macrocytosis and polychromasia</button><button class="pb-option" type="button" data-answer="1">B. Microcytosis and hypochromia</button><button class="pb-option" type="button" data-answer="2">C. Spherocytosis and rouleaux</button></div>
+<div id="pb-feedback" class="pb-feedback" aria-live="polite">एक विकल्प चुनो।</div>
+</div>
+<p class="pb-muted" style="margin-top:14px">All cell illustrations are conceptual vector schematics, not photomicrographs or patient images. Morphology identification must be learned and verified using validated reference material and supervised microscopy. Critical or suspicious findings require escalation under local SOP.</p>
+<script>
+(()=>{const r=document.getElementById('peripheral-blood-smear-master-lab');if(!r||r.dataset.ready)return;r.dataset.ready='1';
+const morph=[
+{name:'Normal discocyte',desc:'Biconcave RBC; central pallor is usually about one-third of the cell diameter on a well-made, well-stained smear.',corr:'Interpret alongside MCV, MCHC, RDW and the overall film.',outer:[68,48],inner:[35,22],detail:''},
+{name:'Spherocyte',desc:'Round, dense RBC with reduced or absent central pallor; typically lacks the usual biconcave appearance.',corr:'Correlate with haemolysis markers, reticulocyte response and DAT when clinically indicated; morphology alone is not diagnostic.',outer:[56,56],inner:[0,0],detail:''},
+{name:'Target cell',desc:'Bullseye-like appearance with central haemoglobinized area, surrounding pallor and peripheral rim.',corr:'Can occur in haemoglobin disorders, liver disease and after splenectomy; correlate with indices and clinical context.',outer:[68,48],inner:[25,25],detail:'<circle cx="110" cy="90" r="11" fill="#f0b1a4" stroke="#f9d1c8" stroke-width="2"/>'},
+{name:'Schistocyte',desc:'Fragmented RBC form with sharp angles or helmet-like contours; assess proportion and morphology carefully.',corr:'Potentially significant fragmentation requires urgent correlation with clinical context, platelet count and haemolysis evaluation under SOP.',outer:[66,48],inner:[0,0],detail:'<path d="M48 72 L91 48 L142 60 L170 100 L124 130 L86 112 Z" fill="#b85b63" stroke="#f4b8ae" stroke-width="3"/>'},
+{name:'Sickle cell',desc:'Elongated crescent-like RBC with tapered ends in a schematic representation.',corr:'Confirm suspected haemoglobinopathy using appropriate haemoglobin analysis; a single shape on a teaching diagram is not confirmation.',outer:[68,48],inner:[0,0],detail:'<path d="M48 91 Q85 25 151 67 Q176 83 170 105 Q113 66 48 91Z" fill="#b85b63" stroke="#f4b8ae" stroke-width="3"/>'},
+{name:'Teardrop cell (dacrocyte)',desc:'Pear-shaped RBC with one tapered end; orientation and true morphology should be confirmed on the film.',corr:'Can be seen in marrow distortion/infiltration and other settings; interpret with leukoerythroblastic features and clinical work-up.',outer:[0,0],inner:[0,0],detail:'<path d="M110 30 C90 58 53 94 72 125 C88 153 132 153 148 125 C166 94 130 58 110 30Z" fill="#a94f5a" stroke="#f4b8ae" stroke-width="3"/>'}
+];
+function chooseMorph(i){const m=morph[i];r.querySelectorAll('[data-morph]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.morph)===i)));r.querySelector('#pb-morph-name').textContent=m.name;r.querySelector('#pb-morph-description').textContent=m.desc;r.querySelector('#pb-morph-correlation').textContent=m.corr;const outer=r.querySelector('#pb-cell-shadow'),inner=r.querySelector('#pb-cell-center'),detail=r.querySelector('#pb-cell-detail');outer.setAttribute('rx',m.outer[0]);outer.setAttribute('ry',m.outer[1]);inner.setAttribute('rx',m.inner[0]);inner.setAttribute('ry',m.inner[1]);detail.outerHTML=m.detail||'<path id="pb-cell-detail" d="" fill="none"/>';if(!m.detail&&!r.querySelector('#pb-cell-detail')){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.id='pb-cell-detail';p.setAttribute('d','');r.querySelector('#pb-morph-svg').appendChild(p);}}
+r.querySelectorAll('[data-morph]').forEach(b=>b.addEventListener('click',()=>chooseMorph(Number(b.dataset.morph))));
+r.querySelector('#pb-options').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const correct=Number(b.dataset.answer)===1;r.querySelector('#pb-feedback').textContent=(correct?'✓ Correct. ':'Not quite. ')+'Small RBCs are microcytic; increased central pallor indicates hypochromia. Confirm with indices and the complete film. The pattern does not identify a single cause.';r.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);});
+})();
+</script>
+</section>
+
 </body></html>
