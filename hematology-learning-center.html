@@ -174,7 +174,17 @@ if(active==='eos'){blob(-30,0,48,62,'#68507e');blob(35,0,48,62,'#68507e');for(le
 if(active==='baso'){blob(-15,0,53,62,'#51416f');for(let i=0;i<125;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.3)*112,Math.cos(i*5.7)*85,4,0,7);ctx.fillStyle=i%2?'#40305f':'#79518e';ctx.fill()}}}
 ctx.restore();raf=requestAnimationFrame(draw)}
 function choose(id){active=id;const d=defs[id];document.getElementById('cell-kind').textContent=d[0];document.getElementById('cell-title').textContent=d[1];document.getElementById('cell-description').textContent=d[2];document.getElementById('cell-facts').innerHTML=d[3].map(x=>'<div><b>'+x.split(':')[0]+':</b>'+x.split(':').slice(1).join(':')+'</div>').join('');document.querySelectorAll('[data-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cell===id)))}
-document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.cell)));choose('rbc');draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
+document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.cell)));choose('rbc');draw();
+const wdCases={
+neut:{tag:'CASE 1 · NEUTROPHIL PATTERN',title:'Neutrophil-predominant pattern',data:'WBC 15.2 ×10⁹/L · Neutrophils 82% · Bands 8%',math:'ANC: 15.2 × (82 + 8) ÷ 100 = 13.68 ×10⁹/L.',read:'The absolute neutrophil count is increased in this example. A left shift is suggested by the band fraction. Correlate with symptoms, analyzer flags and smear findings.'},
+lymph:{tag:'CASE 2 · LYMPHOCYTE PATTERN',title:'Absolute lymphocytosis pattern',data:'WBC 11.0 ×10⁹/L · Lymphocytes 48%',math:'Absolute lymphocyte count: 11.0 × 48 ÷ 100 = 5.28 ×10⁹/L.',read:'The absolute lymphocyte count is increased in this illustrative adult example. Reactive morphology may be present, but morphology and count alone do not establish the cause. Consider age, persistence and clinical context.'},
+eos:{tag:'CASE 3 · EOSINOPHIL PATTERN',title:'Eosinophilia pattern',data:'WBC 8.0 ×10⁹/L · Eosinophils 12%',math:'Absolute eosinophil count: 8.0 × 12 ÷ 100 = 0.96 ×10⁹/L.',read:'The absolute eosinophil count is elevated in this example. Review allergy, medication and exposure history through the clinical team; do not infer a parasitic cause from the count alone.'},
+anc:{tag:'CASE 4 · LOW ANC PATTERN',title:'Reduced absolute neutrophil count',data:'WBC 2.0 ×10⁹/L · Neutrophils 25% · Bands 0%',math:'ANC: 2.0 × 25 ÷ 100 = 0.50 ×10⁹/L (500/µL).',read:'This is a markedly reduced ANC example and requires prompt clinical-context review under local critical-result policy. Verify the result and escalate according to SOP; do not delay urgent review.'}
+};
+const wdRoot=document.getElementById('wbc-disorders');
+if(wdRoot){wdRoot.querySelectorAll('[data-wd-case]').forEach(b=>b.addEventListener('click',()=>{const d=wdCases[b.dataset.wdCase];wdRoot.querySelector('#wd-case-tag').textContent=d.tag;wdRoot.querySelector('#wd-case-title').textContent=d.title;wdRoot.querySelector('#wd-case-data').textContent=d.data;wdRoot.querySelector('#wd-case-math').innerHTML='<b>'+d.math+'</b>';wdRoot.querySelector('#wd-case-read').textContent=d.read;wdRoot.querySelectorAll('[data-wd-case]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
 })();
 </script>
 
@@ -243,6 +253,62 @@ document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',(
 <button data-answer="c">C. Promyelocyte → myeloblast → metamyelocyte → segmented → band</button>
 <div class="wbc-feedback" id="wbc-feedback" aria-live="polite">Choose one answer to check your understanding.</div></div>
 </div>
+<style>
+#wbc-disorders{margin-top:24px;color:#eaf3ff}#wbc-disorders .wd-shell{background:linear-gradient(145deg,#111d32,#172941);border:1px solid #35516f;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #02081755}#wbc-disorders .wd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#wbc-disorders .wd-card{background:#0b1729;border:1px solid #314b68;border-radius:14px;padding:14px}#wbc-disorders .wd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#wbc-disorders button{background:#213b58;color:#f2f7ff;border:1px solid #52769b;border-radius:10px;padding:10px 12px;cursor:pointer}#wbc-disorders button[aria-pressed=true]{background:#245f79;border-color:#78d7ed;box-shadow:0 0 0 2px #78d7ed33}#wbc-disorders .wd-result{background:#0a1728;border:1px solid #3b607c;border-radius:14px;padding:16px;min-height:150px}#wbc-disorders .wd-pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#24465d;color:#aee9f6;font-size:11px;font-weight:700;letter-spacing:.05em}#wbc-disorders .wd-note{border-left:3px solid #6bc7df;padding:10px 13px;background:#173149;border-radius:0 10px 10px 0;color:#d5e8f5;font-size:13px}#wbc-disorders table{width:100%;border-collapse:collapse;font-size:13px}#wbc-disorders th,#wbc-disorders td{text-align:left;padding:9px;border-bottom:1px solid #314b68}#wbc-disorders h3{margin-top:0}@media(max-width:650px){#wbc-disorders .wd-grid{grid-template-columns:1fr}#wbc-disorders .wd-shell{padding:14px}}
+</style>
+<section id="wbc-disorders" aria-label="WBC disorders and smear interpretation">
+<div class="wd-shell">
+<span class="wd-pill">HEMATOLOGY · ADVANCED INTERPRETATION</span>
+<h2>WBC Disorders & Peripheral Smear Interpretation</h2>
+<p>अब केवल cell पहचानना नहीं — CBC pattern, absolute count, analyzer flag और smear morphology को एक साथ पढ़ना सीखें। ये educational examples हैं; किसी वास्तविक patient की diagnosis अकेले एक count या smear feature से नहीं की जाती।</p>
+<div class="wd-grid">
+<div class="wd-card"><h3>Neutrophilia & left shift</h3><p>Increased absolute neutrophil count; immature granulocytes may appear in blood. Reactive causes include acute inflammation, infection, stress and some medicines. Interpret with symptoms and trend.</p></div>
+<div class="wd-card"><h3>Neutropenia</h3><p>Reduced ANC. Review the absolute count, previous results, medicines, recent illness and clinical context. Confirm unexpected results and follow the laboratory's critical-result policy.</p></div>
+<div class="wd-card"><h3>Lymphocytosis</h3><p>May be relative or absolute. Reactive lymphocytes can show abundant basophilic cytoplasm and variable cell shape; persistent or unexplained patterns need clinical review.</p></div>
+<div class="wd-card"><h3>Eosinophilia & basophilia</h3><p>Eosinophilia can accompany allergy, drug reactions, parasites and other disorders. Basophilia is uncommon; persistent elevation merits correlation and review.</p></div>
+<div class="wd-card"><h3>Monocytosis</h3><p>Can occur during recovery from infection, chronic inflammation and several hematologic conditions. Assess absolute count and persistence, not percentage alone.</p></div>
+<div class="wd-card"><h3>Reactive morphology</h3><p>Toxic granulation, Döhle-like bodies and cytoplasmic vacuoles may occur in reactive neutrophils. These findings are supportive, not independently diagnostic.</p></div>
+</div>
+</div>
+<div class="wd-shell">
+<h3>Peripheral smear morphology: what to look for</h3>
+<div class="wd-grid">
+<div class="wd-card"><b>Left shift</b><p>Increased immature granulocytes, especially bands; correlate with analyzer IG count and local reporting criteria.</p></div>
+<div class="wd-card"><b>Toxic granulation</b><p>Prominent coarse dark cytoplasmic granules in neutrophils; assess alongside clinical and CBC findings.</p></div>
+<div class="wd-card"><b>Döhle-like bodies</b><p>Pale blue cytoplasmic inclusions near the cell periphery; may accompany reactive change.</p></div>
+<div class="wd-card"><b>Reactive lymphocyte</b><p>Variable size, abundant blue cytoplasm that may skirt adjacent RBCs, and less condensed chromatin than a small resting lymphocyte.</p></div>
+</div>
+<p class="wd-note"><b>Bench workflow:</b> Check specimen identity and quality → review CBC and flags → compare with previous results → prepare/inspect smear when indicated by SOP → verify morphology and differential → escalate critical or suspicious findings according to laboratory policy. Never override analyzer flags without documented review.</p>
+</div>
+<div class="wd-shell">
+<h3>Interactive CBC case desk</h3>
+<p>Select a teaching case. Calculate the absolute count before interpreting the percentage.</p>
+<div class="wd-tabs" role="group" aria-label="Choose an educational CBC case">
+<button data-wd-case="neut" aria-pressed="true">Case 1 · Neutrophils</button>
+<button data-wd-case="lymph" aria-pressed="false">Case 2 · Lymphocytes</button>
+<button data-wd-case="eos" aria-pressed="false">Case 3 · Eosinophils</button>
+<button data-wd-case="anc" aria-pressed="false">Case 4 · ANC</button>
+</div>
+<div class="wd-result" aria-live="polite">
+<div class="wd-pill" id="wd-case-tag">CASE 1 · NEUTROPHIL PATTERN</div>
+<h3 id="wd-case-title">Neutrophil-predominant pattern</h3>
+<p id="wd-case-data">WBC 15.2 ×10⁹/L · Neutrophils 82% · Bands 8%</p>
+<p id="wd-case-math"><b>ANC:</b> 15.2 × (82 + 8) ÷ 100 = 13.68 ×10⁹/L.</p>
+<p id="wd-case-read">The absolute neutrophil count is increased in this example. A left shift is suggested by the band fraction. Correlate with symptoms, analyzer flags and smear findings.</p>
+</div>
+</div>
+<div class="wd-shell">
+<h3>Interpretation rules that prevent common errors</h3>
+<table><thead><tr><th>Don't do this</th><th>Do this instead</th></tr></thead><tbody>
+<tr><td>Interpret percentages alone</td><td>Calculate absolute counts using total WBC × fraction.</td></tr>
+<tr><td>Call every band increase “bacterial infection”</td><td>Describe the left shift and correlate clinically; it is not organism-specific.</td></tr>
+<tr><td>Diagnose from one smear feature</td><td>Integrate CBC, morphology, history, analyzer flags and confirmatory testing.</td></tr>
+<tr><td>Ignore age and lab reference intervals</td><td>Use age-appropriate, method-specific intervals and local SOPs.</td></tr>
+</tbody></table>
+<p class="wd-note"><b>Important:</b> Reference intervals vary by age, population, analyzer and laboratory. Unexpected, persistent or critical abnormalities must be reviewed through the laboratory's validated process and referred to the responsible clinician/pathologist.</p>
+</div>
+</section>
+
 </section>
 <script>
 (()=>{const root=document.getElementById('wbc-masterclass');if(!root)return;
