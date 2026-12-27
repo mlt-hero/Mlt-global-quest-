@@ -2198,4 +2198,104 @@ r.querySelectorAll('[data-pcase]').forEach(b=>b.addEventListener('click',()=>{ac
 </script>
 </section>
 
+
+<section id="reticulocyte-response-advanced-lab" style="margin:28px 0;padding:clamp(16px,3vw,28px);border:1px solid #31516d;border-radius:22px;background:linear-gradient(145deg,#10263a,#101d31);color:#eaf4ff">
+<style>
+#reticulocyte-response-advanced-lab .rr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+#reticulocyte-response-advanced-lab .rr-card{background:#172d43;border:1px solid #35536d;border-radius:15px;padding:15px}
+#reticulocyte-response-advanced-lab .rr-muted{color:#b8cadd;font-size:.93rem}
+#reticulocyte-response-advanced-lab .rr-step{display:flex;align-items:center;justify-content:center;min-height:66px;text-align:center;border:1px solid #54728e;border-radius:12px;background:#203d57;padding:10px;font-weight:650}
+#reticulocyte-response-advanced-lab .rr-arrow{text-align:center;color:#82d7ed;font-size:24px;line-height:1.1}
+#reticulocyte-response-advanced-lab button{border:1px solid #5d86a6;background:#203c56;color:#f3f8ff;border-radius:10px;padding:10px 13px;margin:4px;cursor:pointer}
+#reticulocyte-response-advanced-lab button[aria-pressed=true]{background:#176c79;border-color:#75d8dd}
+#reticulocyte-response-advanced-lab button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#reticulocyte-response-advanced-lab .rr-feedback{padding:12px;border-radius:10px;background:#102235;min-height:48px;margin-top:10px}
+#reticulocyte-response-advanced-lab svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:no-preference){#reticulocyte-response-advanced-lab .rr-pulse{animation:rrPulse 2.2s ease-in-out infinite}@keyframes rrPulse{50%{opacity:.55;transform:translateY(-3px)}}}
+</style>
+<header>
+<p style="letter-spacing:.12em;text-transform:uppercase;color:#8fd9e5;font-size:.78rem;font-weight:700">Hematology • Advanced practical lab</p>
+<h2 style="margin:.25rem 0">Reticulocyte Response &amp; Bone Marrow Output Lab</h2>
+<p class="rr-muted">Reticulocytes connect marrow production with the circulating red-cell response. Interpret the count with the CBC, clinical context and laboratory method—not in isolation.</p>
+</header>
+<div class="rr-grid" style="margin-top:16px">
+<div class="rr-card">
+<h3>1 · RBC maturation pathway</h3>
+<div class="rr-step">Pronormoblast / Proerythroblast</div><div class="rr-arrow">↓</div>
+<div class="rr-step">Basophilic → Polychromatic erythroblast</div><div class="rr-arrow">↓</div>
+<div class="rr-step">Orthochromatic erythroblast → Nucleus expelled</div><div class="rr-arrow">↓</div>
+<div class="rr-step rr-pulse">Reticulocyte</div><div class="rr-arrow">↓</div>
+<div class="rr-step">Mature erythrocyte</div>
+<p class="rr-muted">Residual ribosomal RNA is demonstrated with supravital stains such as new methylene blue or brilliant cresyl blue. Romanowsky-stained polychromasia is a related clue, not the same direct reticulocyte enumeration method.</p>
+</div>
+<div class="rr-card">
+<h3>2 · Supravital staining concept</h3>
+<svg viewBox="0 0 340 190" role="img" aria-label="Conceptual reticulocyte staining illustration">
+<rect x="5" y="5" width="330" height="180" rx="14" fill="#102235" stroke="#456681"/>
+<circle cx="90" cy="91" r="40" fill="#d77f91" stroke="#f4c5ce" stroke-width="3"/>
+<g fill="none" stroke="#5e263f" stroke-width="3"><path d="M70 70l12 9 -4 12 14 5 5 14 12-7 10 6 3-13 12-8-12-8 1-12-15 3-8-10-9 12z"/></g>
+<circle cx="245" cy="91" r="40" fill="#d77f91" stroke="#f4c5ce" stroke-width="3"/>
+<g fill="#5e263f"><circle cx="230" cy="75" r="3"/><circle cx="254" cy="72" r="3"/><circle cx="263" cy="94" r="3"/><circle cx="237" cy="105" r="3"/><circle cx="251" cy="115" r="3"/><circle cx="222" cy="94" r="3"/></g>
+<text x="90" y="153" fill="#eaf4ff" font-size="12" text-anchor="middle">Reticular network</text><text x="245" y="153" fill="#eaf4ff" font-size="12" text-anchor="middle">Granular pattern</text>
+</svg>
+<p class="rr-muted">Schematic only: actual reticulum appearance varies with stain, preparation and maturation. Count cells using the validated method and microscope criteria in your SOP.</p>
+</div>
+</div>
+<div class="rr-grid" style="margin-top:14px">
+<div class="rr-card">
+<h3>3 · Count interpretation</h3>
+<p><b>Reticulocyte %</b> = reticulocytes counted ÷ RBCs counted × 100</p>
+<p><b>Absolute reticulocyte count (ARC)</b> = RBC count × reticulocyte fraction</p>
+<p><b>Corrected retic %</b> = retic % × (patient haematocrit ÷ reference haematocrit)</p>
+<p><b>RPI</b> = corrected retic % ÷ maturation correction factor</p>
+<p class="rr-muted">Use consistent units and the laboratory's stated reference haematocrit and maturation-factor convention. Automated ARC may be more informative than percentage alone when RBC count is abnormal.</p>
+</div>
+<div class="rr-card">
+<h3>4 · Production response pathway</h3>
+<div class="rr-step">Low haemoglobin / anaemia identified</div><div class="rr-arrow">↓</div>
+<div class="rr-step">Review absolute reticulocyte count + smear</div><div class="rr-arrow">↓</div>
+<div class="rr-grid">
+<div class="rr-step">Increased response<br/>Consider blood loss / haemolysis / recovery</div>
+<div class="rr-step">Inadequate response<br/>Consider reduced production / nutrient / marrow / renal causes</div>
+</div>
+<p class="rr-muted">This is a classification aid, not a diagnosis. Timing matters: the marrow response may lag after an acute event.</p>
+</div>
+</div>
+<div class="rr-card" style="margin-top:14px">
+<h3>5 · Interactive calculation bench</h3>
+<p class="rr-muted">Teaching example: RBC count 3.0 × 10¹²/L, reticulocytes 4%, haematocrit 24%, reference haematocrit 45%. For illustration only, use maturation factor 2.</p>
+<div class="rr-grid">
+<div><label for="rr-rbc">RBC count (×10¹²/L)</label><input id="rr-rbc" type="number" min="0.1" step="0.1" value="3.0" style="width:100%;padding:10px;border-radius:8px;margin-top:5px"></div>
+<div><label for="rr-retic">Reticulocytes (%)</label><input id="rr-retic" type="number" min="0" step="0.1" value="4" style="width:100%;padding:10px;border-radius:8px;margin-top:5px"></div>
+<div><label for="rr-hct">Patient Hct (%)</label><input id="rr-hct" type="number" min="0" max="100" step="0.1" value="24" style="width:100%;padding:10px;border-radius:8px;margin-top:5px"></div>
+<div><label for="rr-ref">Reference Hct (%)</label><input id="rr-ref" type="number" min="1" max="100" step="0.1" value="45" style="width:100%;padding:10px;border-radius:8px;margin-top:5px"></div>
+</div>
+<button type="button" id="rr-calc">Calculate ARC, corrected retic &amp; RPI</button>
+<div id="rr-result" class="rr-feedback" aria-live="polite">Enter values and calculate. Units: ARC in ×10⁹/L.</div>
+</div>
+<div class="rr-card" style="margin-top:14px">
+<h3>6 · Interactive interpretation cases</h3>
+<div role="group" aria-label="Reticulocyte cases"><button type="button" data-rrcase="0" aria-pressed="true">Case A · Anaemia + low ARC</button><button type="button" data-rrcase="1" aria-pressed="false">Case B · Anaemia + high ARC</button><button type="button" data-rrcase="2" aria-pressed="false">Case C · Recent treatment</button></div>
+<p id="rr-question">Anaemia is present and absolute reticulocyte count is low. What does this most directly suggest?</p>
+<div id="rr-options"><button type="button" data-rropt="0">A. Inadequate marrow response at this time</button><button type="button" data-rropt="1">B. Haemolysis is proven</button><button type="button" data-rropt="2">C. Acute blood loss is proven</button></div>
+<div id="rr-feedback" class="rr-feedback" aria-live="polite">Choose an option to reveal the reasoning.</div>
+</div>
+<p class="rr-muted" style="margin-top:14px">All visuals and values are educational schematics, not patient data or photomicrographs. Confirm calculations against your local validated method and reference intervals. Clinical interpretation requires qualified supervision and full patient context.</p>
+<script>
+(()=>{const r=document.getElementById('reticulocyte-response-advanced-lab');if(!r||r.dataset.ready)return;r.dataset.ready='1';
+const $=x=>r.querySelector(x);
+$('#rr-calc').addEventListener('click',()=>{const rb=Number($('#rr-rbc').value),rp=Number($('#rr-retic').value),h=Number($('#rr-hct').value),ref=Number($('#rr-ref').value);if(!(rb>0&&rp>=0&&h>0&&h<=100&&ref>0&&ref<=100)){ $('#rr-result').textContent='Please enter valid positive values and haematocrits from 0 to 100.';return;}const arc=rb*10*rp/100,corrected=rp*h/ref,rpi=corrected/2;$('#rr-result').textContent='ARC: '+arc.toFixed(1)+' ×10⁹/L  |  Corrected reticulocyte %: '+corrected.toFixed(2)+'%  |  Illustrative RPI (factor 2): '+rpi.toFixed(2)+'. Interpret with anaemia severity, timing and method-specific ranges.';});
+const cs=[
+{q:'Anaemia is present and absolute reticulocyte count is low. What does this most directly suggest?',o:['Inadequate marrow response at this time','Haemolysis is proven','Acute blood loss is proven'],a:0,w:'Correct. A low ARC in anaemia suggests an inadequate erythropoietic response at that time. Investigate production-related causes and timing; it does not identify one cause by itself.'},
+{q:'Anaemia is accompanied by a clearly increased ARC. Which broad mechanism becomes more likely?',o:['An appropriate regenerative response, such as after blood loss or haemolysis','Pure marrow aplasia is confirmed','Iron deficiency is excluded'],a:0,w:'Correct. Increased ARC supports a regenerative response, but distinguish blood loss, haemolysis and recovery using history, smear and biochemical/clinical correlation.'},
+{q:'After starting treatment for a deficiency, why might reticulocytes be monitored?',o:['To assess an early marrow response, interpreted with timing and baseline','To prove the deficiency is permanently cured','To replace follow-up CBC and clinical review'],a:0,w:'Correct. A reticulocyte response can provide an early indication of marrow response, but timing, baseline status, adherence and follow-up testing matter.'}
+];let active=0;
+function render(){const c=cs[active];r.querySelectorAll('[data-rrcase]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rrcase)===active)));$('#rr-question').textContent=c.q;$('#rr-options').innerHTML=c.o.map((v,i)=>'<button type="button" data-rropt="'+i+'">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');$('#rr-feedback').textContent='Choose an option to reveal the reasoning.';}
+r.querySelectorAll('[data-rrcase]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.rrcase);render()}));
+$('#rr-options').addEventListener('click',e=>{const b=e.target.closest('[data-rropt]');if(!b)return;const c=cs[active];$('#rr-feedback').textContent=(Number(b.dataset.rropt)===c.a?'✓ Correct. ':'Review the concept. ')+c.w;r.querySelectorAll('[data-rropt]').forEach(x=>x.disabled=true);});
+render();
+})();
+</script>
+</section>
+
 </body></html>
