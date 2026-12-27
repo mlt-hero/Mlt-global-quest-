@@ -1543,4 +1543,93 @@ const qs=[
 </script>
 </section>
 
+
+<section id="hematology-master-coverage-audit" class="hq-audit" aria-labelledby="hq-audit-title">
+<style>
+.hq-audit{--hq-bg:#0b1220;--hq-card:#121e31;--hq-line:#2a3a52;--hq-text:#edf4ff;--hq-muted:#a8b8ce;--hq-cyan:#67e8f9;--hq-green:#86efac;--hq-amber:#fcd34d;color:var(--hq-text);background:linear-gradient(145deg,#0b1220,#14243a);border:1px solid var(--hq-line);border-radius:22px;padding:clamp(16px,3vw,28px);margin:28px auto;max-width:1200px;font-family:inherit}
+.hq-audit *{box-sizing:border-box}.hq-audit h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 8px}.hq-audit p{color:var(--hq-muted);line-height:1.65}.hq-audit .hq-kicker{color:var(--hq-cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}.hq-audit .hq-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.hq-audit .hq-stat{background:rgba(255,255,255,.045);border:1px solid var(--hq-line);border-radius:14px;padding:14px}.hq-audit .hq-stat strong{display:block;font-size:1.5rem}.hq-audit .hq-stat span{font-size:.78rem;color:var(--hq-muted)}.hq-audit .hq-progress{height:9px;border-radius:99px;background:#25344a;overflow:hidden}.hq-audit .hq-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#86efac);transition:width .25s}.hq-audit .hq-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.hq-audit button{border:1px solid var(--hq-line);background:#17263b;color:var(--hq-text);border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.hq-audit button[aria-pressed=true]{background:#164e63;border-color:#22d3ee}.hq-audit .hq-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hq-audit details{background:rgba(255,255,255,.035);border:1px solid var(--hq-line);border-radius:15px;padding:13px;min-width:0}.hq-audit summary{cursor:pointer;font-weight:800;line-height:1.45}.hq-audit .hq-count{float:right;color:var(--hq-cyan);font-size:.78rem}.hq-audit .hq-item{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-top:1px solid rgba(255,255,255,.07);margin-top:8px}.hq-audit .hq-item input{margin-top:4px;accent-color:#22d3ee;transform:scale(1.15)}.hq-audit .hq-item label{font-size:.9rem;line-height:1.45;cursor:pointer}.hq-audit .hq-item small{display:block;color:var(--hq-muted);font-size:.75rem;margin-top:3px}.hq-audit .hq-note{background:rgba(252,211,77,.08);border:1px solid rgba(252,211,77,.3);border-radius:13px;padding:12px;color:#fde68a;font-size:.85rem;line-height:1.55;margin-top:16px}.hq-audit .hq-reset{margin-left:auto}.hq-audit [hidden]{display:none!important}@media(max-width:680px){.hq-audit .hq-groups{grid-template-columns:1fr}.hq-audit .hq-summary{gap:7px}.hq-audit .hq-stat{padding:10px}.hq-audit .hq-stat strong{font-size:1.2rem}.hq-audit .hq-reset{margin-left:0}}
+</style>
+<div class="hq-kicker">Hematology • Master curriculum audit</div>
+<h2 id="hq-audit-title">Hematology Master Coverage Audit</h2>
+<p>यह tracker मौजूदा modules को syllabus requirements से मिलाने के लिए है। पहले से मौजूद module को स्वतः complete नहीं माना गया है। हर checkbox तभी tick करें जब content depth, scientific accuracy, practical workflow और assessment की जाँच हो जाए।</p>
+<div class="hq-summary" aria-live="polite">
+ <div class="hq-stat"><strong id="hq-total">36</strong><span>Total audit checkpoints</span></div>
+ <div class="hq-stat"><strong id="hq-done">0</strong><span>Verified checkpoints</span></div>
+ <div class="hq-stat"><strong id="hq-left">36</strong><span>Still to verify</span></div>
+</div>
+<div class="hq-progress" role="progressbar" aria-label="Verified audit checkpoints" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" id="hq-progress"><i id="hq-progress-fill"></i></div>
+<div class="hq-tools" role="group" aria-label="Filter audit topics">
+ <button type="button" data-hq-filter="all" aria-pressed="true">All topics</button>
+ <button type="button" data-hq-filter="existing" aria-pressed="false">Existing modules</button>
+ <button type="button" data-hq-filter="review" aria-pressed="false">Needs verification</button>
+ <button type="button" data-hq-filter="done" aria-pressed="false">Verified by me</button>
+ <button type="button" class="hq-reset" id="hq-reset">Reset checks</button>
+</div>
+<div class="hq-groups">
+ <details open data-hq-group><summary>1. Foundations, hematopoiesis & marrow <span class="hq-count">5 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa1" type="checkbox"><label for="hqa1">Hematopoietic stem cells, niches, growth factors and lineage commitment<small>Existing hematopoiesis module — depth and references to verify</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa2" type="checkbox"><label for="hqa2">Erythropoiesis, granulopoiesis, monocytopoiesis, lymphopoiesis and thrombopoiesis<small>Cell stages, maturation morphology and regulation</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa3" type="checkbox"><label for="hqa3">Bone marrow aspirate vs trephine, cellularity, M:E ratio and marrow reporting<small>Existing marrow examination module</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa4" type="checkbox"><label for="hqa4">Spleen, reticuloendothelial system, iron/B12/folate physiology and RBC lifecycle<small>Integrated anatomy and physiology connections</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa5" type="checkbox"><label for="hqa5">Age-related reference intervals, biological variation and interpretation limits<small>Reference intervals must be method- and population-aware</small></label></div>
+ </details>
+ <details open data-hq-group><summary>2. Specimen, CBC & analytical hematology <span class="hq-count">5 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa6" type="checkbox"><label for="hqa6">Pre-analytical variables, anticoagulants, sample stability and rejection criteria<small>Collection, mixing, clots, dilution and transport</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa7" type="checkbox"><label for="hqa7">CBC principles: impedance, optical/flow methods, Hb measurement and histograms<small>Analyzer diagrams, flags and scattergram interpretation</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa8" type="checkbox"><label for="hqa8">RBC indices, calculations, reticulocyte parameters and anemia classification<small>Existing RBC/anemia/reticulocyte modules</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa9" type="checkbox"><label for="hqa9">ESR, PCV, Hb methods, manual counts and method comparison<small>Principle, procedure, limitations and sources of error</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa10" type="checkbox"><label for="hqa10">Peripheral smear preparation, staining, differential count and reporting<small>Stain quality, morphology terminology and review criteria</small></label></div>
+ </details>
+ <details data-hq-group><summary>3. RBC disorders & hemoglobin <span class="hq-count">5 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa11" type="checkbox"><label for="hqa11">Microcytic, normocytic and macrocytic anemia approach<small>Existing anemia masterclass and subtype modules</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa12" type="checkbox"><label for="hqa12">Iron deficiency, megaloblastic, hemolytic and aplastic anemia<small>Dedicated masterclasses exist — differential depth to verify</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa13" type="checkbox"><label for="hqa13">Thalassemia, sickle cell disease and other hemoglobin variants<small>Thalassemia module exists; hemoglobinopathy coverage needs audit</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa14" type="checkbox"><label for="hqa14">Membrane, enzyme and acquired RBC defects; G6PD and membrane testing<small>Mechanisms, test principles and interpretation</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa15" type="checkbox"><label for="hqa15">Polycythemia, erythrocytosis, hemoglobin analysis and hemolysis workup<small>HPLC/electrophoresis, DAT, bilirubin, LDH and haptoglobin</small></label></div>
+ </details>
+ <details data-hq-group><summary>4. WBC disorders & hematologic neoplasia <span class="hq-count">5 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa16" type="checkbox"><label for="hqa16">Normal differential, maturation, reactive changes and cytopenias/cytoses<small>Existing WBC differential and disorders modules</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa17" type="checkbox"><label for="hqa17">Acute/chronic leukemia, MDS/MPN, lymphoma and plasma-cell neoplasms<small>Existing malignancy masterclass — subtype-by-subtype audit</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa18" type="checkbox"><label for="hqa18">Flow cytometry, immunophenotyping, cytogenetics and molecular markers<small>Principles, gating concepts, limitations and integrated reporting</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa19" type="checkbox"><label for="hqa19">Eosinophilia, basophilia, monocytosis, lymphoproliferative and reactive patterns<small>Pattern-based differential and smear correlation</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa20" type="checkbox"><label for="hqa20">Body-fluid / CSF cell counts and hematology-related special investigations<small>Link with clinical pathology and lab-specific methods</small></label></div>
+ </details>
+ <details data-hq-group><summary>5. Platelets, coagulation & hemostasis <span class="hq-count">5 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa21" type="checkbox"><label for="hqa21">Platelet count, indices, function tests and thrombocytopenia workup<small>EDTA clumping, smear estimate and confirmatory approach</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa22" type="checkbox"><label for="hqa22">Primary/secondary hemostasis, coagulation pathways and fibrinolysis<small>Existing coagulation masterclass</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa23" type="checkbox"><label for="hqa23">PT/INR, aPTT, TT, fibrinogen, D-dimer, mixing studies and factor disorders<small>Existing coagulation module — method limitations to verify</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa24" type="checkbox"><label for="hqa24">Anticoagulant monitoring, DOAC interference and specialized coagulation assays<small>Heparin, warfarin, factor assays and lupus anticoagulant concepts</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa25" type="checkbox"><label for="hqa25">DIC, thrombophilia, vWD, hemophilia and acquired bleeding disorders<small>Algorithmic lab workup and differential patterns</small></label></div>
+ </details>
+ <details data-hq-group><summary>6. Transfusion medicine <span class="hq-count">4 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa26" type="checkbox"><label for="hqa26">ABO/Rh, forward/reverse grouping, discrepancies and compatibility testing<small>Existing blood banking masterclass</small></label></div>
+  <div class="hq-item" data-hq-kind="existing"><input id="hqa27" type="checkbox"><label for="hqa27">Antibody screen/identification, DAT/IAT, crossmatch and components<small>Existing transfusion module — panel interpretation to verify</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa28" type="checkbox"><label for="hqa28">Transfusion reactions, investigation algorithm, hemovigilance and traceability<small>Recognition, sample checks, documentation and escalation</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa29" type="checkbox"><label for="hqa29">Special transfusion situations, component modifications and quality systems<small>Leukoreduction, irradiation, washing and storage principles</small></label></div>
+ </details>
+ <details data-hq-group><summary>7. Quality, safety & professional practice <span class="hq-count">7 checkpoints</span></summary>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa30" type="checkbox"><label for="hqa30">Internal QC, Levey–Jennings, Westgard rules and EQA/proficiency testing<small>QC interpretation, corrective action and documentation</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa31" type="checkbox"><label for="hqa31">Calibration, precision, bias, linearity, carryover and method validation<small>Performance characteristics and acceptance criteria</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa32" type="checkbox"><label for="hqa32">Analyzer maintenance, troubleshooting, flags and result verification<small>Daily/weekly maintenance and escalation workflow</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa33" type="checkbox"><label for="hqa33">Critical values, delta checks, amended reports and communication<small>Local policy-driven procedures and audit trail</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa34" type="checkbox"><label for="hqa34">Biosafety, PPE, sharps, spills, waste segregation and exposure response<small>Institutional SOPs and applicable local rules</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa35" type="checkbox"><label for="hqa35">SOP writing, documentation, ethics, confidentiality and competency assessment<small>Professional practice and continuous improvement</small></label></div>
+  <div class="hq-item" data-hq-kind="review"><input id="hqa36" type="checkbox"><label for="hqa36">Case-based integrated interpretation and exam/PYQ coverage<small>MCQs, structured cases, practical viva and error analysis</small></label></div>
+ </details>
+</div>
+<div class="hq-note"><strong>Audit rule:</strong> “Existing module” का अर्थ है कि संबंधित module repository में मौजूद है—यह अभी उसकी completeness या accuracy की पुष्टि नहीं है। Verified तभी करें जब topic explanation, labelled visual, practical workflow, common errors, QC/safety, assessment और references की समीक्षा हो जाए। इस tracker के checks इसी browser session में रहते हैं; इसे अभी server-side progress sync न समझें।</div>
+<script>
+(function(){
+ const root=document.getElementById('hematology-master-coverage-audit'); if(!root||root.dataset.ready)return; root.dataset.ready='1';
+ const boxes=[...root.querySelectorAll('.hq-item input[type=checkbox]')], filters=[...root.querySelectorAll('[data-hq-filter]')];
+ const done=root.querySelector('#hq-done'),left=root.querySelector('#hq-left'),fill=root.querySelector('#hq-progress-fill'),bar=root.querySelector('#hq-progress'),total=root.querySelector('#hq-total');
+ total.textContent=boxes.length;
+ function update(){const n=boxes.filter(x=>x.checked).length;done.textContent=n;left.textContent=boxes.length-n;fill.style.width=(n/boxes.length*100)+'%';bar.setAttribute('aria-valuemax',boxes.length);bar.setAttribute('aria-valuenow',n);root.querySelectorAll('[data-hq-filter]').forEach(b=>{if(b.dataset.hqFilter==='done')b.textContent='Verified by me ('+n+')'});}
+ function apply(kind){filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hqFilter===kind)));root.querySelectorAll('.hq-item').forEach(item=>{const input=item.querySelector('input');item.hidden=kind==='existing'?item.dataset.hqKind!=='existing':kind==='review'?item.dataset.hqKind!=='review':kind==='done'?!input.checked:false;});root.querySelectorAll('[data-hq-group]').forEach(g=>{g.hidden=!g.querySelector('.hq-item:not([hidden])');});}
+ filters.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.hqFilter)));boxes.forEach(b=>b.addEventListener('change',update));
+ root.querySelector('#hq-reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update();apply('all')});update();
+})();
+</script>
+</section>
+
 </body></html>
