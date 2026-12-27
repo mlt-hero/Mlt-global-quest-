@@ -115,7 +115,7 @@
 <article class="card" data-title="white blood cells wbc differential neutrophil lymphocyte monocyte eosinophil basophil" data-status="available"><div class="card-top"><span class="number">TRACK 06</span><span class="status live">Available lesson</span></div><div class="ico">⚪</div><h3>WBC Differential & Morphology</h3><p>Leukocyte maturation, differential count, reactive changes, abnormal populations and clinical correlation.</p><div class="card-bottom"><a href="hematology-advanced-master.html#wbc">Open WBC masterclass ↗</a><button type="button" data-done="5">Mark complete</button></div></article>
 <article class="card" data-title="platelets thrombopoiesis platelet count thrombocytopenia function" data-status="available"><div class="card-top"><span class="number">TRACK 07</span><span class="status live">Available lesson</span></div><div class="ico">🟣</div><h3>Platelets & Thrombocytopenia</h3><p>Platelet production, count evaluation, morphology, function and common interpretive problems.</p><div class="card-bottom"><a href="hematology-advanced-master.html#platelet">Open platelet masterclass ↗</a><button type="button" data-done="6">Mark complete</button></div></article>
 <article class="card" data-title="hemostasis coagulation pathways pt aptt inr fibrinogen d dimer" data-status="available"><div class="card-top"><span class="number">TRACK 08</span><span class="status live">Available lesson</span></div><div class="ico">🧪</div><h3>Hemostasis & Coagulation</h3><p>Primary and secondary hemostasis, screening tests, pathways, interpretation and limitations.</p><div class="card-bottom"><a href="hematology-advanced-master.html#coag">Open coagulation masterclass ↗</a><button type="button" data-done="7">Mark complete</button></div></article>
-<article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
+<article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><a href="#hdfn-advanced-masterclass">Open HDFN masterclass ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
 <article class="card" data-title="bone marrow aspiration biopsy hematopoiesis leukemia myeloma" data-status="available"><div class="card-top"><span class="number">TRACK 10</span><span class="status live">Available lessons</span></div><div class="ico">🦴</div><h3>Bone Marrow & Hematological Disorders</h3><p>Marrow aspirate vs trephine, cellularity, M:E ratio, lineage assessment and hematological malignancy overview.</p><div class="card-bottom"><a href="#bone-marrow-masterclass">Open bone marrow masterclass ↗</a><a href="#hematological-malignancy-masterclass">Open malignancy masterclass ↗</a><button type="button" data-done="9">Mark complete</button></div></article>
 <article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="available"><div class="card-top"><span class="number">TRACK 11</span><span class="status live">Available lesson</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders, HPLC/electrophoresis and interpretation cases.</p><div class="card-bottom"><a href="#hemoglobinopathy-masterclass">Open hemoglobinopathy masterclass ↗</a><button type="button" data-done="10">Mark complete</button></div></article>
 <article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="available"><div class="card-top"><span class="number">TRACK 12</span><span class="status live">Available lesson</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Analyzer principles, 3-part vs 5-part systems, CBC flags, QC interpretation, Westgard rules and troubleshooting.</p><div class="card-bottom"><a href="#hematology-analyzer-qc-advanced">Open analyzer & QC masterclass ↗</a><button type="button" data-done="11">Mark complete</button></div></article>
@@ -2707,6 +2707,98 @@ function draw(){answered=false;const c=cases[i];$('h14-count').textContent='QUES
 $('h14-options').addEventListener('click',e=>{const b=e.target.closest('[data-h14-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('h14-feedback').textContent=(Number(b.dataset.h14Opt)===c.a?'✓ Correct. ':'Review the reasoning. ')+c.e;root.querySelectorAll('[data-h14-opt]').forEach(x=>x.disabled=true);$('h14-bar').style.width=((i+1)/cases.length*100)+'%';});
 $('h14-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});
 $('h14-restart').addEventListener('click',()=>{i=0;draw();});draw();
+})();
+</script>
+
+
+<section id="hdfn-advanced-masterclass" aria-labelledby="hdfn-title" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
+<style>
+#hdfn-advanced-masterclass{--hd-cyan:#55d9e8;--hd-gold:#ffcf70}
+#hdfn-advanced-masterclass .hd-k{font-size:11px;letter-spacing:1.4px;font-weight:900;color:var(--hd-cyan)}
+#hdfn-advanced-masterclass h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#hdfn-advanced-masterclass h3{color:#bceeff;margin:20px 0 9px}
+#hdfn-advanced-masterclass p,#hdfn-advanced-masterclass li{line-height:1.65;color:#d4e5f3}
+#hdfn-advanced-masterclass .hd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hdfn-advanced-masterclass .hd-card{background:#0b1b2c;border:1px solid #34536d;border-radius:14px;padding:14px;min-width:0}
+#hdfn-advanced-masterclass .hd-tag{display:inline-block;border:1px solid #39728a;color:#9cebf0;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}
+#hdfn-advanced-masterclass .hd-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+#hdfn-advanced-masterclass .hd-step{padding:12px;border:1px solid #3c647e;border-radius:12px;background:#102940;text-align:center}
+#hdfn-advanced-masterclass .hd-step b{display:block;color:#9cebf0;margin-bottom:5px}
+#hdfn-advanced-masterclass table{width:100%;border-collapse:collapse;font-size:13px}
+#hdfn-advanced-masterclass th,#hdfn-advanced-masterclass td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hdfn-advanced-masterclass th{background:#173650;color:#bceeff}
+#hdfn-advanced-masterclass .hd-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hdfn-advanced-masterclass .hd-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;margin-top:10px;min-height:48px}
+#hdfn-advanced-masterclass button:focus-visible{outline:3px solid var(--hd-gold);outline-offset:3px}
+@media(max-width:650px){#hdfn-advanced-masterclass table{font-size:11px}#hdfn-advanced-masterclass th,#hdfn-advanced-masterclass td{padding:6px}}
+</style>
+<div class="hd-k">TRACK 09 · ADVANCED TRANSFUSION SCIENCE · HDFN</div>
+<h2 id="hdfn-title">Hemolytic Disease of the Fetus & Newborn (HDFN)</h2>
+<p>HDFN is an immune-mediated condition in which maternal antibodies directed against fetal red-cell antigens can cross the placenta and contribute to fetal or neonatal red-cell destruction. This module extends the existing ABO/Rh and antibody-screening lesson; it does not replace specialist obstetric, neonatal or transfusion-service protocols.</p>
+<div class="hd-grid">
+<div class="hd-card"><span class="hd-tag">CORE MECHANISM</span><h3>Maternal IgG antibodies</h3><p>Some maternal IgG antibodies can cross the placenta. If the fetus carries the corresponding red-cell antigen, antibody binding may cause hemolysis and anemia.</p></div>
+<div class="hd-card"><span class="hd-tag">IMPORTANT DISTINCTION</span><h3>Antigen exposure</h3><p>Maternal sensitization can follow pregnancy-related fetomaternal blood exposure or transfusion history. The antibody specificity and clinical context matter.</p></div>
+</div>
+<h3>1 · Mechanism: conceptual flow</h3>
+<div class="hd-card">
+<div class="hd-flow" role="img" aria-label="Maternal sensitization to red cell antigen, IgG antibody formation, placental transfer, fetal antigen recognition and possible fetal red cell hemolysis">
+<div class="hd-step"><b>01 · Exposure</b><small>Maternal immune system encounters a red-cell antigen</small></div><div class="hd-step"><b>02 · Sensitization</b><small>Antigen-specific maternal antibody may develop</small></div><div class="hd-step"><b>03 · IgG transfer</b><small>Some IgG crosses the placenta</small></div><div class="hd-step"><b>04 · Antigen match</b><small>Fetal red cells may express the target antigen</small></div><div class="hd-step"><b>05 · Effect</b><small>Red-cell destruction and anemia may occur</small></div></div>
+<p><b>Remember:</b> HDFN severity varies. Antibody specificity, concentration/trend, antigen status and specialist fetal assessment all contribute; a positive antibody screen alone does not establish disease severity.</p>
+</div>
+<h3>2 · Clinically significant antibody systems</h3>
+<div class="hd-card">
+<table><thead><tr><th>Antibody group</th><th>Learning point</th><th>Interpretive caution</th></tr></thead><tbody>
+<tr><td>Rh system (e.g. anti-D, anti-c)</td><td>Can be clinically significant; IgG antibodies may be associated with HDFN.</td><td>Interpret specificity and history with the transfusion/obstetric service.</td></tr>
+<tr><td>Kell (e.g. anti-K)</td><td>Can cause important fetal anemia; mechanisms may include suppression of erythropoiesis as well as red-cell destruction.</td><td>Do not assume severity from a simple titre comparison across antibody types.</td></tr>
+<tr><td>Kidd, Duffy and others</td><td>Some antibodies in these systems may be clinically significant.</td><td>Use validated identification and specialist risk assessment.</td></tr>
+<tr><td>ABO incompatibility</td><td>Can contribute to neonatal hemolysis; presentation and laboratory pattern can differ from Rh-associated disease.</td><td>ABO HDFN can occur in a first pregnancy; a negative maternal antibody screen does not exclude every ABO-related scenario.</td></tr>
+</tbody></table>
+</div>
+<h3>3 · Maternal and neonatal laboratory correlation</h3>
+<div class="hd-grid">
+<div class="hd-card"><b>Maternal evaluation concepts</b><ul><li>ABO and RhD group</li><li>Red-cell antibody screen and antibody identification when indicated</li><li>Review of prior pregnancies, transfusions and previously documented antibodies</li><li>Specialist assessment of clinically significant antibody findings</li></ul></div>
+<div class="hd-card"><b>Newborn evaluation concepts</b><ul><li>ABO/RhD and antigen context when indicated</li><li>Direct antiglobulin test (DAT) as one part of the assessment</li><li>Hemoglobin/hematocrit and reticulocyte response</li><li>Bilirubin trend and clinical assessment</li><li>Further testing guided by neonatal and transfusion specialists</li></ul></div>
+</div>
+<p><b>DAT limitation:</b> A positive DAT indicates immunoglobulin and/or complement coating of red cells under the method used; it does not by itself prove clinically important hemolysis. A negative DAT does not exclude every immune or non-immune cause of neonatal jaundice/anemia.</p>
+<h3>4 · Pattern recognition: combine results, do not use one test alone</h3>
+<div class="hd-card">
+<table><thead><tr><th>Finding</th><th>Possible meaning</th><th>What it cannot prove alone</th></tr></thead><tbody>
+<tr><td>Maternal clinically significant antibody</td><td>Potential risk if fetus carries the corresponding antigen</td><td>It does not establish fetal antigen status or disease severity.</td></tr>
+<tr><td>Neonatal DAT reactive</td><td>Antibody/complement may be coating red cells</td><td>It does not quantify hemolysis or predict severity alone.</td></tr>
+<tr><td>Reduced hemoglobin with reticulocyte response</td><td>May support anemia with marrow response</td><td>It does not identify the immune cause by itself.</td></tr>
+<tr><td>Rising bilirubin</td><td>May be consistent with increased heme breakdown among other causes</td><td>It requires age- and context-specific clinical interpretation.</td></tr>
+<tr><td>Antibody identification</td><td>Defines antibody specificity for further assessment</td><td>It does not replace fetal/neonatal clinical evaluation.</td></tr>
+</tbody></table>
+</div>
+<h3>5 · Prevention and care: role boundaries</h3>
+<div class="hd-card">
+<p>Rh immune globulin is a preventive intervention used in eligible RhD-negative, non-sensitized pregnant patients according to current national/local obstetric guidance and individual clinical circumstances. It is not a treatment for an already established immune anti-D response, and it does not prevent HDFN caused by antibodies to other red-cell antigens.</p>
+<p>Fetal monitoring, neonatal assessment and treatment decisions are specialist clinical responsibilities. The laboratory role is accurate testing, timely communication, traceable records and prompt escalation through approved pathways—not independent treatment selection.</p>
+</div>
+<h3>6 · Transfusion laboratory connection</h3>
+<div class="hd-card">
+<div class="hd-flow"><div class="hd-step"><b>History</b><small>Review prior antibodies and transfusion/pregnancy history</small></div><div class="hd-step"><b>Identify</b><small>Use validated antibody-screen and identification methods</small></div><div class="hd-step"><b>Correlate</b><small>Connect maternal findings with fetal/newborn antigen context</small></div><div class="hd-step"><b>Communicate</b><small>Escalate significant findings through authorized channels</small></div><div class="hd-step"><b>Document</b><small>Preserve traceability and transfusion-service records</small></div></div>
+<p>For transfusion support, antigen-negative selection and compatibility decisions must be made by authorized personnel using current validated blood-bank procedures and the patient's complete antibody history.</p>
+</div>
+<h3>7 · Case-based knowledge check</h3>
+<div class="hd-card hd-quiz" id="hdfn-quiz">
+<div class="hd-tag" id="hdfn-count">CASE 1 / 5</div><h3 id="hdfn-question">Loading…</h3><div id="hdfn-options"></div><div class="hd-feedback" id="hdfn-feedback" aria-live="polite">Choose the best answer.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="hdfn-next" style="width:auto;padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next case →</button><button type="button" id="hdfn-restart" style="width:auto;padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div>
+</div>
+<p style="color:#9fb5c9;font-size:12px">Educational overview only. Clinical decisions and laboratory workflows require current local protocols, validated methods, qualified supervision and specialist care.</p>
+</section>
+<script>
+(()=>{const root=document.getElementById('hdfn-advanced-masterclass');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const cases=[
+{q:'A maternal antibody screen identifies immune anti-D. What is the key next interpretive point?',o:['Assess clinical significance and specialist pregnancy context, including fetal antigen risk','Assume fetal anemia is already present','Use the antibody result alone to grade disease severity'],a:0,e:'Correct. Maternal antibody specificity matters, but fetal antigen status and specialist assessment are needed to evaluate risk.'},
+{q:'A newborn has a reactive DAT. Which statement is most accurate?',o:['It supports red-cell coating but does not alone establish clinically significant hemolysis','It proves severe HDFN','It measures the rate of red-cell destruction'],a:0,e:'Correct. DAT is one component. Correlate with hemoglobin, reticulocytes, bilirubin trends and clinical findings.'},
+{q:'Which antibody class is most associated with placental transfer relevant to classic HDFN?',o:['IgG','IgM only','IgA only'],a:0,e:'Correct. IgG can cross the placenta; not all antibodies have the same clinical significance.'},
+{q:'Why is anti-Kell important in HDFN assessment?',o:['It can affect fetal erythropoiesis as well as red-cell survival','It is always clinically insignificant','It only causes platelet clumping'],a:0,e:'Correct. Kell-associated disease can involve suppression of red-cell production, so simple assumptions based only on hemolysis or titre are unsafe.'},
+{q:'What is the laboratory professional’s appropriate role when a significant maternal antibody is identified?',o:['Ensure accurate identification, traceable documentation and timely escalation through the approved pathway','Independently decide fetal treatment','Ignore previous antibody history if the current screen is weak'],a:0,e:'Correct. Laboratory accuracy, historical antibody review and timely authorized communication are central.'}
+];let i=0,answered=false;const $=id=>root.querySelector('#'+id);
+function draw(){answered=false;const c=cases[i];$('hdfn-count').textContent='CASE '+(i+1)+' / '+cases.length;$('hdfn-question').textContent=c.q;$('hdfn-options').innerHTML=c.o.map((x,n)=>'<button type="button" data-hdfn-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+x+'</button>').join('');$('hdfn-feedback').textContent='Choose the best answer.';}
+$('hdfn-options').addEventListener('click',e=>{const b=e.target.closest('[data-hdfn-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('hdfn-feedback').textContent=(Number(b.dataset.hdfnOpt)===c.a?'✓ Correct. ':'Review this concept. ')+c.e;root.querySelectorAll('[data-hdfn-opt]').forEach(x=>x.disabled=true);});
+$('hdfn-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('hdfn-restart').addEventListener('click',()=>{i=0;draw();});draw();
 })();
 </script>
 
