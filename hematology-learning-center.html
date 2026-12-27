@@ -597,4 +597,149 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 })();
 </script>
 
-</body></html>
+
+<section class="section" id="hematopoiesis-masterclass">
+<style>
+#hematopoiesis-masterclass .hm-shell{background:linear-gradient(145deg,#102a42,#0a1a2b);border:1px solid #31536f;border-radius:19px;padding:17px;margin:14px 0;overflow:hidden}
+#hematopoiesis-masterclass .hm-kicker{font-size:10px;letter-spacing:1.5px;color:#75e5ed;font-weight:900}
+#hematopoiesis-masterclass .hm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#hematopoiesis-masterclass .hm-card{background:#0b1d30;border:1px solid #34536e;border-radius:13px;padding:13px}
+#hematopoiesis-masterclass .hm-card p,#hematopoiesis-masterclass .hm-card li{font-size:12px;color:#bfd0df}
+#hematopoiesis-masterclass .hm-lineage{display:grid;grid-template-columns:1fr;gap:10px}
+#hematopoiesis-masterclass .hm-root{max-width:420px;margin:auto;text-align:center;border:1px solid #6cdde7;background:#143b52;border-radius:13px;padding:12px;font-weight:850}
+#hematopoiesis-masterclass .hm-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+#hematopoiesis-masterclass .hm-branch{border:1px solid #456985;border-radius:14px;padding:12px;background:#10283d}
+#hematopoiesis-masterclass .hm-branch h3{font-size:16px;color:#85e7ed;text-align:center}
+#hematopoiesis-masterclass .hm-node{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border:1px solid #3d5c78;border-radius:10px;background:#17334c;color:#eaf5ff;font-size:11px;cursor:pointer}
+#hematopoiesis-masterclass .hm-node[aria-pressed=true]{border-color:#7ee7ed;background:#1b4a60;box-shadow:0 0 0 2px #65e2eb25}
+#hematopoiesis-masterclass .hm-arrow{text-align:center;color:#83dce8;font-size:18px;line-height:1.2}
+#hematopoiesis-masterclass .hm-info{margin-top:10px;background:#071827;border:1px solid #34536e;border-radius:11px;padding:13px;font-size:12px;color:#d9e8f5;min-height:72px}
+#hematopoiesis-masterclass .hm-pill{display:inline-block;padding:4px 8px;border:1px solid #4c738d;border-radius:30px;color:#9cebf0;font-size:10px;margin:3px}
+#hematopoiesis-masterclass .hm-stagebar{height:7px;background:#2a4056;border-radius:9px;overflow:hidden;margin:10px 0}
+#hematopoiesis-masterclass .hm-stagebar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#65e2eb,#aaa1ff);transition:width .35s}
+#hematopoiesis-masterclass .hm-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#hematopoiesis-masterclass button.hm-action{border:1px solid #4a6c88;background:#15344e;color:#eff8ff;border-radius:9px;padding:8px 11px;font-weight:750;font-size:11px;cursor:pointer}
+#hematopoiesis-masterclass button.hm-action:disabled{opacity:.5;cursor:not-allowed}
+#hematopoiesis-masterclass .hm-case{border:1px solid #456985;border-radius:13px;padding:14px;background:#0a1d2e}
+#hematopoiesis-masterclass .hm-answer{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border-radius:9px;background:#15334b;border:1px solid #3b5d78;color:#eaf5ff;cursor:pointer}
+#hematopoiesis-masterclass .hm-answer:disabled{opacity:.75}
+@media(max-width:700px){#hematopoiesis-masterclass .hm-grid{grid-template-columns:1fr 1fr}#hematopoiesis-masterclass .hm-branches{grid-template-columns:1fr}}
+@media(max-width:440px){#hematopoiesis-masterclass .hm-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#hematopoiesis-masterclass *{transition:none!important;animation:none!important}}
+</style>
+<div class="section-head"><div><h2>🧬 Complete Hematopoiesis Masterclass</h2><p>Blood-cell formation from stem cell biology to mature cells, growth factors and laboratory interpretation.</p></div><span class="status live">New masterclass</span></div>
+<div class="hm-shell">
+<div class="hm-kicker">01 · THE MASTER LINEAGE MAP</div><h3 style="margin:5px 0 3px">One stem-cell system → all formed elements</h3>
+<p class="muted" style="font-size:12px">Teaching model: hematopoiesis is a regulated, branching process. Actual progenitor states are more complex than a single rigid tree; terminology can differ between textbooks and modern lineage models.</p>
+<div class="hm-lineage">
+<div class="hm-root">Hematopoietic stem cell (HSC)<br><small style="font-weight:500;color:#b9d9e7">Self-renewal + multilineage potential</small></div>
+<div class="hm-arrow">↓ lineage commitment</div>
+<div class="hm-branches">
+<div class="hm-branch"><h3>Common myeloid pathway</h3>
+<button class="hm-node" data-hm="cmp" aria-pressed="true">Common myeloid progenitor (CMP)</button>
+<div class="hm-arrow">↙ ↓ ↘</div>
+<button class="hm-node" data-hm="ery" aria-pressed="false">Megakaryocyte–erythroid progenitor (MEP)</button>
+<button class="hm-node" data-hm="gmp" aria-pressed="false">Granulocyte–monocyte progenitor (GMP)</button>
+<button class="hm-node" data-hm="rbc" aria-pressed="false">Erythrocytes · oxygen transport</button>
+<button class="hm-node" data-hm="plt" aria-pressed="false">Megakaryocytes → platelets</button>
+<button class="hm-node" data-hm="gran" aria-pressed="false">Neutrophils · eosinophils · basophils</button>
+<button class="hm-node" data-hm="mono" aria-pressed="false">Monocytes → tissue macrophage / related cells</button>
+</div>
+<div class="hm-branch"><h3>Common lymphoid pathway</h3>
+<button class="hm-node" data-hm="clp" aria-pressed="false">Common lymphoid progenitor (CLP)</button>
+<div class="hm-arrow">↙ ↓ ↘</div>
+<button class="hm-node" data-hm="b" aria-pressed="false">B lymphocytes → plasma cells / memory B cells</button>
+<button class="hm-node" data-hm="t" aria-pressed="false">T lymphocytes → helper / cytotoxic / regulatory subsets</button>
+<button class="hm-node" data-hm="nk" aria-pressed="false">Natural killer (NK) cells</button>
+</div>
+</div></div>
+<div class="hm-info" id="hm-lineage-info" aria-live="polite"><b>HSC:</b> Hematopoietic stem cells maintain the blood system through self-renewal and differentiation. They reside mainly in specialized bone-marrow niches and respond to a network of signals.</div>
+</div>
+<div class="hm-shell">
+<div class="hm-kicker">02 · INTERACTIVE CELL-FAMILY JOURNEY</div><h3 style="margin:5px 0">Trace each lineage to its mature blood cell</h3>
+<p class="muted" style="font-size:12px">Choose a pathway. Select each stage to reveal the defining maturation change and the MLT relevance.</p>
+<div class="hm-controls" id="hm-path-tabs">
+<button class="hm-action" data-path="erythroid">🔴 Erythropoiesis</button><button class="hm-action" data-path="granulocyte">🟣 Granulopoiesis</button><button class="hm-action" data-path="monocyte">🔵 Monopoiesis</button><button class="hm-action" data-path="lymphocyte">🟢 Lymphopoiesis</button><button class="hm-action" data-path="platelet">🟠 Thrombopoiesis</button>
+</div>
+<div id="hm-path-name" style="font-weight:850;color:#8de8ef;margin-top:12px">Erythropoiesis · RBC formation</div>
+<div id="hm-path-stages" class="hm-grid" style="margin-top:10px"></div>
+<div class="hm-stagebar"><span id="hm-stage-progress"></span></div>
+<div class="hm-info" id="hm-stage-info" aria-live="polite">Select a stage to explore the sequence.</div>
+<div class="hm-controls"><button class="hm-action" id="hm-prev">← Previous</button><button class="hm-action" id="hm-next">Next stage →</button><button class="hm-action" id="hm-play">▶ Play pathway</button></div>
+</div>
+<div class="hm-shell">
+<div class="hm-kicker">03 · REGULATORY SIGNALS</div><h3 style="margin:5px 0">Growth factors: who stimulates what?</h3>
+<div class="hm-grid">
+<div class="hm-card"><span class="hm-pill">EPO</span><h3>Erythropoietin</h3><p>Produced mainly by renal interstitial cells in response to tissue oxygen availability. Supports survival, proliferation and differentiation of erythroid progenitors, especially CFU-E stage and beyond.</p><p><b>MLT link:</b> Interpret reticulocyte response with Hb, renal function, iron, B12/folate and clinical context.</p></div>
+<div class="hm-card"><span class="hm-pill">TPO</span><h3>Thrombopoietin</h3><p>Produced mainly by the liver; regulates megakaryocyte development and platelet production through the MPL receptor pathway. Platelets and megakaryocytes also participate in its clearance.</p><p><b>MLT link:</b> Platelet count alone does not describe marrow production or platelet function.</p></div>
+<div class="hm-card"><span class="hm-pill">G-CSF</span><h3>Granulocyte CSF</h3><p>Promotes neutrophil-lineage proliferation, differentiation and release. It is clinically used in selected settings under specialist protocols.</p><p><b>MLT link:</b> Growth-factor exposure can affect peripheral neutrophil counts and marrow maturation patterns.</p></div>
+<div class="hm-card"><span class="hm-pill">GM-CSF</span><h3>Granulocyte–macrophage CSF</h3><p>Supports myeloid progenitor activity and granulocyte / monocyte lineage development in context-dependent ways.</p><p><b>MLT link:</b> Myeloid production is regulated by multiple overlapping signals, not one factor alone.</p></div>
+<div class="hm-card"><span class="hm-pill">IL-5</span><h3>Interleukin-5</h3><p>Important for eosinophil lineage development, activation and survival.</p><p><b>MLT link:</b> Eosinophilia needs absolute-count assessment and clinical correlation.</p></div>
+<div class="hm-card"><span class="hm-pill">IL-7</span><h3>Interleukin-7</h3><p>Important for lymphoid development, especially T-lineage development and early B-cell stages depending on species and developmental context.</p><p><b>MLT link:</b> Lymphocyte counts do not identify lymphocyte subsets; flow cytometry may be required.</p></div>
+</div>
+<div class="hm-info"><b>Other essentials:</b> Stem-cell factor (SCF), FLT3 ligand and several interleukins support early progenitor survival and lineage development. The marrow niche—stromal cells, endothelial cells and extracellular signals—also shapes hematopoiesis.</div>
+</div>
+<div class="hm-shell">
+<div class="hm-kicker">04 · WHAT CHANGES AS CELLS MATURE?</div><h3 style="margin:5px 0">Three high-yield morphology principles</h3>
+<div class="hm-grid">
+<div class="hm-card"><h3>🔴 Erythroid series</h3><svg viewBox="0 0 330 110" role="img" aria-label="Erythroid maturation schematic with decreasing cell and nuclear size"><path d="M30 48H300" stroke="#7ddde8" stroke-width="2"/><g fill="#c87991" stroke="#f1c6d1" stroke-width="2"><circle cx="35" cy="48" r="25"/><circle cx="105" cy="48" r="22"/><circle cx="175" cy="48" r="19"/><circle cx="245" cy="48" r="15"/></g><g fill="#56436f"><circle cx="35" cy="48" r="15"/><circle cx="105" cy="48" r="12"/><circle cx="175" cy="48" r="9"/></g><g fill="#eaf5ff" font-size="9" text-anchor="middle"><text x="35" y="91">Pro</text><text x="105" y="91">Basophilic</text><text x="175" y="91">Poly</text><text x="245" y="91">Ortho</text></g></svg><p>Cell and nucleus become smaller; chromatin condenses; haemoglobinization increases; nucleus is extruded before reticulocyte stage.</p></div>
+<div class="hm-card"><h3>🟣 Granulocytic series</h3><svg viewBox="0 0 330 110" role="img" aria-label="Neutrophil maturation schematic from blast to segmented form"><path d="M30 48H300" stroke="#7ddde8" stroke-width="2"/><g fill="#987caf" stroke="#dfcbed" stroke-width="2"><circle cx="35" cy="48" r="22"/><circle cx="105" cy="48" r="22"/><circle cx="175" cy="48" r="22"/><circle cx="245" cy="48" r="22"/></g><g fill="#483a67"><circle cx="35" cy="48" r="13"/><circle cx="105" cy="48" r="13"/><path d="M165 40Q175 30 185 43Q191 58 175 61Z"/><path d="M232 48Q235 30 245 42Q258 34 259 50Q256 64 245 57Q235 68 232 48Z"/></g><g fill="#eaf5ff" font-size="9" text-anchor="middle"><text x="35" y="91">Blast</text><text x="105" y="91">Promyelo</text><text x="175" y="91">Meta</text><text x="245" y="91">Segmented</text></g></svg><p>Primary granules appear early; specific granules develop at myelocyte stage; nuclear indentation and segmentation follow.</p></div>
+<div class="hm-card"><h3>🟠 Megakaryocyte series</h3><svg viewBox="0 0 330 110" role="img" aria-label="Megakaryocyte schematic releasing small platelets"><circle cx="75" cy="49" r="37" fill="#b78fbd" stroke="#efd7f2" stroke-width="2"/><path d="M48 46Q38 20 64 25Q78 7 91 29Q117 22 105 49Q117 72 88 76Q68 91 55 69Q34 72 48 46Z" fill="#57406c"/><g fill="#e2a3b0" stroke="#f5d4dd"><ellipse cx="155" cy="35" rx="8" ry="4"/><ellipse cx="184" cy="55" rx="8" ry="4"/><ellipse cx="214" cy="33" rx="8" ry="4"/><ellipse cx="245" cy="58" rx="8" ry="4"/><ellipse cx="277" cy="37" rx="8" ry="4"/></g><path d="M117 49H140" stroke="#7ddde8" stroke-width="2"/></svg><p>Endomitosis produces a polyploid, multilobulated megakaryocyte nucleus; cytoplasmic extensions give rise to circulating platelets.</p></div>
+</div>
+</div>
+<div class="hm-shell">
+<div class="hm-kicker">05 · LABORATORY INTERPRETATION DESK</div><h3 style="margin:5px 0">Connect production with peripheral blood findings</h3>
+<div class="hm-grid">
+<div class="hm-card"><b>Low Hb + increased reticulocytes</b><p>Suggests a marrow response to RBC loss or destruction, but interpret absolute / corrected reticulocyte measures and timing.</p></div>
+<div class="hm-card"><b>Low Hb + low / inappropriately normal reticulocytes</b><p>Suggests inadequate production relative to anaemia; consider iron, B12 / folate, renal function, inflammation and marrow causes.</p></div>
+<div class="hm-card"><b>Neutrophilia with immature forms</b><p>May reflect increased marrow demand or altered release; correlate with clinical context, smear morphology and medications / growth factors.</p></div>
+<div class="hm-card"><b>Thrombocytopenia</b><p>Consider decreased production, increased destruction / consumption, sequestration and analytical artefact; confirm flags and smear findings.</p></div>
+</div>
+<div class="callout warn">A blood count pattern is not a diagnosis. Verify specimen quality, analyzer flags, smear findings and validated laboratory criteria; escalate critical or unexpected findings under local SOP.</div>
+</div>
+<div class="hm-shell">
+<div class="hm-kicker">06 · KNOWLEDGE CHECK</div><h3 style="margin:5px 0">One concept-check case</h3>
+<div class="hm-case"><b>A patient’s haemoglobin is low. The absolute reticulocyte count is also low for the degree of anaemia. Which broad physiological interpretation is most appropriate?</b>
+<button class="hm-answer" data-hm-answer="a">A. An appropriately strong regenerative response</button>
+<button class="hm-answer" data-hm-answer="b">B. An inadequate erythropoietic response relative to the anaemia</button>
+<button class="hm-answer" data-hm-answer="c">C. Proof of intravascular haemolysis</button>
+<button class="hm-answer" data-hm-answer="d">D. Proof of iron overload</button>
+<p id="hm-quiz-feedback" class="hm-info" aria-live="polite">Choose one answer. The explanation will appear here.</p></div>
+</div>
+<p class="muted" style="font-size:10px">Educational content for MLT learning. Diagrams are simplified teaching schematics, not patient-derived microscopy or a substitute for current textbooks, validated laboratory procedures, or specialist interpretation.</p>
+</section>
+<script>
+(()=>{const r=document.getElementById('hematopoiesis-masterclass');if(!r)return;
+const lineage={
+cmp:['Common myeloid progenitor','A broad progenitor branch that gives rise to erythroid / megakaryocytic and granulocyte / monocyte pathways in the classical teaching model.'],
+ery:['Megakaryocyte–erythroid progenitor','Classical progenitor giving rise to erythroid cells and megakaryocytes. The branch is regulated by multiple transcriptional and cytokine signals.'],
+gmp:['Granulocyte–monocyte progenitor','Classical progenitor associated with granulocyte and monocyte lineage development.'],
+rbc:['Erythrocytes','Mature anucleate biconcave cells transport respiratory gases. Their production depends on marrow function, EPO, iron, B12, folate and other factors.'],
+plt:['Megakaryocytes → platelets','Megakaryocytes are large polyploid marrow cells. Platelets are anucleate cytoplasmic fragments essential for primary haemostasis.'],
+gran:['Granulocytes','Neutrophils, eosinophils and basophils mature through lineage-specific pathways and have distinct granule and nuclear features.'],
+mono:['Monocytes','Circulating monocytes can enter tissues and differentiate into macrophages and other mononuclear phagocyte populations.'],
+clp:['Common lymphoid progenitor','Classical progenitor associated with B, T and NK lineage development. Lymphoid development is shaped by marrow and thymic microenvironments.'],
+b:['B lymphocytes','B cells can differentiate into antibody-secreting plasma cells and memory B cells after appropriate activation.'],
+t:['T lymphocytes','T cells mature in the thymus and include helper, cytotoxic and regulatory populations with distinct immune functions.'],
+nk:['Natural killer cells','Innate lymphoid cells that recognize and respond to stressed or abnormal cells without the same antigen-receptor rearrangement as B and T cells.']
+};
+r.querySelectorAll('[data-hm]').forEach(b=>b.addEventListener('click',()=>{const d=lineage[b.dataset.hm];r.querySelector('#hm-lineage-info').innerHTML='<b>'+d[0]+':</b> '+d[1];r.querySelectorAll('[data-hm]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+const paths={
+erythroid:{name:'Erythropoiesis · RBC formation',stages:[['HSC / myeloid commitment','Multipotent stem cell enters the myeloid branch; early progenitors progressively commit to erythroid fate.'],['BFU-E','Burst-forming unit–erythroid is an early erythroid progenitor with substantial proliferative capacity.'],['CFU-E','Colony-forming unit–erythroid is highly responsive to EPO and progresses toward recognizable erythroblasts.'],['Proerythroblast','Large nucleated cell with deeply basophilic cytoplasm, fine chromatin and nucleoli.'],['Basophilic erythroblast','Strongly basophilic cytoplasm reflects abundant ribosomal RNA; nucleus becomes more condensed.'],['Polychromatic erythroblast','Increasing haemoglobin shifts cytoplasm toward grey-lilac as RNA content falls.'],['Orthochromatic erythroblast','More pink cytoplasm, pyknotic nucleus; nucleus is extruded.'],['Reticulocyte → RBC','Reticulocyte retains residual RNA; it matures in circulation into an anucleate erythrocyte.']],},
+granulocyte:{name:'Granulopoiesis · granulocyte formation',stages:[['Myeloblast','Large precursor with high N:C ratio, fine chromatin and nucleoli; no specific granules.'],['Promyelocyte','Primary azurophilic granules become prominent; cell remains capable of division.'],['Myelocyte','Specific granules emerge; this is conventionally the last mitotically active stage.'],['Metamyelocyte','Nucleus becomes indented; cell is post-mitotic and continues maturation.'],['Band cell','Curved, non-segmented nucleus; increased circulating bands can contribute to a left shift.'],['Segmented granulocyte','Mature nucleus is segmented; neutrophils, eosinophils and basophils have distinct granules.']]},
+monocyte:{name:'Monopoiesis · monocyte formation',stages:[['Myeloid progenitor','Myeloid lineage progenitors receive signals supporting monocyte differentiation.'],['Monoblast','Earliest recognizable monocyte precursor; large cell with delicate chromatin and nucleoli.'],['Promonocyte','Nuclear folding and cytoplasmic granularity become more apparent; further maturation occurs.'],['Monocyte','Large circulating leukocyte with folded / kidney-shaped nucleus and grey-blue cytoplasm.'],['Tissue differentiation','After tissue entry, monocytes may differentiate into macrophages or related mononuclear phagocytes.']]},
+lymphocyte:{name:'Lymphopoiesis · lymphocyte formation',stages:[['HSC → lymphoid commitment','Hematopoietic stem cells generate lymphoid progenitors under a regulated marrow niche.'],['Common lymphoid progenitor','Classical progenitor associated with B, T and NK cell lineages.'],['B-cell pathway','B-cell development occurs primarily in marrow; mature B cells can become plasma and memory cells.'],['T-cell pathway','T-cell precursors migrate to thymus, where selection and maturation occur.'],['NK-cell pathway','NK cells develop through innate lymphoid pathways and participate in immune surveillance.']]},
+platelet:{name:'Thrombopoiesis · platelet formation',stages:[['HSC → MEP','Classical megakaryocyte–erythroid progenitor branch.'],['Megakaryoblast','Large precursor begins megakaryocytic differentiation.'],['Megakaryocyte','Large marrow cell undergoes endomitosis, producing a polyploid multilobulated nucleus.'],['Proplatelet formation','Cytoplasmic extensions form and release platelet material into marrow sinusoids.'],['Platelets','Small anucleate fragments circulate and contribute to primary haemostasis.']]}
+};
+let current='erythroid',index=0,timer=null;
+function renderPath(){const p=paths[current];r.querySelector('#hm-path-name').textContent=p.name;const host=r.querySelector('#hm-path-stages');host.innerHTML=p.stages.map((s,i)=>'<button class="hm-node" data-hm-stage="'+i+'" aria-pressed="'+(i===index)+'"><b>0'+(i+1)+'</b> · '+s[0]+'</button>').join('');host.querySelectorAll('[data-hm-stage]').forEach(b=>b.addEventListener('click',()=>{index=Number(b.dataset.hmStage);showStage()}));showStage()}
+function showStage(){const p=paths[current],s=p.stages[index];r.querySelectorAll('[data-hm-stage]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.hmStage)===index)));r.querySelector('#hm-stage-info').innerHTML='<b>'+s[0]+':</b> '+s[1];r.querySelector('#hm-stage-progress').style.width=((index+1)/p.stages.length*100)+'%';r.querySelector('#hm-prev').disabled=index===0;r.querySelector('#hm-next').disabled=index===p.stages.length-1}
+r.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>{clearInterval(timer);timer=null;r.querySelector('#hm-play').textContent='▶ Play pathway';current=b.dataset.path;index=0;renderPath()}));
+r.querySelector('#hm-prev').addEventListener('click',()=>{index=Math.max(0,index-1);showStage()});
+r.querySelector('#hm-next').addEventListener('click',()=>{index=Math.min(paths[current].stages.length-1,index+1);showStage()});
+r.querySelector('#hm-play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;r.querySelector('#hm-play').textContent='▶ Play pathway';return}r.querySelector('#hm-play').textContent='Ⅱ Pause pathway';timer=setInterval(()=>{if(index>=paths[current].stages.length-1){clearInterval(timer);timer=null;r.querySelector('#hm-play').textContent='▶ Replay pathway';return}index++;showStage()},1900)});
+renderPath();
+r.querySelectorAll('[data-hm-answer]').forEach(b=>b.addEventListener('click',()=>{const good=b.dataset.hmAnswer==='b';r.querySelector('#hm-quiz-feedback').textContent=good?'Correct. A low or inappropriately normal reticulocyte response suggests production is inadequate relative to the degree of anaemia. Next, correlate iron status, B12 / folate, renal function, inflammation, medications and marrow context.':'Not correct. Reticulocytes help assess marrow response. Low or inappropriately normal reticulocytes in anaemia point toward an inadequate production response; they do not prove a specific cause.';r.querySelectorAll('[data-hm-answer]').forEach(x=>x.disabled=true)}));
+})();
+</script>
+\n</body></html>
