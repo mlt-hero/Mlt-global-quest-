@@ -82,4 +82,19 @@ document.getElementById('pulse').onclick=()=>{pulsing=!pulsing;document.getEleme
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();setShape('normal');
 function animate(){requestAnimationFrame(animate);if(current){if(rotating)current.rotation.y+=.004;if(pulsing){pulseT+=.045;let s=1+Math.sin(pulseT)*.045;current.scale.set(s,s,s)}}controls.update();renderer.render(scene,camera)}animate();status.textContent='3D engine ready · WebGL active · Drag the model to inspect it.';
 }catch(e){status.textContent='3D view could not start in this browser. Check WebGL support and internet access; the morphology guide remains available.';console.error(e)}
-</script></body></html>
+</script>
+<section class="section panel" id="rbc-inclusions" style="margin:22px auto;max-width:1180px;padding:22px">
+ <div class="eyebrow">PERIPHERAL SMEAR ATLAS · RBC INCLUSIONS</div>
+ <h2>Look inside the red cell</h2>
+ <p>Shape is only one part of morphology. Inclusions may provide additional clues, but their identification depends on stain quality, microscopy and clinical context.</p>
+ <div class="grid">
+  <article class="tile"><b>Howell–Jolly bodies</b><p>Small, round, deeply basophilic nuclear DNA remnants, usually single and near the cell periphery.</p><p><strong>Associations:</strong> reduced splenic function or post-splenectomy state; may occur in other settings.</p><p><strong>Review:</strong> correlate with clinical history and other smear findings.</p></article>
+  <article class="tile"><b>Basophilic stippling</b><p>Multiple blue granules distributed through the red cell, representing aggregated ribosomal RNA.</p><p><strong>Associations:</strong> lead exposure, thalassemia and disordered erythropoiesis, among others.</p><p><strong>Review:</strong> distinguish coarse from fine stippling and correlate with exposure history and laboratory tests.</p></article>
+  <article class="tile"><b>Pappenheimer bodies</b><p>Small, irregular iron-containing granules, often clustered near the cell periphery; confirm with an iron stain when indicated.</p><p><strong>Associations:</strong> sideroblastic processes and hyposplenic states.</p><p><strong>Review:</strong> do not confuse with Howell–Jolly bodies.</p></article>
+  <article class="tile"><b>Heinz bodies</b><p>Denatured, precipitated haemoglobin. They are best demonstrated with a supravital stain and may not be visible on a routine Romanowsky-stained smear.</p><p><strong>Associations:</strong> oxidative haemoglobin injury and some haemoglobin disorders.</p><p><strong>Review:</strong> correlate with bite or blister cells and the clinical setting.</p></article>
+  <article class="tile"><b>Cabot rings</b><p>Rare, thread-like ring or figure-eight structures thought to represent remnants of the mitotic spindle or nuclear membrane.</p><p><strong>Associations:</strong> severe dyserythropoiesis and some megaloblastic or other marrow disorders.</p><p><strong>Review:</strong> verify carefully; stain precipitate and artefacts can mimic inclusions.</p></article>
+  <article class="tile"><b>Malaria parasites</b><p>Intra-erythrocytic parasites may be seen on appropriately prepared and stained blood films.</p><p><strong>Laboratory relevance:</strong> species identification and parasite quantification require trained microscopy and validated procedures.</p><p><strong>Review:</strong> follow local urgent-result and confirmation protocols.</p></article>
+ </div>
+ <div class="call" style="margin-top:14px"><strong>Microscopy reminder:</strong> check the monolayer, stain quality, focus and repeatability before reporting a suspected inclusion. An isolated visual clue is not a diagnosis.</div>
+</section>
+</body></html>
