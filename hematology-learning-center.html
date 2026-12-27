@@ -120,7 +120,7 @@
 <article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="available"><div class="card-top"><span class="number">TRACK 11</span><span class="status live">Available lesson</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders, HPLC/electrophoresis and interpretation cases.</p><div class="card-bottom"><a href="#hemoglobinopathy-masterclass">Open hemoglobinopathy masterclass ↗</a><button type="button" data-done="10">Mark complete</button></div></article>
 <article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="available"><div class="card-top"><span class="number">TRACK 12</span><span class="status live">Available lesson</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Analyzer principles, 3-part vs 5-part systems, CBC flags, QC interpretation, Westgard rules and troubleshooting.</p><div class="card-bottom"><a href="#hematology-analyzer-qc-advanced">Open analyzer & QC masterclass ↗</a><button type="button" data-done="11">Mark complete</button></div></article>
 <article class="card" data-title="laboratory quality assurance pre analytical analytical post analytical safety" data-status="available"><div class="card-top"><span class="number">TRACK 13</span><span class="status live">Available lesson</span></div><div class="ico">🛡️</div><h3>Quality, Safety & Professional Practice</h3><p>Total testing process, biosafety, documentation, EQA, ethics and professional communication.</p><div class="card-bottom"><a href="#hematology-quality-safety-masterclass">Open quality & safety masterclass ↗</a><button type="button" data-done="12">Mark complete</button></div></article>
-<article class="card" data-title="exam pyq mcq cases integrated diagnostics revision" data-status="roadmap"><div class="card-top"><span class="number">TRACK 14</span><span class="status plan">Roadmap</span></div><div class="ico">🎯</div><h3>Integrated Cases & Exam Practice</h3><p>Case-based interpretation, PYQ mapping, MCQ explanations, revision cycles and exam strategy.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="13">Mark complete</button></div></article>
+<article class="card" data-title="exam pyq mcq cases integrated diagnostics revision" data-status="available"><div class="card-top"><span class="number">TRACK 14</span><span class="status live">Available lesson</span></div><div class="ico">🎯</div><h3>Integrated Cases & Exam Practice</h3><p>Progressive CBC cases, morphology correlation, coagulation, transfusion, viva and exam strategy.</p><div class="card-bottom"><a href="#hematology-integrated-exam-bank">Open integrated case bank ↗</a><button type="button" data-done="13">Mark complete</button></div></article>
 </div><div class="empty" id="empty">No matching track. Try a different keyword or filter.</div></section>
 <section class="section"><div class="section-head"><div><h2>The learning sequence</h2><p>Build knowledge in layers instead of jumping between unrelated topics.</p></div></div><div class="roadmap"><div class="phase"><small>PHASE 01</small><b>Foundation</b><p>Blood, cells, hematopoiesis, specimen and CBC basics.</p></div><div class="phase"><small>PHASE 02</small><b>Core interpretation</b><p>RBC, WBC, platelets, indices, morphology and anemia.</p></div><div class="phase"><small>PHASE 03</small><b>Advanced diagnostics</b><p>Coagulation, transfusion, marrow, hemoglobin disorders.</p></div><div class="phase"><small>PHASE 04</small><b>Professional mastery</b><p>Analyzers, QC, cases, reporting, PYQs and career readiness.</p></div></div></section>
 <div class="callout"><b>How to study each track:</b> Understand the concept → learn the laboratory principle → connect morphology and clinical context → review quality limitations → solve MCQs → revise from memory.</div>
@@ -2603,6 +2603,110 @@ const cases=[
 function draw(){answered=false;const c=cases[i];$('hq13-count').textContent='CASE '+(i+1)+' / '+cases.length;$('hq13-question').textContent=c.q;$('hq13-options').innerHTML=c.o.map((x,n)=>'<button type="button" data-hq13-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+x+'</button>').join('');$('hq13-feedback').textContent='Choose the best response.';}
 $('hq13-options').addEventListener('click',e=>{const b=e.target.closest('[data-hq13-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('hq13-feedback').textContent=(Number(b.dataset.hq13Opt)===c.a?'✓ Correct. ':'Review this principle. ')+c.e;root.querySelectorAll('[data-hq13-opt]').forEach(x=>x.disabled=true);});
 $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('hq13-restart').addEventListener('click',()=>{i=0;draw();});draw();
+})();
+</script>
+
+
+<section id="hematology-integrated-exam-bank" aria-labelledby="h14-title" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
+<style>
+#hematology-integrated-exam-bank{--h14-cyan:#55d9e8;--h14-gold:#ffcf70;--h14-muted:#a9bfd3}
+#hematology-integrated-exam-bank .h14-k{font-size:11px;letter-spacing:1.4px;font-weight:900;color:var(--h14-cyan)}
+#hematology-integrated-exam-bank h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#hematology-integrated-exam-bank h3{color:#bceeff;margin:18px 0 9px}
+#hematology-integrated-exam-bank p,#hematology-integrated-exam-bank li{line-height:1.65;color:#d4e5f3}
+#hematology-integrated-exam-bank .h14-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hematology-integrated-exam-bank .h14-card{background:#0b1b2c;border:1px solid #34536d;border-radius:14px;padding:14px;min-width:0}
+#hematology-integrated-exam-bank .h14-tag{display:inline-block;border:1px solid #39728a;color:#9cebf0;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}
+#hematology-integrated-exam-bank table{width:100%;border-collapse:collapse;font-size:13px}
+#hematology-integrated-exam-bank th,#hematology-integrated-exam-bank td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hematology-integrated-exam-bank th{background:#173650;color:#bceeff}
+#hematology-integrated-exam-bank .h14-case button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hematology-integrated-exam-bank button:focus-visible{outline:3px solid var(--h14-gold);outline-offset:3px}
+#hematology-integrated-exam-bank .h14-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;margin-top:10px;min-height:48px}
+#hematology-integrated-exam-bank .h14-progress{height:8px;background:#203b52;border-radius:99px;overflow:hidden;margin:10px 0}
+#hematology-integrated-exam-bank .h14-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55d9e8,#9c9bff);transition:width .2s}
+@media(max-width:650px){#hematology-integrated-exam-bank table{font-size:11px}#hematology-integrated-exam-bank th,#hematology-integrated-exam-bank td{padding:6px}}
+</style>
+<div class="h14-k">HEMATOLOGY · TRACK 14 · INTEGRATED DIAGNOSTIC REASONING</div>
+<h2 id="h14-title">Integrated Cases & Exam Practice</h2>
+<p>Is track का उद्देश्य facts याद करना नहीं, बल्कि CBC pattern, morphology, confirmatory testing, quality limitations और clinical context को एक साथ जोड़ना है. Earlier tracks में मौजूद topic lessons और introductory MCQs को यहाँ repeat नहीं किया गया है.</p>
+<div class="h14-grid">
+<div class="h14-card"><span class="h14-tag">CASE METHOD</span><h3>Read → Pattern → Verify</h3><p>पहले specimen/context देखें, फिर CBC pattern पहचानें, smear/related tests से correlate करें और limitations बताकर निष्कर्ष दें.</p></div>
+<div class="h14-card"><span class="h14-tag">EXAM METHOD</span><h3>Answer with reasoning</h3><p>हर उत्तर में likely pattern, supporting evidence, next confirmatory step और एक limitation लिखने की आदत डालें.</p></div>
+</div>
+<h3>1 · Integrated interpretation framework</h3>
+<div class="h14-card">
+<table><thead><tr><th>Step</th><th>Ask yourself</th><th>Do not forget</th></tr></thead><tbody>
+<tr><td>1. Validity</td><td>Correct patient/specimen? Clot, delay, flags or QC concern?</td><td>Unreliable specimen or analytical status limits interpretation.</td></tr>
+<tr><td>2. Pattern</td><td>Which CBC parameter or cell line is abnormal?</td><td>Look at Hb, RBC count, indices, WBC differential and platelets together.</td></tr>
+<tr><td>3. Morphology</td><td>What does the blood film support?</td><td>Film findings support a pattern; they rarely establish a diagnosis alone.</td></tr>
+<tr><td>4. Correlation</td><td>Which related test or clinical context is needed?</td><td>Choose confirmatory testing based on the differential, not guesswork.</td></tr>
+<tr><td>5. Communication</td><td>Is review, repeat, recollection or escalation needed?</td><td>Follow validated SOP, authorization and critical-result policy.</td></tr>
+</tbody></table>
+</div>
+<h3>2 · Progressive case bank</h3>
+<div class="h14-grid">
+<div class="h14-card"><b>Case A · Microcytic pattern</b><p>Low Hb, reduced MCV/MCH and increased RDW. Compare iron deficiency pattern with thalassemia trait; integrate ferritin/iron studies and Hb analysis when indicated.</p><span class="h14-tag">RBC + iron studies</span></div>
+<div class="h14-card"><b>Case B · Hemolysis pattern</b><p>Falling Hb with increased reticulocyte response, indirect bilirubin and LDH, with reduced haptoglobin as a possible pattern. Correlate smear and DAT according to context.</p><span class="h14-tag">RBC + reticulocytes</span></div>
+<div class="h14-card"><b>Case C · Leukocytosis</b><p>Raised WBC with differential changes and analyzer flags. Correlate symptoms/context, differential, film review and follow-up testing; do not equate a flag with malignancy.</p><span class="h14-tag">WBC + analyzer</span></div>
+<div class="h14-card"><b>Case D · Thrombocytopenia</b><p>Low platelet count with clump flag or film clumping. Consider pseudothrombocytopenia and specimen verification before interpreting the count.</p><span class="h14-tag">Platelets + specimen</span></div>
+<div class="h14-card"><b>Case E · Coagulation</b><p>Prolonged PT or aPTT requires checking specimen quality, anticoagulant/medication context and pathway pattern. Mixing study interpretation belongs with the validated lab algorithm.</p><span class="h14-tag">Hemostasis</span></div>
+<div class="h14-card"><b>Case F · Transfusion compatibility</b><p>Unexpected compatibility discrepancy requires identity, historical record, grouping and antibody investigation under the transfusion service SOP.</p><span class="h14-tag">Transfusion science</span></div>
+</div>
+<h3>3 · Case-solving challenge</h3>
+<div class="h14-card h14-case" id="h14-quiz">
+<div class="h14-tag" id="h14-count">QUESTION 1 / 6</div><div class="h14-progress"><span id="h14-bar"></span></div>
+<h3 id="h14-question">Loading case…</h3><div id="h14-options"></div>
+<div class="h14-feedback" id="h14-feedback" aria-live="polite">Select the best next interpretation.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="h14-next" style="width:auto;padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next question →</button><button type="button" id="h14-restart" style="width:auto;padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div>
+</div>
+<h3>4 · Practical viva prompts</h3>
+<div class="h14-card">
+<ol>
+<li>Explain why a CBC result should be correlated with specimen quality and analyzer flags.</li>
+<li>Differentiate a screening pattern from a confirmatory test.</li>
+<li>Why can a platelet clump flag make an automated platelet count unreliable?</li>
+<li>What is the difference between PT and aPTT in broad pathway assessment?</li>
+<li>What records and checks matter when investigating a transfusion compatibility discrepancy?</li>
+<li>How would you communicate an unexpected or potentially critical result under an authorized SOP?</li>
+</ol>
+<p><b>Viva scoring rubric:</b> award yourself one point each for correct principle, supporting evidence, appropriate next step, limitation/safety point and clear communication. A complete answer should cover all five—not just name a disease.</p>
+</div>
+<h3>5 · Revision and exam strategy</h3>
+<div class="h14-grid">
+<div class="h14-card"><b>Active recall</b><p>Close the notes and reproduce the mechanism, pattern, key test and limitation from memory.</p></div>
+<div class="h14-card"><b>Error log</b><p>For every wrong answer, record: concept gap, why the distractor looked attractive, correct reasoning and a date to retry.</p></div>
+<div class="h14-card"><b>Spaced review</b><p>Revisit difficult concepts after 1 day, 3 days, 7 days and 14 days; adjust intervals based on recall.</p></div>
+<div class="h14-card"><b>Timed practice</b><p>Practise mixed questions under the target exam's official time and marking rules. Review accuracy and reasoning after each set.</p></div>
+</div>
+<h3>6 · PYQ integrity & mapping</h3>
+<div class="h14-card">
+<p>यहाँ अभी कोई question किसी specific recruitment exam का verified previous-year question बताकर प्रस्तुत नहीं किया जा रहा है. वास्तविक PYQ bank बनाने के लिए exam name, year, paper/source और verified question text चाहिए.</p>
+<table><thead><tr><th>PYQ record field</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Exam / board / post</td><td>Confirms the target examination.</td></tr>
+<tr><td>Year / shift / paper</td><td>Preserves provenance and avoids duplicate attribution.</td></tr>
+<tr><td>Question + options</td><td>Retains original wording accurately when permitted.</td></tr>
+<tr><td>Answer verification</td><td>Checks against authoritative key or reliable source.</td></tr>
+<tr><td>Topic tag + explanation</td><td>Turns a past question into reusable learning.</td></tr>
+</tbody></table>
+<p>जब verified papers उपलब्ध होंगे, तो उन्हें topic-wise map करेंगे और original practice questions से साफ़ अलग रखेंगे.</p>
+</div>
+<p style="color:#9fb5c9;font-size:12px">Educational case practice only. It does not provide patient-specific diagnosis or authorize laboratory result release. Real testing, review and reporting require current SOPs, validated methods, training and authorized supervision.</p>
+</section>
+<script>
+(()=>{const root=document.getElementById('hematology-integrated-exam-bank');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const cases=[
+{q:'Case A: Hb and MCV are low, RDW is increased and ferritin is reduced. Which pattern is most supported?',o:['Iron deficiency pattern; interpret with clinical context and iron studies','Thalassemia trait is proven by MCV alone','Acute hemolysis is confirmed'],a:0,e:'Low ferritin with microcytosis supports iron deficiency. No single CBC index proves the diagnosis; correlate with iron studies, context and possible mixed causes.'},
+{q:'Case B: A patient has anemia with an increased reticulocyte response and biochemical markers supporting red-cell destruction. What broad process should be considered?',o:['Hemolysis, then investigate its cause','Pure iron deficiency is confirmed','Bone marrow failure is proven'],a:0,e:'A regenerative response with compatible biochemical evidence supports a hemolytic process. Smear, DAT and further tests help classify the cause.'},
+{q:'Case C: WBC is elevated and the analyzer reports an abnormal-cell flag. What is the best next laboratory reasoning step?',o:['Review differential, specimen/context and blood film according to SOP','Diagnose leukemia from the flag alone','Ignore the flag if Hb is normal'],a:0,e:'Flags are prompts for review, not diagnoses. Correlate with the differential, film and clinical context; escalate according to validated criteria.'},
+{q:'Case D: Automated platelet count is unexpectedly low and a platelet-clump flag is present. What should be considered?',o:['Possible platelet clumping causing a falsely low count; verify by approved procedure','The count is always accurate because it is automated','A bleeding disorder is proven'],a:0,e:'Platelet aggregates can lead to undercounting. Review the specimen/film and follow the laboratory’s validated alternate-count or recollection procedure.'},
+{q:'Case E: PT is prolonged but aPTT is within its reference interval. What is the safest interpretation?',o:['A pattern requiring context, specimen review and pathway-focused investigation','A specific factor deficiency is proven without further tests','The result can be ignored'],a:0,e:'A PT-only prolongation has several possible explanations. Check specimen and anticoagulant context, then follow the validated investigation algorithm.'},
+{q:'Case F: A compatibility discrepancy is identified before issue of a blood component. What is the priority?',o:['Stop the issue process and resolve the discrepancy under transfusion SOP','Choose whichever blood group result looks more likely','Override the discrepancy to avoid delay'],a:0,e:'Identity and compatibility discrepancies are safety-critical. Do not proceed until the authorized transfusion service process resolves and documents them.'}
+];let i=0,answered=false;const $=id=>root.querySelector('#'+id);
+function draw(){answered=false;const c=cases[i];$('h14-count').textContent='QUESTION '+(i+1)+' / '+cases.length;$('h14-bar').style.width=(i/cases.length*100)+'%';$('h14-question').textContent=c.q;$('h14-options').innerHTML=c.o.map((x,n)=>'<button type="button" data-h14-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+x+'</button>').join('');$('h14-feedback').textContent='Select the best next interpretation.';}
+$('h14-options').addEventListener('click',e=>{const b=e.target.closest('[data-h14-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('h14-feedback').textContent=(Number(b.dataset.h14Opt)===c.a?'✓ Correct. ':'Review the reasoning. ')+c.e;root.querySelectorAll('[data-h14-opt]').forEach(x=>x.disabled=true);$('h14-bar').style.width=((i+1)/cases.length*100)+'%';});
+$('h14-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});
+$('h14-restart').addEventListener('click',()=>{i=0;draw();});draw();
 })();
 </script>
 
