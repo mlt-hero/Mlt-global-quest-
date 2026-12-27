@@ -182,6 +182,27 @@ eos:{tag:'CASE 3 · EOSINOPHIL PATTERN',title:'Eosinophilia pattern',data:'WBC 8
 anc:{tag:'CASE 4 · LOW ANC PATTERN',title:'Reduced absolute neutrophil count',data:'WBC 2.0 ×10⁹/L · Neutrophils 25% · Bands 0%',math:'ANC: 2.0 × 25 ÷ 100 = 0.50 ×10⁹/L (500/µL).',read:'This is a markedly reduced ANC example and requires prompt clinical-context review under local critical-result policy. Verify the result and escalate according to SOP; do not delay urgent review.'}
 };
 
+
+const rtRoot=document.getElementById('retic-masterclass');
+const rtCases={
+moderate:{tag:'CASE 1 · ANEMIA',title:'Reticulocyte response in anemia',input:'RBC 3.0 ×10¹²/L · Retic 6% · Hct 24% · Reference Hct 45% · Maturation factor 2',rbc:3,retic:6,hct:24,ref:45,factor:2,interpret:'This example illustrates a response that may be inadequate for the degree of anemia. Interpret with clinical context, timing and laboratory reference interval.'},
+high:{tag:'CASE 2 · STRONG RESPONSE',title:'Higher regenerative response example',input:'RBC 3.4 ×10¹²/L · Retic 9% · Hct 30% · Reference Hct 45% · Maturation factor 1.5',rbc:3.4,retic:9,hct:30,ref:45,factor:1.5,interpret:'The corrected percentage and RPI are higher in this teaching example, consistent with a stronger marrow response. Investigate the cause of anemia using the complete clinical and laboratory picture.'},
+low:{tag:'CASE 3 · LOW RESPONSE',title:'Low reticulocyte response example',input:'RBC 2.8 ×10¹²/L · Retic 0.5% · Hct 22% · Reference Hct 45% · Maturation factor 2.5',rbc:2.8,retic:.5,hct:22,ref:45,factor:2.5,interpret:'The corrected response is low in this example. Consider hypoproliferative mechanisms and correlate with iron, B12/folate, renal, inflammatory and marrow evaluation as directed clinically.'}
+};
+if(rtRoot){
+const fmt=function(n){return Number(n.toFixed(2)).toString();};
+function showRt(key){const d=rtCases[key],abs=d.rbc*d.retic/100*1000,corrected=d.retic*d.hct/d.ref,rpi=corrected/d.factor;
+rtRoot.querySelector('#rt-case-tag').textContent=d.tag;rtRoot.querySelector('#rt-case-title').textContent=d.title;rtRoot.querySelector('#rt-case-input').textContent=d.input;
+rtRoot.querySelector('#rt-case-absolute').innerHTML='<b>Absolute retic count:</b> '+fmt(abs)+' ×10⁹/L.';
+rtRoot.querySelector('#rt-case-corrected').innerHTML='<b>Corrected retic:</b> '+fmt(d.retic)+' × '+fmt(d.hct)+' ÷ '+fmt(d.ref)+' = '+fmt(corrected)+'%.';
+rtRoot.querySelector('#rt-case-rpi').innerHTML='<b>RPI:</b> '+fmt(corrected)+' ÷ '+fmt(d.factor)+' = '+fmt(rpi)+'.';
+rtRoot.querySelector('#rt-case-interpret').textContent=d.interpret;
+rtRoot.querySelectorAll('[data-rt-case]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.rtCase===key));});
+}
+rtRoot.querySelectorAll('[data-rt-case]').forEach(function(b){b.addEventListener('click',function(){showRt(b.dataset.rtCase);});});
+rtRoot.querySelectorAll('[data-rt-answer]').forEach(function(b){b.addEventListener('click',function(){rtRoot.querySelector('#rt-feedback').textContent=b.dataset.rtAnswer==='b'?'Correct. Anemia lowers the circulating RBC volume, so the uncorrected reticulocyte percentage can overstate the marrow response.':'Try again: the correction accounts for the reduced hematocrit in anemia.';rtRoot.querySelectorAll('[data-rt-answer]').forEach(function(x){x.disabled=true;});});});
+}
+
 const rdRoot=document.getElementById('rbc-disorders');
 const rdCells={
 anis:{kind:'SIZE VARIATION',title:'Anisocytosis',desc:'Variation in RBC size within the same blood film.',facts:['Compare representative monolayer fields.','Correlate with RDW and RBC histogram.','Mixed populations may yield an average MCV that appears unremarkable.']},
@@ -396,6 +417,65 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 </tbody></table>
 <p class="rd-note"><b>Bench safety:</b> Morphology descriptions and grading must follow validated local criteria and competency requirements. Do not report a critical morphology finding without required verification and escalation.</p>
 </div>
+
+<style>
+#retic-masterclass{margin-top:24px;color:#f1f5ff}#retic-masterclass .rt-shell{background:linear-gradient(145deg,#122338,#1b3048);border:1px solid #42617c;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 32px #02081755}#retic-masterclass .rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#retic-masterclass .rt-card{background:#0b1a2b;border:1px solid #35536d;border-radius:14px;padding:14px}#retic-masterclass .rt-diagram{background:#081727;border:1px solid #35536d;border-radius:14px;padding:12px;overflow:hidden}#retic-masterclass .rt-diagram svg{width:100%;height:auto;display:block}#retic-masterclass .rt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#retic-masterclass button{background:#203e59;color:#f2f8ff;border:1px solid #5a7e9e;border-radius:10px;padding:10px 12px;cursor:pointer}#retic-masterclass button[aria-pressed=true]{background:#24647b;border-color:#91e0ef;box-shadow:0 0 0 2px #91e0ef33}#retic-masterclass .rt-result{background:#091929;border:1px solid #3b6680;border-radius:14px;padding:16px;min-height:145px}#retic-masterclass .rt-pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#20465d;color:#b9eff7;font-size:11px;font-weight:700;letter-spacing:.05em}#retic-masterclass .rt-note{border-left:3px solid #79d2e6;padding:10px 13px;background:#17374b;border-radius:0 10px 10px 0;color:#e0f2f8;font-size:13px}#retic-masterclass table{width:100%;border-collapse:collapse;font-size:13px}#retic-masterclass th,#retic-masterclass td{text-align:left;padding:9px;border-bottom:1px solid #35536d}#retic-masterclass h3{margin-top:0}#retic-masterclass .rt-formula{font-family:ui-monospace,monospace;background:#071625;border:1px solid #36536b;border-radius:10px;padding:12px;overflow-wrap:anywhere}#retic-masterclass .rt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#retic-masterclass .rt-step{background:#0c1d30;border:1px solid #35536d;border-radius:12px;padding:10px;text-align:center;font-size:12px}#retic-masterclass .rt-step b{display:block;color:#9de3ef;margin-bottom:5px}@media(max-width:650px){#retic-masterclass .rt-grid{grid-template-columns:1fr}#retic-masterclass .rt-shell{padding:14px}#retic-masterclass .rt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="retic-masterclass" aria-label="Reticulocyte count and bone marrow response masterclass">
+<div class="rt-shell">
+<span class="rt-pill">HEMATOLOGY · RBC PRODUCTION RESPONSE</span>
+<h2>Reticulocyte Count & Bone Marrow Response Masterclass</h2>
+<p>Reticulocytes are young, anucleate red cells that retain residual ribosomal RNA. Their number helps assess marrow response in the context of anemia, but must be interpreted with the CBC, clinical picture and laboratory method.</p>
+<div class="rt-diagram">
+<svg viewBox="0 0 900 220" role="img" aria-label="Schematic reticulocyte maturation pathway from erythroblast to mature red blood cell">
+<path d="M105 92 H795" stroke="#9bddea" stroke-width="3" stroke-dasharray="7 7"/>
+<g fill="#bd7b91" stroke="#f5c5d1" stroke-width="3"><circle cx="95" cy="92" r="42"/><circle cx="270" cy="92" r="36"/><circle cx="445" cy="92" r="36"/><circle cx="620" cy="92" r="36"/><circle cx="795" cy="92" r="36"/></g>
+<g fill="#54416f"><circle cx="95" cy="92" r="20"/><circle cx="270" cy="92" r="14"/></g><g fill="none" stroke="#e8d4ec" stroke-width="3"><path d="M420 88 Q440 65 462 90 T470 108 M600 87 Q620 75 638 98"/></g>
+<g fill="#eaf4ff" font-size="15" text-anchor="middle"><text x="95" y="158">Erythroblast</text><text x="270" y="158">Late erythroblast</text><text x="445" y="158">Reticulocyte</text><text x="620" y="158">Young RBC</text><text x="795" y="158">Mature RBC</text></g>
+<g fill="#a9c8d9" font-size="12" text-anchor="middle"><text x="95" y="181">Nucleus present</text><text x="270" y="181">Nucleus extruded</text><text x="445" y="181">Residual RNA</text><text x="620" y="181">RNA decreases</text><text x="795" y="181">No nucleus / RNA</text></g>
+<text x="450" y="25" fill="#9de3ef" font-size="15" text-anchor="middle" font-weight="700">ERYTHROPOIESIS → CIRCULATION → MATURATION</text>
+</svg><p style="font-size:11px;color:#a9c8d9;margin:4px 0 0">Schematic teaching illustration; not to scale and not a diagnostic morphology image.</p></div>
+</div>
+<div class="rt-shell"><h3>Reticulocyte stain: why supravital staining?</h3>
+<div class="rt-grid">
+<div class="rt-card"><div class="rt-diagram"><svg viewBox="0 0 360 180" role="img" aria-label="Schematic reticulocyte with blue residual RNA network"><circle cx="180" cy="84" r="66" fill="#d99ba8" stroke="#f2c8d1" stroke-width="4"/><g fill="none" stroke="#174f9c" stroke-width="5" stroke-linecap="round"><path d="M132 61 Q164 28 194 62 T232 73 M129 94 Q157 72 177 106 T225 110 M148 127 Q173 91 207 129 M158 47 Q177 80 209 45 M134 112 Q174 128 218 91"/></g><text x="180" y="170" fill="#dceeff" font-size="12" text-anchor="middle">RNA network = reticulum</text></svg></div><b>Reticulocyte</b><p>New methylene blue or brilliant cresyl blue precipitates residual RNA into a visible network / granules.</p></div>
+<div class="rt-card"><div class="rt-diagram"><svg viewBox="0 0 360 180" role="img" aria-label="Mature red cell without visible residual RNA network"><circle cx="180" cy="82" r="66" fill="#d99ba8" stroke="#f2c8d1" stroke-width="4"/><ellipse cx="180" cy="82" rx="32" ry="21" fill="#b36e7f" opacity=".5"/><text x="180" y="170" fill="#dceeff" font-size="12" text-anchor="middle">No reticular RNA pattern</text></svg></div><b>Mature erythrocyte</b><p>Residual RNA has been lost during maturation; routine supravital reticulocyte staining does not show a reticulum.</p></div>
+</div><div class="rt-note"><b>Principle:</b> Supravital dyes stain living, unfixed cells and reveal residual reticular RNA. Follow the validated stain, incubation, counting and quality-control procedure used by the laboratory.</div></div>
+<div class="rt-shell"><h3>Manual reticulocyte count: workflow diagram</h3>
+<div class="rt-steps"><div class="rt-step"><b>01 · Mix</b>EDTA blood mixed gently; verify specimen suitability.</div><div class="rt-step"><b>02 · Stain</b>Mix with supravital stain using validated ratio and time.</div><div class="rt-step"><b>03 · Prepare</b>Make smear / wet preparation as per SOP.</div><div class="rt-step"><b>04 · Count</b>Count reticulocytes among a defined RBC denominator.</div></div>
+<div class="rt-diagram" style="margin-top:12px"><svg viewBox="0 0 800 145" role="img" aria-label="Illustrative field with RBCs and reticulocytes identified by blue RNA networks">
+<g fill="#c98091" stroke="#f1c5d0" stroke-width="2"><circle cx="70" cy="70" r="23"/><circle cx="170" cy="70" r="23"/><circle cx="270" cy="70" r="23"/><circle cx="370" cy="70" r="23"/><circle cx="470" cy="70" r="23"/><circle cx="570" cy="70" r="23"/><circle cx="670" cy="70" r="23"/></g>
+<g fill="none" stroke="#174f9c" stroke-width="3"><path d="M157 65 Q170 45 182 70 M557 65 Q570 45 582 70"/></g>
+<text x="400" y="130" fill="#dceeff" text-anchor="middle" font-size="13">Illustrative field: blue reticular pattern identifies reticulocytes</text></svg></div>
+<p class="rt-note">Count the required number of RBCs and reticulocytes under the laboratory's validated method. Adequate field selection, stain quality, observer competency and internal QC matter.</p></div>
+<div class="rt-shell"><h3>Reticulocyte calculations: build the interpretation</h3>
+<div class="rt-grid">
+<div class="rt-card"><b>Reticulocyte percentage</b><div class="rt-formula">Retic % = (Reticulocytes counted ÷ RBCs counted) × 100</div><p>Reports the fraction of RBCs that are reticulocytes.</p></div>
+<div class="rt-card"><b>Absolute reticulocyte count</b><div class="rt-formula">Absolute retics = RBC count × retic fraction</div><p>Example: 3.0 × 10¹²/L × 0.06 = 180 × 10⁹/L.</p></div>
+<div class="rt-card"><b>Corrected reticulocyte percentage</b><div class="rt-formula">Corrected retic % = Retic % × Patient Hct ÷ Reference Hct</div><p>Adjusts the percentage for the reduced RBC volume in anemia.</p></div>
+<div class="rt-card"><b>Reticulocyte production index (RPI)</b><div class="rt-formula">RPI = Corrected retic % ÷ Maturation correction factor</div><p>Accounts approximately for prolonged reticulocyte maturation in circulation during anemia. Factor depends on hematocrit and the convention used.</p></div>
+</div>
+<div class="rt-diagram"><svg viewBox="0 0 840 190" role="img" aria-label="Calculation flow from reticulocyte percentage through hematocrit correction to RPI">
+<g fill="#14334a" stroke="#72bfd5" stroke-width="2"><rect x="15" y="50" width="170" height="78" rx="12"/><rect x="235" y="50" width="170" height="78" rx="12"/><rect x="455" y="50" width="170" height="78" rx="12"/><rect x="675" y="50" width="150" height="78" rx="12"/></g>
+<g fill="#e9f5ff" font-size="15" text-anchor="middle"><text x="100" y="94">Retic %</text><text x="320" y="78">Hct</text><text x="320" y="99">correction</text><text x="540" y="78">Maturation</text><text x="540" y="99">correction</text><text x="750" y="94" font-weight="700">RPI</text></g>
+<g stroke="#9de3ef" stroke-width="3"><path d="M185 89 H228 M405 89 H448 M625 89 H668"/></g><text x="420" y="162" text-anchor="middle" fill="#b9d4e6" font-size="12">Each correction step changes the interpretation of marrow response</text></svg></div></div>
+<div class="rt-shell"><h3>Interactive calculation desk</h3><p>Example values are for learning only. Change the case to see each calculation update.</p>
+<div class="rt-tabs" role="group" aria-label="Select reticulocyte calculation case"><button data-rt-case="moderate" aria-pressed="true">Case 1 · Anemia</button><button data-rt-case="high" aria-pressed="false">Case 2 · Strong response</button><button data-rt-case="low" aria-pressed="false">Case 3 · Low response</button></div>
+<div class="rt-result" aria-live="polite"><span class="rt-pill" id="rt-case-tag">CASE 1 · ANEMIA</span><h3 id="rt-case-title">Reticulocyte response in anemia</h3><p id="rt-case-input">RBC 3.0 ×10¹²/L · Retic 6% · Hct 24% · Reference Hct 45% · Maturation factor 2</p><p id="rt-case-absolute"><b>Absolute retic count:</b> 180 ×10⁹/L.</p><p id="rt-case-corrected"><b>Corrected retic:</b> 6 × 24 ÷ 45 = 3.2%.</p><p id="rt-case-rpi"><b>RPI:</b> 3.2 ÷ 2 = 1.6.</p><p id="rt-case-interpret">This example illustrates a response that may be inadequate for the degree of anemia. Interpret with clinical context, timing and laboratory reference interval.</p></div></div>
+<div class="rt-shell"><h3>Bone marrow response: connect reticulocytes with physiology</h3>
+<div class="rt-grid">
+<div class="rt-card"><b>Appropriate regenerative response</b><p>When RBC loss or destruction stimulates erythropoiesis and marrow function is adequate, reticulocytes generally rise after a time lag.</p><div class="rt-diagram"><svg viewBox="0 0 340 110" role="img" aria-label="Conceptual rising reticulocyte response curve"><path d="M25 12 V86 H320" stroke="#9bbbd0" stroke-width="2" fill="none"/><path d="M28 78 C85 78 95 72 125 54 S205 20 315 18" stroke="#8de0ce" stroke-width="4" fill="none"/><text x="170" y="105" fill="#c9e1f1" text-anchor="middle" font-size="11">Time after marrow stimulus →</text></svg></div></div>
+<div class="rt-card"><b>Inadequate / hypoproliferative response</b><p>Reticulocytes may remain low or inappropriately normal when marrow production is impaired or substrates / stimulation are insufficient.</p><div class="rt-diagram"><svg viewBox="0 0 340 110" role="img" aria-label="Conceptual flat reticulocyte response curve"><path d="M25 12 V86 H320" stroke="#9bbbd0" stroke-width="2" fill="none"/><path d="M28 72 C110 69 210 72 315 67" stroke="#e6b17e" stroke-width="4" fill="none"/><text x="170" y="105" fill="#c9e1f1" text-anchor="middle" font-size="11">Time after marrow stimulus →</text></svg></div></div></div>
+<p class="rt-note"><b>Clinical correlation:</b> Interpret reticulocyte response with anemia severity, timing, transfusion, hemolysis / bleeding evidence, renal function, nutrient status and marrow context. RPI thresholds are educational conventions, not stand-alone diagnoses.</p></div>
+<div class="rt-shell"><h3>Automated reticulocyte analysis</h3><div class="rt-grid">
+<div class="rt-card"><b>Optical / fluorescence principles</b><p>Analyzer methods detect residual nucleic acid using optical or fluorescent signals. Exact channels, dyes, gating and reporting parameters vary by platform.</p></div>
+<div class="rt-card"><b>Useful reported parameters</b><p>Retic %, absolute retic count, immature reticulocyte fraction (IRF) and reticulocyte hemoglobin content/equivalent (platform-specific names).</p></div>
+<div class="rt-card"><b>Quality checks</b><p>Review flags, background interference, specimen age, precision, control trends and method-specific limitations. Follow analyzer instructions and SOP.</p></div>
+<div class="rt-card"><b>Interpretation</b><p>IRF can reflect early marrow response; reticulocyte hemoglobin can help assess recent iron availability to erythropoiesis. Use platform-specific intervals.</p></div>
+</div></div>
+<div class="rt-shell"><h3>Knowledge check · One question</h3><div class="rt-result"><b>Why is a corrected reticulocyte percentage useful in a patient with anemia?</b><div class="rt-tabs"><button data-rt-answer="a">A. It corrects the WBC count</button><button data-rt-answer="b">B. It adjusts the reticulocyte percentage for the reduced hematocrit</button><button data-rt-answer="c">C. It measures platelet production</button></div><p id="rt-feedback" aria-live="polite">Choose one answer to check your understanding.</p></div></div>
+</section>
+
 </section>
 
 </section>
