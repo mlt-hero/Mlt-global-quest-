@@ -181,6 +181,30 @@ lymph:{tag:'CASE 2 · LYMPHOCYTE PATTERN',title:'Absolute lymphocytosis pattern'
 eos:{tag:'CASE 3 · EOSINOPHIL PATTERN',title:'Eosinophilia pattern',data:'WBC 8.0 ×10⁹/L · Eosinophils 12%',math:'Absolute eosinophil count: 8.0 × 12 ÷ 100 = 0.96 ×10⁹/L.',read:'The absolute eosinophil count is elevated in this example. Review allergy, medication and exposure history through the clinical team; do not infer a parasitic cause from the count alone.'},
 anc:{tag:'CASE 4 · LOW ANC PATTERN',title:'Reduced absolute neutrophil count',data:'WBC 2.0 ×10⁹/L · Neutrophils 25% · Bands 0%',math:'ANC: 2.0 × 25 ÷ 100 = 0.50 ×10⁹/L (500/µL).',read:'This is a markedly reduced ANC example and requires prompt clinical-context review under local critical-result policy. Verify the result and escalate according to SOP; do not delay urgent review.'}
 };
+
+const rdRoot=document.getElementById('rbc-disorders');
+const rdCells={
+anis:{kind:'SIZE VARIATION',title:'Anisocytosis',desc:'Variation in RBC size within the same blood film.',facts:['Compare representative monolayer fields.','Correlate with RDW and RBC histogram.','Mixed populations may yield an average MCV that appears unremarkable.']},
+poik:{kind:'SHAPE VARIATION',title:'Poikilocytosis',desc:'Variation in RBC shape; describe the predominant forms rather than using the term alone.',facts:['Identify specific forms and their relative prominence.','Check smear quality and preparation artifacts.','Integrate with indices and clinical/laboratory context.']},
+target:{kind:'CENTRAL HEMOGLOBINIZATION',title:'Target cell (codocyte)',desc:'RBC with central hemoglobinized area, surrounding pallor and peripheral rim, creating a target-like appearance.',facts:['May occur in thalassemia and some hemoglobin disorders.','Can be seen with liver disease and after splenectomy.','Not specific; correlate with Hb analysis and clinical context.']},
+spher:{kind:'REDUCED CENTRAL PALLOR',title:'Spherocyte',desc:'Round, dense RBC with reduced or absent central pallor.',facts:['Consider hereditary spherocytosis and immune-mediated hemolysis.','Correlate with reticulocytes, bilirubin, LDH and DAT as appropriate.','Check for artifacts and interpret the overall smear.']},
+schisto:{kind:'RBC FRAGMENT',title:'Schistocyte',desc:'Fragmented RBC form produced by mechanical or microvascular injury; shape may be triangular, helmet-like or irregular.',facts:['Quantification and reporting follow validated criteria.','May be important in thrombotic microangiopathy and mechanical hemolysis.','Potentially urgent finding: verify and escalate under laboratory policy.']},
+tear:{kind:'SHAPE ABNORMALITY',title:'Dacrocyte (tear-drop cell)',desc:'RBC with a single tapered end resembling a tear drop.',facts:['Can occur with marrow fibrosis or infiltration and other conditions.','Assess whether forms are genuine or smear-preparation artifacts.','Correlate with other poikilocytes, CBC and clinical findings.']},
+ellip:{kind:'ELONGATED RBC',title:'Elliptocyte / ovalocyte',desc:'Elliptical or elongated RBC; distinguish occasional forms from a prominent population.',facts:['May be seen in hereditary elliptocytosis.','Can also occur in iron deficiency and megaloblastic patterns.','Interpret frequency and accompanying morphology.']},
+sickle:{kind:'ELONGATED CURVED FORM',title:'Sickle-shaped cell',desc:'Elongated curved RBC associated with polymerization of HbS under deoxygenating conditions.',facts:['Consider hemoglobinopathy context; morphology alone does not define genotype.','Confirm with validated hemoglobin analysis.','Differentiate from other elongated or folded artifacts.']},
+macro:{kind:'LARGE OVAL RBC',title:'Macro-ovalocyte',desc:'Large oval RBC often encountered in megaloblastic morphology.',facts:['Correlate with MCV and hypersegmented neutrophils.','Evaluate B12 and folate status through the clinical team.','Reticulocytosis and other causes can also increase MCV.']}
+};
+const rdCases={
+iron:{tag:'CASE 1 · MICROCYTIC PATTERN',title:'Microcytic, hypochromic pattern',data:'Hb 9.8 g/dL · Hct 31% · RBC 4.2 ×10⁶/µL · RDW increased',math:'MCV = 31 × 10 ÷ 4.2 = 73.8 fL.',read:'Microcytosis with increased RDW can be seen in iron deficiency, but this pattern is not diagnostic. Correlate ferritin, transferrin saturation and clinical context; consider thalassemia and other causes.'},
+macro:{tag:'CASE 2 · MACROCYTIC PATTERN',title:'Macrocytosis with oval forms',data:'Hb 10.2 g/dL · Hct 30% · RBC 2.8 ×10⁶/µL · MCV 107.1 fL',math:'MCV = 30 × 10 ÷ 2.8 = 107.1 fL.',read:'Macrocytosis is present in this example. Macro-ovalocytes and hypersegmented neutrophils may support a megaloblastic pattern. B12/folate testing and clinical review help establish the cause; do not diagnose from MCV alone.'},
+mixed:{tag:'CASE 3 · MIXED POPULATION',title:'Mixed microcyte and macrocyte population',data:'MCV 89 fL · RDW increased · smear shows two size populations',math:'An average MCV can remain within interval when small and large cells coexist.',read:'A normal average MCV does not exclude significant size variation. Review RDW, histogram and smear; consider combined deficiencies, recent transfusion or treatment response.'},
+hemolysis:{tag:'CASE 4 · POSSIBLE HEMOLYSIS PATTERN',title:'Polychromasia with spherocytes',data:'Reticulocytes increased · polychromasia · spherocytes reported on smear',math:'No single RBC index confirms hemolysis; integrate reticulocytes and biochemical markers.',read:'This combination can occur in hemolytic processes but is not specific. Correlate LDH, indirect bilirubin, haptoglobin and DAT as clinically indicated; verify morphology and escalate per SOP.'}
+};
+if(rdRoot){
+rdRoot.querySelectorAll('[data-rd-cell]').forEach(b=>b.addEventListener('click',()=>{const d=rdCells[b.dataset.rdCell];rdRoot.querySelector('#rd-kind').textContent=d.kind;rdRoot.querySelector('#rd-title').textContent=d.title;rdRoot.querySelector('#rd-desc').textContent=d.desc;rdRoot.querySelector('#rd-facts').innerHTML=d.facts.map(x=>'<li>'+x+'</li>').join('');rdRoot.querySelectorAll('[data-rd-cell]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+rdRoot.querySelectorAll('[data-rd-case]').forEach(b=>b.addEventListener('click',()=>{const d=rdCases[b.dataset.rdCase];rdRoot.querySelector('#rd-case-tag').textContent=d.tag;rdRoot.querySelector('#rd-case-title').textContent=d.title;rdRoot.querySelector('#rd-case-data').textContent=d.data;rdRoot.querySelector('#rd-case-math').innerHTML='<b>'+d.math+'</b>';rdRoot.querySelector('#rd-case-read').textContent=d.read;rdRoot.querySelectorAll('[data-rd-case]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+}
+
 const wdRoot=document.getElementById('wbc-disorders');
 if(wdRoot){wdRoot.querySelectorAll('[data-wd-case]').forEach(b=>b.addEventListener('click',()=>{const d=wdCases[b.dataset.wdCase];wdRoot.querySelector('#wd-case-tag').textContent=d.tag;wdRoot.querySelector('#wd-case-title').textContent=d.title;wdRoot.querySelector('#wd-case-data').textContent=d.data;wdRoot.querySelector('#wd-case-math').innerHTML='<b>'+d.math+'</b>';wdRoot.querySelector('#wd-case-read').textContent=d.read;wdRoot.querySelectorAll('[data-wd-case]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));}
 
@@ -306,6 +330,71 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 <tr><td>Ignore age and lab reference intervals</td><td>Use age-appropriate, method-specific intervals and local SOPs.</td></tr>
 </tbody></table>
 <p class="wd-note"><b>Important:</b> Reference intervals vary by age, population, analyzer and laboratory. Unexpected, persistent or critical abnormalities must be reviewed through the laboratory's validated process and referred to the responsible clinician/pathologist.</p>
+</div>
+
+<style>
+#rbc-disorders{margin-top:24px;color:#eaf3ff}#rbc-disorders .rd-shell{background:linear-gradient(145deg,#171c32,#25243b);border:1px solid #514b70;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #02081755}#rbc-disorders .rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#rbc-disorders .rd-card{background:#11172b;border:1px solid #484568;border-radius:14px;padding:14px}#rbc-disorders .rd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#rbc-disorders button{background:#302d4c;color:#f2f2ff;border:1px solid #77709a;border-radius:10px;padding:10px 12px;cursor:pointer}#rbc-disorders button[aria-pressed=true]{background:#68465d;border-color:#f2a9bb;box-shadow:0 0 0 2px #f2a9bb33}#rbc-disorders .rd-result{background:#10162a;border:1px solid #65516e;border-radius:14px;padding:16px;min-height:155px}#rbc-disorders .rd-pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#49364f;color:#ffd4e2;font-size:11px;font-weight:700;letter-spacing:.05em}#rbc-disorders .rd-note{border-left:3px solid #e69ab5;padding:10px 13px;background:#352a43;border-radius:0 10px 10px 0;color:#f0deed;font-size:13px}#rbc-disorders table{width:100%;border-collapse:collapse;font-size:13px}#rbc-disorders th,#rbc-disorders td{text-align:left;padding:9px;border-bottom:1px solid #484568}#rbc-disorders h3{margin-top:0}#rbc-disorders .rd-bar{height:12px;background:#493e50;border-radius:99px;overflow:hidden;margin:8px 0}#rbc-disorders .rd-bar span{display:block;height:100%;background:linear-gradient(90deg,#d77c9b,#f2c0a4);border-radius:99px}@media(max-width:650px){#rbc-disorders .rd-grid{grid-template-columns:1fr}#rbc-disorders .rd-shell{padding:14px}}
+</style>
+<section id="rbc-disorders" aria-label="RBC disorders and peripheral smear interpretation">
+<div class="rd-shell">
+<span class="rd-pill">HEMATOLOGY · RBC MORPHOLOGY</span>
+<h2>RBC Disorders & Peripheral Smear Interpretation</h2>
+<p>RBC morphology को size, colour, shape और inclusions के आधार पर systematically पढ़ें। CBC indices और smear findings को हमेशा साथ interpret करें।</p>
+<div class="rd-grid">
+<div class="rd-card"><h3>Microcytic pattern</h3><p>MCV below the laboratory's age-appropriate interval. Common considerations include iron deficiency, thalassemia and some chronic/inflammatory or sideroblastic processes. Ferritin and iron studies help distinguish causes.</p></div>
+<div class="rd-card"><h3>Normocytic pattern</h3><p>MCV within interval does not mean normal RBC production. Consider acute blood loss, hemolysis, inflammation, renal disease and early nutritional deficiency; reticulocyte response is useful.</p></div>
+<div class="rd-card"><h3>Macrocytic pattern</h3><p>MCV above interval. Separate megaloblastic from non-megaloblastic patterns using smear, B12/folate context, reticulocytes, liver/thyroid evaluation and clinical review.</p></div>
+<div class="rd-card"><h3>Colour & central pallor</h3><p>Hypochromia reflects increased central pallor; polychromasia often reflects circulating reticulocytes. Assess staining, thickness and smear quality before interpretation.</p></div>
+</div>
+</div>
+<div class="rd-shell">
+<h3>Interactive RBC morphology atlas</h3>
+<p>Select a finding to review its defining appearance and laboratory associations. These are teaching descriptions, not patient-specific diagnoses.</p>
+<div class="rd-tabs" role="group" aria-label="Choose RBC morphology">
+<button data-rd-cell="anis" aria-pressed="true">Anisocytosis</button><button data-rd-cell="poik" aria-pressed="false">Poikilocytosis</button><button data-rd-cell="target" aria-pressed="false">Target cell</button><button data-rd-cell="spher" aria-pressed="false">Spherocyte</button><button data-rd-cell="schisto" aria-pressed="false">Schistocyte</button><button data-rd-cell="tear" aria-pressed="false">Tear-drop</button><button data-rd-cell="ellip" aria-pressed="false">Elliptocyte</button><button data-rd-cell="sickle" aria-pressed="false">Sickle cell</button><button data-rd-cell="macro" aria-pressed="false">Macro-ovalocyte</button>
+</div>
+<div class="rd-result" aria-live="polite">
+<span class="rd-pill" id="rd-kind">SIZE VARIATION</span>
+<h3 id="rd-title">Anisocytosis</h3>
+<p id="rd-desc">Variation in RBC size within the same blood film. Compare with RDW and MCV; mixed populations can produce a deceptively average MCV.</p>
+<ul id="rd-facts"><li>Assess variation across representative monolayer fields.</li><li>Correlate with RDW and histogram.</li><li>Consider mixed deficiency or transfusion history where relevant.</li></ul>
+</div>
+</div>
+<div class="rd-shell">
+<h3>Indices: connect numbers with morphology</h3>
+<div class="rd-grid">
+<div class="rd-card"><b>MCV</b><p>Average RBC volume. Formula: Hct (%) × 10 ÷ RBC count (10⁶/µL).</p><div class="rd-bar"><span style="width:55%"></span></div><small>Size classification anchor</small></div>
+<div class="rd-card"><b>MCH</b><p>Average haemoglobin amount per RBC. Formula: Hb (g/dL) × 10 ÷ RBC count.</p><div class="rd-bar"><span style="width:48%"></span></div><small>Haemoglobin amount per cell</small></div>
+<div class="rd-card"><b>MCHC</b><p>Average haemoglobin concentration in packed RBCs. Formula: Hb × 100 ÷ Hct.</p><div class="rd-bar"><span style="width:68%"></span></div><small>Concentration; interpret with smear</small></div>
+<div class="rd-card"><b>RDW</b><p>Reflects variation in RBC volume. Increased RDW may support anisocytosis but is not disease-specific.</p><div class="rd-bar"><span style="width:78%"></span></div><small>Size distribution variability</small></div>
+</div>
+<p class="rd-note"><b>Important:</b> Formula units must match the analyzer/report convention. Check for sample artifacts, agglutination, lipemia, recent transfusion and mixed cell populations when indices and morphology disagree.</p>
+</div>
+<div class="rd-shell">
+<h3>Interactive RBC case desk</h3>
+<p>Work through the index calculation, then compare the pattern with morphology and follow-up tests.</p>
+<div class="rd-tabs" role="group" aria-label="Choose RBC teaching case">
+<button data-rd-case="iron" aria-pressed="true">Case 1 · Microcytic</button><button data-rd-case="macro" aria-pressed="false">Case 2 · Macrocytic</button><button data-rd-case="mixed" aria-pressed="false">Case 3 · Mixed population</button><button data-rd-case="hemolysis" aria-pressed="false">Case 4 · Hemolysis pattern</button>
+</div>
+<div class="rd-result" aria-live="polite">
+<span class="rd-pill" id="rd-case-tag">CASE 1 · MICROCYTIC PATTERN</span>
+<h3 id="rd-case-title">Microcytic, hypochromic pattern</h3>
+<p id="rd-case-data">Hb 9.8 g/dL · Hct 31% · RBC 4.2 ×10⁶/µL · MCV 73.8 fL · RDW increased</p>
+<p id="rd-case-math"><b>MCV:</b> 31 × 10 ÷ 4.2 = 73.8 fL.</p>
+<p id="rd-case-read">Microcytosis with increased RDW can be seen in iron deficiency, but this pattern is not diagnostic. Correlate ferritin, transferrin saturation and clinical context; consider thalassemia and other causes.</p>
+</div>
+</div>
+<div class="rd-shell">
+<h3>Smear reading: a disciplined sequence</h3>
+<table><thead><tr><th>Step</th><th>What to assess</th><th>Lab correlation</th></tr></thead><tbody>
+<tr><td>1 · Quality</td><td>Stain, thickness, feathered edge, monolayer</td><td>Reject/repeat poor-quality preparation per SOP</td></tr>
+<tr><td>2 · Size</td><td>Microcytes, macrocytes, anisocytosis</td><td>MCV, RDW, RBC histogram</td></tr>
+<tr><td>3 · Colour</td><td>Hypochromia, polychromasia</td><td>MCH, MCHC, reticulocyte count</td></tr>
+<tr><td>4 · Shape</td><td>Target, spherocyte, fragment, tear-drop forms</td><td>Clinical context and directed testing</td></tr>
+<tr><td>5 · Inclusions</td><td>Howell–Jolly bodies, basophilic stippling, Pappenheimer bodies</td><td>Confirm with appropriate stain/test where indicated</td></tr>
+<tr><td>6 · Integration</td><td>Mixed populations and overall pattern</td><td>CBC, retics, iron/B12/folate and hemolysis workup as indicated</td></tr>
+</tbody></table>
+<p class="rd-note"><b>Bench safety:</b> Morphology descriptions and grading must follow validated local criteria and competency requirements. Do not report a critical morphology finding without required verification and escalation.</p>
 </div>
 </section>
 
