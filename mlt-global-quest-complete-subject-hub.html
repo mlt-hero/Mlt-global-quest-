@@ -53,4 +53,27 @@ function refresh(){let total=0,done=0;document.querySelectorAll('.checklist inpu
 document.querySelectorAll('.checklist input').forEach(c=>c.addEventListener('change',()=>{saved[c.dataset.key]=c.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch(e){}refresh()}));
 function resetProgress(){if(confirm('Reset all topic checklist progress on this device?')){saved={};try{localStorage.removeItem(storageKey)}catch(e){}refresh()}}
 refresh();filter();
+
+// Deep links from the dashboard and the side navigation open the matching subject automatically.
+function openHubHash(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ if(!id) return;
+ const target=document.getElementById(id);
+ if(!target || !target.classList.contains('subject')) return;
+ if(target.style.display==='none'){search.value='';stage.value='all';filter();}
+ target.open=true;
+ setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),40);
+}
+window.addEventListener('hashchange',openHubHash);
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link) return;
+ const id=decodeURIComponent(link.getAttribute('href').slice(1));
+ const target=document.getElementById(id);
+ if(target && target.classList.contains('subject')){
+  event.preventDefault();
+  if(location.hash==='#'+id) openHubHash(); else location.hash=id;
+ }
+});
+if(location.hash) setTimeout(openHubHash,80);
 </script></body></html>
