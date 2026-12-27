@@ -124,6 +124,11 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 @media(max-width:700px){.universe{padding:16px;border-radius:21px}.universe-head{flex-direction:column}.universe-stage{grid-template-columns:1fr}.universe-canvas-wrap{height:330px}.universe-side{display:grid;grid-template-columns:1fr;gap:8px}.universe-note{margin-top:2px}.world-choice{padding:10px}.universe-foot span{width:100%}}
 @media(prefers-reduced-motion:reduce){.world-choice{transition:none}}
 
+
+.universe-explore{display:inline-flex;align-items:center;gap:12px;margin-top:13px;padding:10px 13px;border:1px solid #83e8e9;border-radius:11px;background:linear-gradient(100deg,#67e8e8,#9cbaff);color:#071a2a;font-size:9px;font-weight:1000;letter-spacing:.8px;text-shadow:none;box-shadow:0 5px 20px #53dfe944;pointer-events:auto;transition:transform .2s,box-shadow .2s}
+.universe-explore:hover{transform:translateY(-2px);box-shadow:0 8px 24px #53dfe966}.universe-explore span{font-size:15px}
+@media(max-width:570px){.universe-explore{font-size:8px;padding:9px 10px;margin-top:10px}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
@@ -133,7 +138,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 <section class="universe" id="quest-universe" aria-label="Interactive medical laboratory universe">
  <div class="universe-head"><div><div class="section-kicker">BEYOND THE TEXTBOOK</div><h2>Step inside the <span>Medical Lab Universe</span></h2><p>Explore the science in motion. Rotate the 3D scene, switch learning worlds and discover what is waiting inside.</p></div><div class="universe-live"><i></i> INTERACTIVE 3D</div></div>
  <div class="universe-stage">
-  <div class="universe-canvas-wrap"><canvas id="universe-canvas" aria-label="Interactive 3D educational scene"></canvas><div class="universe-overlay"><span class="universe-kicker" id="universe-kicker">WORLD 01 · HEMATOLOGY</span><strong id="universe-title">The living world of blood</strong><small id="universe-description">Explore red cells, plasma and the microscopic architecture of blood.</small></div><div class="universe-hint">DRAG TO ROTATE · PINCH TO ZOOM</div></div>
+  <div class="universe-canvas-wrap"><canvas id="universe-canvas" aria-label="Interactive 3D educational scene"></canvas><div class="universe-overlay"><span class="universe-kicker" id="universe-kicker">WORLD 01 · HEMATOLOGY</span><strong id="universe-title">The living world of blood</strong><small id="universe-description">Explore red cells, plasma and the microscopic architecture of blood.</small><a class="universe-explore" id="universe-explore" href="hematology-learning-center.html">EXPLORE THIS LEARNING WORLD <span>↗</span></a></div><div class="universe-hint">DRAG TO ROTATE · PINCH TO ZOOM</div></div>
   <div class="universe-side"><div class="universe-side-label">CHOOSE YOUR WORLD</div>
    <button class="world-choice active" data-world="blood"><span>🩸</span><span><b>Blood universe</b><small>RBC forms · plasma · platelets</small></span><em>01</em></button>
    <button class="world-choice" data-world="dna"><span>🧬</span><span><b>Molecular world</b><small>DNA · genes · cell structures</small></span><em>02</em></button>
@@ -230,9 +235,10 @@ if(location.hash){setTimeout(()=>openDashboardTarget(decodeURIComponent(location
 <script type="module">
 (()=>{const canvas=document.getElementById('universe-canvas');if(!canvas)return;
 const titles={blood:['WORLD 01 · HEMATOLOGY','The living world of blood','Explore red cells, plasma and the microscopic architecture of blood.'],dna:['WORLD 02 · MOLECULAR SCIENCE','The architecture of life','Explore a molecular-inspired DNA helix and cellular structures.'],lab:['WORLD 03 · LABORATORY SCIENCE','Where discovery happens','Explore a stylised microscope and the world of laboratory analysis.']};
+const destinations={blood:'hematology-learning-center.html',dna:'#cell-genetics',lab:'#instrumentation'};
 const buttons=[...document.querySelectorAll('.world-choice')];let scene,renderer,camera,root,raf,resizeObserver;
 function fallback(){canvas.style.display='none';const wrap=canvas.parentElement;const msg=document.createElement('div');msg.className='universe-fallback';msg.textContent='3D view needs WebGL and a modern browser. The learning worlds remain available as visual previews.';msg.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:35px;color:#c5d9e8;font-size:13px;background:radial-gradient(circle,#1c5263,#09172b)';wrap.appendChild(msg)}
-function label(id){const t=titles[id];document.getElementById('universe-kicker').textContent=t[0];document.getElementById('universe-title').textContent=t[1];document.getElementById('universe-description').textContent=t[2];buttons.forEach(b=>b.classList.toggle('active',b.dataset.world===id))}
+function label(id){const t=titles[id];document.getElementById('universe-kicker').textContent=t[0];document.getElementById('universe-title').textContent=t[1];document.getElementById('universe-description').textContent=t[2];const link=document.getElementById('universe-explore');link.href=destinations[id];link.innerHTML=(id==='blood'?'EXPLORE HEMATOLOGY LESSONS':id==='dna'?'EXPLORE CELL BIOLOGY & GENETICS':'EXPLORE LAB INSTRUMENTATION')+' <span>↗</span>';buttons.forEach(b=>b.classList.toggle('active',b.dataset.world===id))}
 function build(T,id){root=new T.Group();scene.add(root);const mat=(color,metalness=.15,roughness=.35)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive:color,emissiveIntensity:.08});
 const add=(geo,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);root.add(o);return o};
 if(id==='blood'){
