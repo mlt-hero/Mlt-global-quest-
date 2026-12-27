@@ -1,121 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>MLT Global Quest — Phase 13</title>
-<style>
-:root{--bg:#0b1220;--panel:#121e31;--panel2:#182740;--ink:#edf5ff;--muted:#a9bbd2;--cyan:#55d6d0;--gold:#ffd166;--pink:#ff8fab;--line:#2b405d;--green:#8ce3a1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3654 0,#0b1220 42%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:28px 18px 22px;max-width:1100px;margin:auto}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:8px 0}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0 0 7px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.sub{color:var(--muted);max-width:760px}.pill{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--cyan);font-size:12px;margin:3px}
-nav{position:sticky;top:0;z-index:5;background:#0b1220ed;border-block:1px solid var(--line);display:flex;gap:8px;overflow:auto;padding:9px max(14px,calc((100vw - 1060px)/2))}
-nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--panel);font-size:13px}
-main{max-width:1100px;margin:auto;padding:18px;display:grid;gap:18px}.panel{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.tile p,.muted{color:var(--muted);margin:5px 0}.important{border-left:4px solid var(--gold);padding:10px 12px;background:#302b1d;border-radius:8px;margin:12px 0}.tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.08em}
-button{border:1px solid #42617f;background:#1d3652;color:var(--ink);padding:9px 12px;border-radius:10px;font-weight:650;cursor:pointer}button:hover{border-color:var(--cyan)}button.active{background:#155b60;border-color:var(--cyan)}input,textarea{width:100%;background:#0c1727;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}textarea{min-height:90px}progress{width:100%;height:12px;accent-color:var(--cyan)}.small{font-size:12px;color:var(--muted)}
-.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #26374c}.check input{width:auto;margin-top:5px;accent-color:var(--cyan)}
-.visual-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}.stage{height:300px;perspective:850px;display:grid;place-items:center;background:radial-gradient(ellipse,#233b59,#0d1727 70%);border:1px solid var(--line);border-radius:15px;overflow:hidden;touch-action:pan-y}
-.cell{width:180px;height:180px;border-radius:50%;position:relative;transform-style:preserve-3d;cursor:grab;animation:float 4s ease-in-out infinite;box-shadow:inset -24px -18px 35px #5b172c,inset 15px 12px 28px #ffb2bd,0 0 35px #ff739555;background:radial-gradient(ellipse at 35% 28%,#ffccd1 0,#ed738b 35%,#a92d53 68%,#58182f 100%)}
-.cell:before{content:"";position:absolute;inset:30px 15px;border-radius:50%;background:radial-gradient(ellipse,#8e2448 0 22%,#bd4564 24% 38%,transparent 41%);transform:translateZ(18px);box-shadow:inset 0 0 18px #65132f}
-.cell:after{content:"";position:absolute;inset:12px 35px;border-radius:50%;border:3px solid #ffc0c9aa;transform:translateZ(27px) rotateX(65deg)}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
-.stage-label{position:absolute;bottom:10px;color:var(--muted);font-size:11px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.diagram{width:100%;max-width:420px;height:auto;background:#0c1727;border:1px solid var(--line);border-radius:12px}
-.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow span{background:#203a55;padding:8px 10px;border-radius:9px}.arrow{color:var(--cyan);font-weight:900}
-.module details{border-top:1px solid var(--line);padding:10px 0}.module summary{cursor:pointer;font-weight:750}.module ul{color:var(--muted);margin:8px 0}.bar{height:7px;background:#26374c;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#8ce3a1);width:0}
-footer{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:700px){.visual-wrap{grid-template-columns:1fr}.stage{height:260px}main{padding:12px}.panel{padding:14px}}
-</style></head>
-<body>
-<header>
-<div class="eyebrow">BMLT • MMLT • Global laboratory science</div>
-<h1>MLT Global Quest <span style="color:var(--cyan)">∞</span></h1>
-<p class="sub">A structured learning cockpit: fundamentals → advanced diagnostics → international quality systems → career readiness. Learn the concept, inspect the visual, then test your understanding.</p>
-<div><span class="pill">India + International</span><span class="pill">Visual learning</span><span class="pill">Interactive 3D demo</span><span class="pill">Progress saved on this device</span></div>
-</header>
-<nav><a href="#dashboard">Dashboard</a><a href="#visual-lab">3D Visual Lab</a><a href="#roadmap">Complete Roadmap</a><a href="#global">Global Standards</a><a href="#career">Abroad Pathways</a><a href="#practice">Practice</a><a href="#journal">Journal</a></nav>
-<main>
-<section class="panel" id="dashboard">
-<h2>🎯 Your learning dashboard</h2><p class="muted">A big syllabus is completed one mastered concept at a time. Tick a topic only after you can explain it without notes.</p>
-<div class="grid"><div class="tile"><div class="small">TOPICS COMPLETED</div><h2 id="doneCount">0</h2><div class="bar"><i id="progressBar"></i></div><p id="progressText" class="small">0% complete</p></div><div class="tile"><div class="small">LEARNING RULE</div><h3>Understand → Visualise → Apply</h3><p>Do not memorise a result without understanding its biological and analytical reason.</p></div><div class="tile"><div class="small">GLOBAL MINDSET</div><h3>Competence over certificates</h3><p>Build evidence of safe practice, accuracy, communication and continuous learning.</p></div></div>
-<div class="important"><span class="tag">HIGH-PRIORITY NOTE</span><br>Never report a result you cannot validate. Patient identification, specimen integrity, QC status, critical-result escalation and documentation are non-negotiable.</div>
-</section>
-<section class="panel" id="visual-lab">
-<h2>🧬 360° Visual Lab — red blood cell demo</h2>
-<p class="muted">Drag the model left/right or use the controls. This is a simplified educational 3D-style RBC illustration, not a diagnostic morphology reference. Rotate the model to inspect it from different angles.</p>
-<div class="visual-wrap"><div>
-<div class="stage" id="stage"><div class="cell" id="cell" aria-label="Interactive stylised red blood cell"></div><div class="stage-label">DRAG TO ROTATE • AUTO-ROTATION AVAILABLE</div></div>
-<div class="controls"><button id="left">↶ Rotate</button><button id="right">Rotate ↷</button><button id="auto" class="active">Pause animation</button><button id="reset">Reset view</button></div>
-</div><div><h3>What to observe</h3><ul class="muted"><li>RBC is a biconcave disc; the centre is thinner than the rim.</li><li>Its flexible membrane helps it pass through narrow microcirculation.</li><li>Mature human RBCs lack a nucleus.</li><li>Shape, size, colour and inclusions are interpreted on a properly prepared, stained blood film.</li></ul><div class="important">Clinical link: morphology must be correlated with CBC indices, clinical history and laboratory quality checks. One visual feature alone is not a diagnosis.</div></div></div>
-</section>
-<section class="panel" id="roadmap">
-<h2>📚 Master roadmap — BMLT to advanced practice</h2><p class="muted">Use the checkboxes as a syllabus tracker. This is a broad master outline; each topic will need a separate lesson, practical demonstration and assessment.</p>
-<div class="grid" id="modules"></div>
-</section>
-<section class="panel" id="global">
-<h2>🌍 International laboratory knowledge</h2>
-<div class="grid">
-<div class="tile"><h3>ISO 15189:2022</h3><p>Medical laboratory quality and competence: impartiality, confidentiality, personnel, equipment, processes, risk, evaluation and continual improvement.</p></div>
-<div class="tile"><h3>CLSI</h3><p>Consensus guidance used across laboratory processes, including specimen collection, method evaluation, antimicrobial susceptibility testing and quality practices. Use the current edition.</p></div>
-<div class="tile"><h3>WHO</h3><p>Laboratory quality management, biosafety, infection prevention, disease surveillance and public-health laboratory systems.</p></div>
-<div class="tile"><h3>CAP & accreditation</h3><p>Understand inspection readiness, document control, competency assessment, proficiency testing and corrective action. Requirements differ by programme and country.</p></div>
-<div class="tile"><h3>IFCC / EFLM</h3><p>International clinical chemistry, laboratory medicine, standardisation, reference intervals, metrology and professional education.</p></div>
-<div class="tile"><h3>Traceability & harmonisation</h3><p>Calibration hierarchy, reference measurement procedures, commutability, uncertainty, method comparison and harmonised reporting.</p></div>
-</div>
-<div class="important"><b>Important:</b> Standards and accreditation requirements change. Study the current official documents and your employer/regulator's scope; this app is a learning guide, not a substitute for controlled standards.</div>
-</section>
-<section class="panel" id="career">
-<h2>✈️ International career map</h2><div class="grid">
-<div class="tile"><h3>United Kingdom</h3><p>Research the HCPC registration route for biomedical scientists, accepted qualification evidence, English-language requirements where applicable, and any required assessment or adaptation.</p></div>
-<div class="tile"><h3>United States</h3><p>Research state-specific licensure rules and certification routes such as ASCP/ASCPi where relevant. Eligibility depends on education, clinical training and current credential rules.</p></div>
-<div class="tile"><h3>Canada</h3><p>Research CSMLS certification and provincial registration requirements. Internationally educated applicants may need a prior learning assessment and additional steps.</p></div>
-<div class="tile"><h3>Gulf region</h3><p>Check the relevant regulator and current professional classification/credentialing route in the specific country and emirate/province, plus document verification and experience rules.</p></div>
-<div class="tile"><h3>Australia / New Zealand</h3><p>Check current professional assessment, registration (where applicable), qualification comparability, English and employer requirements. Rules differ by profession and jurisdiction.</p></div>
-<div class="tile"><h3>Professional portfolio</h3><p>Maintain verified transcripts, internship/clinical hours, competency records, CPD, references, experience letters and clear evidence of scope of practice.</p></div>
-</div><p class="small">No country pathway or salary is guaranteed. Always verify current rules directly with the regulator and official certification body before paying fees or applying.</p>
-</section>
-<section class="panel" id="practice">
-<h2>🧠 Brain check</h2><p><b>Which statement best describes why internal quality control (IQC) is run?</b></p>
-<div id="quiz"><button class="answer" data-v="a">A. To replace calibration permanently</button><button class="answer" data-v="b">B. To monitor whether the analytical process remains stable and detect problems</button><button class="answer" data-v="c">C. To prove every patient result is clinically correct</button></div>
-<p id="feedback" class="muted" aria-live="polite">Choose one answer to check your understanding.</p>
-</section>
-<section class="panel" id="journal">
-<h2>📝 Learning journal</h2><p class="muted">Write what you understood, what is still confusing, and one practical connection. Notes stay in this browser on this device.</p>
-<textarea id="notes" placeholder="Today I learned..."></textarea><div class="controls"><button id="saveNotes">Save notes</button><span id="saved" class="small"></span></div>
-</section>
-<section class="panel"><h2>Study rhythm</h2><div class="flow"><span>Concept lesson</span><b class="arrow">→</b><span>Diagram / animation</span><b class="arrow">→</b><span>Practical link</span><b class="arrow">→</b><span>MCQs + case</span><b class="arrow">→</b><span>Revision</span></div><p class="small">Aim for focused sessions with short breaks. Accuracy and understanding matter more than rushing through checkboxes.</p></section>
-</main><footer>MLT Global Quest • Educational roadmap • Verify current clinical procedures, standards and regulator rules from official sources.</footer>
-<script>
-const syllabus=[
-["1. Foundation sciences",["Cell biology, genetics, biochemistry","Anatomy, physiology and pathophysiology","Medical terminology and scientific method","Basic chemistry, solutions, pH and buffers","Microbiology foundations and host response"]],
-["2. Hematology",["Haematopoiesis and bone marrow","RBC indices, reticulocytes and anaemia approach","WBC morphology and differential count","Platelets and haemostasis","Coagulation pathways, PT/INR, aPTT, fibrinogen, D-dimer","Peripheral smear preparation, staining and morphology","ESR, sickle screening, Hb analysis and special tests","Flow cytometry, marrow basics and haematological malignancy overview"]],
-["3. Clinical biochemistry",["Carbohydrate, renal and liver profiles","Lipid profile and cardiovascular markers","Enzymes, proteins, electrolytes and blood gases","Endocrine function and hormone assays","Cardiac markers, tumour markers and toxicology overview","Method principles: photometry, ISE, immunoassay, chromatography","Interferences, reference intervals and delta checks"]],
-["4. Clinical microbiology",["Specimen collection, transport and rejection criteria","Microscopy, staining and culture media","Bacterial identification and biochemical tests","Antimicrobial susceptibility testing and stewardship","Virology, mycology and parasitology","Mycobacteriology and infection control","Molecular diagnostics: PCR, RT-PCR and sequencing basics"]],
-["5. Immunology & serology",["Innate/adaptive immunity and antigen-antibody reactions","Agglutination, precipitation, ELISA and CLIA","Autoimmune and allergy testing","Immunodeficiency and infectious serology","Transplant immunology and HLA basics"]],
-["6. Blood bank & transfusion",["ABO/Rh typing and discrepancy resolution","Antibody screen, identification and crossmatch","Component preparation, storage and issue","Transfusion reactions and haemovigilance","Donor selection, infectious screening and traceability"]],
-["7. Histopathology & cytology",["Fixation, processing, embedding and microtomy","H&E and special stains","Cytology preparation and screening principles","Immunohistochemistry and tissue biomarkers","Laboratory safety and artefact recognition"]],
-["8. Clinical pathology",["Urinalysis: physical, chemical and microscopy","Body fluids: CSF, pleural, peritoneal and synovial","Stool examination and occult blood principles","Semen analysis fundamentals","Crystals, casts, cells and clinical correlation"]],
-["9. Molecular & advanced diagnostics",["Nucleic acid extraction and contamination control","PCR, qPCR, RT-PCR and digital PCR principles","Electrophoresis, sequencing and genotyping","Automation, middleware, LIS and cybersecurity","Point-of-care testing and validation"]],
-["10. Instruments & practical mastery",["Microscope, centrifuge, balances and pipettes","Haematology and biochemistry analysers","Coagulation, electrolyte and blood gas analysers","Calibration, maintenance and troubleshooting","Method verification, validation and uncertainty"]],
-["11. Quality, safety & management",["Pre-analytical, analytical and post-analytical phases","IQC, Levey-Jennings, Westgard and EQA/PT","ISO 15189, document control and audits","Risk management, CAPA and root-cause analysis","Biosafety, biosecurity, waste and incident response","Inventory, procurement, staffing and turnaround time"]],
-["12. Research & data",["Research question, protocol, ethics and consent","Study designs, sampling and bias","Biostatistics, distributions and hypothesis testing","Sensitivity, specificity, PPV, NPV and ROC","Evidence-based practice, literature review and publication"]],
-["13. Clinical interpretation",["CBC and peripheral smear case correlation","Anaemia and haemolysis workups","Liver, renal, endocrine and cardiac case patterns","Sepsis, cultures and antimicrobial reports","Transfusion case scenarios and critical values","Interference, discordance and reflex testing"]],
-["14. Government & private career",["Government MLT exam syllabus mapping and PYQs","Practical viva, theory and objective test practice","Private lab and hospital interview preparation","Resume, documentation and professional communication","Ethics, teamwork, reporting and patient-centred practice"]],
-["15. International practice",["ISO 15189:2022 and laboratory accreditation","WHO LQMS, biosafety and public-health systems","CLSI guidance and current editions","IFCC/EFLM standardisation and metrology","CAP inspection concepts and proficiency testing","Country-specific regulator and credential pathways","English for laboratory reports, interviews and handover"]],
-["16. Professional development",["Continuing professional development (CPD)","Leadership, teaching and audit participation","Specialisation pathways and competency evidence","Digital health, AI in diagnostics and data governance","Career planning, networking and lifelong learning"]]
-];
-const root=document.getElementById('modules');let total=0;
-syllabus.forEach((m,i)=>{let d=document.createElement('div');d.className='tile module';let id='m'+i;d.innerHTML=`<div class="tag">MODULE ${String(i+1).padStart(2,'0')}</div><h3>${m[0]}</h3><details><summary>Open topics (${m[1].length})</summary><div id="${id}"></div></details>`;root.appendChild(d);let list=d.querySelector('#'+id);m[1].forEach((t,j)=>{total++;let key='mltq_'+i+'_'+j;let row=document.createElement('label');row.className='check';row.innerHTML=`<input type="checkbox" data-key="${key}"><span>${t}</span>`;list.appendChild(row)})});
-function update(){let n=0;document.querySelectorAll('[data-key]').forEach(c=>{c.checked=localStorage.getItem(c.dataset.key)==='1';if(c.checked)n++});document.getElementById('doneCount').textContent=n+' / '+total;let p=Math.round(n/total*100);document.getElementById('progressBar').style.width=p+'%';document.getElementById('progressText').textContent=p+'% complete'}
-document.querySelectorAll('[data-key]').forEach(c=>c.addEventListener('change',()=>{localStorage.setItem(c.dataset.key,c.checked?'1':'0');update()}));update();
-let cell=document.getElementById('cell'),stage=document.getElementById('stage'),rx=-18,ry=25,auto=true,drag=false,px=0;
-function render(){cell.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}render();
-stage.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;stage.setPointerCapture(e.pointerId);cell.style.animation='none';});
-stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-px)*.9;rx+=(e.movementY||0)*.6;px=e.clientX;render()});
-stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
-document.getElementById('left').onclick=()=>{ry-=35;render()};document.getElementById('right').onclick=()=>{ry+=35;render()};
-document.getElementById('auto').onclick=e=>{auto=!auto;cell.style.animation=auto?'float 4s ease-in-out infinite':'none';e.target.textContent=auto?'Pause animation':'Play animation';e.target.classList.toggle('active',auto)};
-document.getElementById('reset').onclick=()=>{rx=-18;ry=25;render();cell.style.animation=auto?'float 4s ease-in-out infinite':'none'};
-document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{let f=document.getElementById('feedback');if(b.dataset.v==='b'){f.textContent='Correct. IQC monitors analytical performance over time and helps detect shifts, trends or random errors. It does not replace calibration, EQA or clinical validation.';f.style.color='var(--green)'}else{f.textContent='Not quite. Think of IQC as an ongoing internal check on the analytical process. Calibration and external quality assessment serve different purposes.';f.style.color='var(--gold)'}});
-let notes=document.getElementById('notes');notes.value=localStorage.getItem('mltq_notes')||'';document.getElementById('saveNotes').onclick=()=>{localStorage.setItem('mltq_notes',notes.value);document.getElementById('saved').textContent='Saved on this device ✓'};
-</script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>MLT Global Quest</title>
+<meta http-equiv="refresh" content="0; url=mlt-global-quest-home-dashboard.html">
+<link rel="canonical" href="mlt-global-quest-home-dashboard.html">
+</head>
+<body style="margin:0;background:#07111f;color:#eef6ff;font:16px system-ui;display:grid;min-height:100vh;place-items:center">
+<main style="text-align:center;padding:24px">
+<h1>MLT Global Quest</h1>
+<p>Opening your learning dashboard…</p>
+<p><a style="color:#5cdeea" href="mlt-global-quest-home-dashboard.html">Open Home Dashboard</a></p>
+</main>
+<script>location.replace("mlt-global-quest-home-dashboard.html");</script>
+</body>
+</html>
