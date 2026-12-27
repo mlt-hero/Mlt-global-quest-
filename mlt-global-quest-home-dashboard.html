@@ -58,10 +58,66 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 @media(max-width:850px){.cockpit-grid{grid-template-columns:1fr 1fr}.continue-card{grid-column:1/-1;min-height:0}}
 @media(max-width:570px){.learning-cockpit{margin-top:18px;padding:16px;border-radius:20px}.cockpit-heading{align-items:flex-start;flex-direction:column}.cockpit-grid{grid-template-columns:1fr}.continue-card{grid-column:auto}.continue-card,.focus-card,.map-card{min-height:0}.cockpit-bottom{gap:8px 14px}.cockpit-bottom span{width:100%}.live-chip{font-size:8px}}
 
+
+/* QUEST SIGNATURE EXPERIENCE — cinematic hero + beautiful scroll journey */
+.hero{min-height:clamp(610px,78vh,820px);display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,5vw,58px);isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:clamp(190px,30vw,360px);height:clamp(190px,30vw,360px);right:2%;top:8%;border-radius:50%;border:1px solid #9cf7ff44;background:radial-gradient(circle at 38% 35%,#78f5f144 0 3%,transparent 4%),radial-gradient(circle at 62% 60%,#c6a5ff44 0 2%,transparent 3%),radial-gradient(circle at 50% 50%,#65dff018 0 24%,transparent 68%);box-shadow:0 0 0 18px #7deaff09,0 0 0 42px #7deaff06,0 0 75px #58e8ff20;animation:questPulse 7s ease-in-out infinite;pointer-events:none}
+.hero:after{content:"";position:absolute;z-index:-1;width:clamp(140px,22vw,250px);height:clamp(140px,22vw,250px);right:8%;top:13%;border:1px solid #b9a5ff55;border-radius:50%;box-shadow:inset 0 0 35px #9c8cff18,0 0 0 1px #ffffff08;transform:rotateX(66deg) rotateZ(-25deg);animation:questOrbit 16s linear infinite}
+.hero .eyebrow,.hero h1,.hero p,.hero-actions,.stats{position:relative;z-index:2}
+.hero .eyebrow{max-width:640px;font-size:clamp(10px,1.4vw,12px);letter-spacing:3px}
+.hero h1{max-width:760px;font-size:clamp(42px,7vw,76px);line-height:.99;margin:20px 0;letter-spacing:-2.8px}
+.hero p{max-width:660px;font-size:clamp(14px,1.5vw,17px);line-height:1.85}
+.hero-actions{margin-top:26px;gap:12px}
+.hero-actions .btn{padding:14px 19px;border-radius:14px;font-size:13px}
+.hero-actions .btn.primary{background:linear-gradient(110deg,#68f0ed,#91d9ff 55%,#bba5ff);box-shadow:0 8px 28px #55dce755;color:#061522;border:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;gap:9px;margin-top:30px}
+.stat{min-width:0;padding:12px 13px;background:#071827aa;border-color:#80d8e544;border-radius:14px;backdrop-filter:blur(10px)}
+.stat b{font-size:clamp(14px,2vw,18px);white-space:nowrap}
+.stat small{font-size:10px;line-height:1.5}
+.top{padding:5px 2px}
+.logo{width:54px;height:54px;border-radius:18px;font-size:18px}
+.brand strong{font-size:15px}
+.brand small{font-size:12px}
+.learning-cockpit{margin-top:34px}
+.section-head{margin-top:48px}
+.feature{min-height:160px;padding:20px}
+.feature .symbol{font-size:30px}
+.feature h3{font-size:17px}
+.feature p{font-size:12px;line-height:1.65}
+.feature a{font-size:12px}
+#all-subjects{scroll-margin-top:16px}
+.subject-grid{gap:13px}
+.subject{backdrop-filter:blur(8px)}
+.path{gap:13px}
+.phase{padding:18px;min-height:145px}
+.footer{padding:34px 0 18px}
+.scroll-cue{display:flex;align-items:center;justify-content:center;gap:10px;margin:17px auto 0;color:#9dbbce;font-size:10px;letter-spacing:2px;text-transform:uppercase;animation:cueBob 2.2s ease-in-out infinite}
+.scroll-cue span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #73dfe966;border-radius:50%;color:#8cf1f2;font-size:15px}
+@keyframes questPulse{0%,100%{transform:scale(.96);filter:hue-rotate(0deg);opacity:.8}50%{transform:scale(1.04);filter:hue-rotate(18deg);opacity:1}}
+@keyframes questOrbit{to{transform:rotateX(66deg) rotateZ(335deg)}}
+@keyframes cueBob{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(5px);opacity:1}}
+@media(max-width:700px){
+ .hero{min-height:0;padding:34px 21px 24px;justify-content:flex-start}
+ .hero:before{width:190px;height:190px;right:-42px;top:7%;opacity:.7}
+ .hero:after{width:140px;height:140px;right:-8px;top:12%;opacity:.7}
+ .hero h1{font-size:clamp(39px,11vw,54px);max-width:100%;letter-spacing:-1.9px;margin:24px 0 17px}
+ .hero p{font-size:13px;line-height:1.75;max-width:100%}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:22px}
+ .hero-actions .btn{text-align:center;padding:14px 12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;margin-top:22px}
+ .stat{padding:10px 11px}
+ .stat small{font-size:9px}
+ .scroll-cue{margin-top:14px}
+ .section-head{margin-top:34px}
+ .feature{min-height:138px;padding:17px}
+}
+@media(max-width:390px){.hero{padding:29px 17px 21px}.hero h1{font-size:37px}.top-pill{max-width:108px}.brand small{max-width:185px;display:block;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.scroll-cue{animation:none!important}}
+
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
-<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section>
+<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section><div class="scroll-cue" aria-hidden="true">SCROLL TO ENTER THE QUEST <span>↓</span></div>
 
 <section class="learning-cockpit" aria-label="Learning dashboard">
  <div class="cockpit-heading"><div><div class="section-kicker">YOUR COMMAND CENTRE</div><h2>Your learning journey</h2><p>One clear next step. Build strong concepts, then connect them to real laboratory practice.</p></div><span class="live-chip"><i></i> READY TO LEARN</span></div>
