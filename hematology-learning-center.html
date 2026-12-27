@@ -69,6 +69,40 @@
 <div class="explain" style="margin-top:10px"><b>MLT connection:</b> Reticulocyte count reflects marrow response; CBC indices describe circulating RBC populations; smear morphology adds visual evidence. Interpret them together.</div>
 </div>
 </section>
+
+<section class="section" id="blood-cell-atlas">
+<style>
+#blood-cell-atlas .atlas{border:1px solid #31516c;border-radius:20px;padding:16px;background:radial-gradient(ellipse at 50% 0,#19465b,#0a1b2d 72%);overflow:hidden}
+#blood-cell-atlas .atlas-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#blood-cell-atlas .atlas-tabs button{border:1px solid #3b5e79;border-radius:30px;background:#10263b;color:#dceafa;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}
+#blood-cell-atlas .atlas-tabs button[aria-pressed=true]{background:linear-gradient(100deg,#146579,#51468b);border-color:#79e7ed}
+#blood-cell-atlas .atlas-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.8fr);gap:13px}
+#blood-cell-atlas .cell-view{min-height:280px;border:1px solid #345975;border-radius:16px;background:radial-gradient(circle at 50% 48%,#1d4560,#071526 72%);display:grid;place-items:center;position:relative;overflow:hidden}
+#blood-cell-atlas canvas{width:100%;height:280px;display:block}
+#blood-cell-atlas .cell-label{position:absolute;left:12px;top:10px;color:#9beef0;font-size:9px;letter-spacing:1.5px;font-weight:900}
+#blood-cell-atlas .cell-copy{border:1px solid #34536e;border-radius:15px;padding:15px;background:#0b1d30}
+#blood-cell-atlas .cell-copy h3{font-size:19px;color:#8beaf0}
+#blood-cell-atlas .cell-copy p{font-size:12px;color:#bfd0df}
+#blood-cell-atlas .cell-facts{display:grid;gap:7px;margin-top:12px}
+#blood-cell-atlas .cell-facts div{padding:9px 10px;border-radius:9px;background:#142d45;font-size:10px;color:#c8d9e8}
+#blood-cell-atlas .cell-facts b{color:#ffe0a0}
+#blood-cell-atlas .atlas-note{margin-top:11px;color:#9fb8ca;font-size:10px;line-height:1.6}
+@media(max-width:680px){#blood-cell-atlas .atlas-layout{grid-template-columns:1fr}#blood-cell-atlas .cell-view{min-height:245px}#blood-cell-atlas canvas{height:245px}}
+@media(prefers-reduced-motion:reduce){#blood-cell-atlas *{scroll-behavior:auto!important}}
+</style>
+<div class="section-head"><div><h2>🧫 Blood Cell Visual Atlas</h2><p>Choose a cell to explore its key morphology, function and laboratory clues.</p></div></div>
+<div class="atlas">
+<div class="eyebrow">INTERACTIVE MORPHOLOGY · SCHEMATIC TEACHING VIEW</div>
+<div class="atlas-tabs" role="group" aria-label="Select blood cell">
+<button data-cell="rbc" aria-pressed="true">🔴 RBC</button><button data-cell="neutro" aria-pressed="false">Neutrophil</button><button data-cell="lymph" aria-pressed="false">Lymphocyte</button><button data-cell="mono" aria-pressed="false">Monocyte</button><button data-cell="eos" aria-pressed="false">Eosinophil</button><button data-cell="baso" aria-pressed="false">Basophil</button><button data-cell="platelet" aria-pressed="false">Platelet</button>
+</div>
+<div class="atlas-layout">
+<div class="cell-view"><span class="cell-label" id="cell-kind">ERYTHROCYTE · RBC</span><canvas id="blood-cell-canvas" width="640" height="420" role="img" aria-label="Schematic blood cell morphology illustration"></canvas></div>
+<div class="cell-copy"><h3 id="cell-title">Mature red blood cell</h3><p id="cell-description">A biconcave, anucleate cell specialized for gas transport. Its central pallor is a key feature on a well-prepared peripheral smear.</p><div class="cell-facts" id="cell-facts"><div><b>Shape:</b> Biconcave disc</div><div><b>Nucleus:</b> Absent</div><div><b>Lab link:</b> CBC indices and peripheral smear</div></div></div>
+</div>
+<p class="atlas-note">Educational schematic only—not a diagnostic reference image. Real cell appearance varies with smear preparation, staining, optical settings and biological context. Use validated atlases and supervised microscopy for practical identification.</p>
+</div>
+</section>
 <section class="section"><div class="section-head"><div><h2>Your learning progress</h2><p>Mark tracks as you study. Progress saves locally on this device.</p></div></div><div class="progress"><div class="progress-meta"><span id="progressLabel">0 of 14 tracks completed</span><b id="progressPct">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div><button class="btn" id="resetProgress" type="button">Reset track progress</button></div></section>
 <section class="section" id="tracks"><div class="section-head"><div><h2>Explore the hematology curriculum</h2><p>Search or filter the tracks. “Available lesson” opens a current learning file; roadmap tracks are mapped for future content development.</p></div></div>
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Search topics: anemia, CBC, coagulation..." aria-label="Search hematology tracks"><div class="filters" role="group" aria-label="Filter tracks"><button class="active" data-filter="all">All</button><button data-filter="available">Available lessons</button><button data-filter="roadmap">Roadmap</button></div></div>
@@ -117,4 +151,30 @@ document.querySelectorAll('.flow-node').forEach(btn=>btn.addEventListener('click
 }));
 update();filter();
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{const canvas=document.getElementById('blood-cell-canvas');if(!canvas)return;const ctx=canvas.getContext('2d');const defs={
+rbc:['ERYTHROCYTE · RBC','Mature red blood cell','A flexible, biconcave, anucleate cell. Central pallor is normally visible in a well-prepared smear.',['Shape: Biconcave disc','Nucleus: Absent','Lab link: CBC indices, reticulocytes and smear']],
+neutro:['LEUKOCYTE · NEUTROPHIL','Neutrophil','A granulocyte with a segmented nucleus and fine, pale cytoplasmic granules. It is central to innate immune defence.',['Nucleus: Usually 3–5 lobes','Granules: Fine, pale lilac','Lab link: Differential count and left shift']],
+lymph:['LEUKOCYTE · LYMPHOCYTE','Lymphocyte','A typical small lymphocyte has a dense round nucleus occupying most of the cell and a thin rim of blue cytoplasm.',['Nucleus: Round, dense','Cytoplasm: Scant basophilic rim','Lab link: Absolute lymphocyte count']],
+mono:['LEUKOCYTE · MONOCYTE','Monocyte','A large leukocyte with abundant grey-blue cytoplasm and a folded or kidney-shaped nucleus.',['Nucleus: Folded / kidney-shaped','Cytoplasm: Abundant grey-blue','Lab link: Differential count and morphology']],
+eos:['LEUKOCYTE · EOSINOPHIL','Eosinophil','A granulocyte with a typically bilobed nucleus and conspicuous coarse orange-red granules.',['Nucleus: Usually bilobed','Granules: Coarse orange-red','Lab link: Eosinophil count and clinical correlation']],
+baso:['LEUKOCYTE · BASOPHIL','Basophil','A granulocyte with coarse deep blue-purple granules that may partly obscure its lobed nucleus.',['Nucleus: Lobed, often obscured','Granules: Coarse blue-purple','Lab link: Differential count; uncommon in normal blood']],
+platelet:['THROMBOCYTE · PLATELET','Platelet','A small anucleate cytoplasmic fragment derived from megakaryocytes. On a smear it appears as a tiny purple-staining body.',['Origin: Megakaryocyte fragments','Nucleus: Absent','Lab link: Platelet count, smear estimate and clumping']]
+};
+let active='rbc',raf=0;
+function blob(x,y,rx,ry,fill,stroke='#ffffff55'){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}
+function draw(){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const t=Date.now()*.001;ctx.save();ctx.translate(w/2,h/2);const pulse=1+Math.sin(t*1.5)*.018;
+if(active==='rbc'){ctx.scale(pulse,pulse);blob(0,0,142,104,'#c74768');const g=ctx.createRadialGradient(-25,-22,8,0,0,90);g.addColorStop(0,'#f5b0bc');g.addColorStop(.45,'#d96b83');g.addColorStop(1,'#7f294b');blob(0,0,91,57,g,'#f2a0b2');ctx.beginPath();ctx.ellipse(0,0,72,40,0,0,Math.PI*2);ctx.fillStyle='#10243a';ctx.globalAlpha=.45;ctx.fill();ctx.globalAlpha=1;}
+else if(active==='platelet'){for(let i=0;i<8;i++){const a=i*Math.PI/4;const x=Math.cos(a)*45,y=Math.sin(a)*28;ctx.save();ctx.translate(x,y);ctx.rotate(a);blob(0,0,23,12,'#bd719c');ctx.restore()}for(let i=0;i<18;i++){ctx.beginPath();ctx.arc(Math.sin(i*7)*75,Math.cos(i*3)*46,2.5,0,Math.PI*2);ctx.fillStyle='#f4c5df';ctx.fill()}}
+else{blob(0,0,137,111,'#d9a7b2','#f5d7df');if(active==='neutro'){for(let i=0;i<5;i++){const a=(i-2)*.42;blob(Math.sin(a)*49,Math.cos(a)*15,25,31,'#65508c','#8973aa')}for(let i=0;i<120;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.3)*108,Math.cos(i*5.7)*82,1.8,0,7);ctx.fillStyle='#9c83a9';ctx.fill()}}
+if(active==='lymph'){blob(0,0,84,83,'#49436f','#756d9b');blob(90,8,29,65,'#8bb3df')}
+if(active==='mono'){blob(-5,-2,69,75,'#625078');blob(35,-7,47,48,'#d0b1c7');blob(74,35,37,28,'#8aa9c5')}
+if(active==='eos'){blob(-30,0,48,62,'#68507e');blob(35,0,48,62,'#68507e');for(let i=0;i<95;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.3)*112,Math.cos(i*5.7)*85,3,0,7);ctx.fillStyle='#db7848';ctx.fill()}}
+if(active==='baso'){blob(-15,0,53,62,'#51416f');for(let i=0;i<125;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.3)*112,Math.cos(i*5.7)*85,4,0,7);ctx.fillStyle=i%2?'#40305f':'#79518e';ctx.fill()}}}
+ctx.restore();raf=requestAnimationFrame(draw)}
+function choose(id){active=id;const d=defs[id];document.getElementById('cell-kind').textContent=d[0];document.getElementById('cell-title').textContent=d[1];document.getElementById('cell-description').textContent=d[2];document.getElementById('cell-facts').innerHTML=d[3].map(x=>'<div><b>'+x.split(':')[0]+':</b>'+x.split(':').slice(1).join(':')+'</div>').join('');document.querySelectorAll('[data-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cell===id)))}
+document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.cell)));choose('rbc');draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
+})();
+</script>
+</body></html>
