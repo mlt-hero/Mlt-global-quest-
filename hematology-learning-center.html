@@ -117,7 +117,7 @@
 <article class="card" data-title="hemostasis coagulation pathways pt aptt inr fibrinogen d dimer" data-status="available"><div class="card-top"><span class="number">TRACK 08</span><span class="status live">Available lesson</span></div><div class="ico">🧪</div><h3>Hemostasis & Coagulation</h3><p>Primary and secondary hemostasis, screening tests, pathways, interpretation and limitations.</p><div class="card-bottom"><a href="hematology-advanced-master.html#coag">Open coagulation masterclass ↗</a><button type="button" data-done="7">Mark complete</button></div></article>
 <article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
 <article class="card" data-title="bone marrow aspiration biopsy hematopoiesis leukemia myeloma" data-status="roadmap"><div class="card-top"><span class="number">TRACK 10</span><span class="status plan">Roadmap</span></div><div class="ico">🦴</div><h3>Bone Marrow & Hematological Disorders</h3><p>Marrow architecture, lineage assessment, broad neoplastic categories and diagnostic work-up principles.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="9">Mark complete</button></div></article>
-<article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="roadmap"><div class="card-top"><span class="number">TRACK 11</span><span class="status plan">Roadmap</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders and confirmatory testing concepts.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="10">Mark complete</button></div></article>
+<article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="available"><div class="card-top"><span class="number">TRACK 11</span><span class="status live">Available lesson</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders, HPLC/electrophoresis and interpretation cases.</p><div class="card-bottom"><a href="#hemoglobinopathy-masterclass">Open hemoglobinopathy masterclass ↗</a><button type="button" data-done="10">Mark complete</button></div></article>
 <article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="roadmap"><div class="card-top"><span class="number">TRACK 12</span><span class="status plan">Roadmap</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Measurement principles, histograms, scattergrams, flags, calibration, QC and error investigation.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="11">Mark complete</button></div></article>
 <article class="card" data-title="laboratory quality assurance pre analytical analytical post analytical safety" data-status="roadmap"><div class="card-top"><span class="number">TRACK 13</span><span class="status plan">Roadmap</span></div><div class="ico">🛡️</div><h3>Quality, Safety & Professional Practice</h3><p>Pre-analytical to post-analytical quality, biosafety, documentation and professional communication.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="12">Mark complete</button></div></article>
 <article class="card" data-title="exam pyq mcq cases integrated diagnostics revision" data-status="roadmap"><div class="card-top"><span class="number">TRACK 14</span><span class="status plan">Roadmap</span></div><div class="ico">🎯</div><h3>Integrated Cases & Exam Practice</h3><p>Case-based interpretation, PYQ mapping, MCQ explanations, revision cycles and exam strategy.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="13">Mark complete</button></div></article>
@@ -2294,6 +2294,105 @@ function render(){const c=cs[active];r.querySelectorAll('[data-rrcase]').forEach
 r.querySelectorAll('[data-rrcase]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.rrcase);render()}));
 $('#rr-options').addEventListener('click',e=>{const b=e.target.closest('[data-rropt]');if(!b)return;const c=cs[active];$('#rr-feedback').textContent=(Number(b.dataset.rropt)===c.a?'✓ Correct. ':'Review the concept. ')+c.w;r.querySelectorAll('[data-rropt]').forEach(x=>x.disabled=true);});
 render();
+})();
+</script>
+</section>
+
+
+<section class="section" id="hemoglobinopathy-masterclass" aria-labelledby="hbm-title">
+<style>
+#hemoglobinopathy-masterclass{--hb-cyan:#68dce8;--hb-gold:#ffd28b;--hb-line:#31516c}
+#hemoglobinopathy-masterclass .hb-shell{background:linear-gradient(145deg,#10283e,#091a2c);border:1px solid var(--hb-line);border-radius:20px;padding:clamp(15px,3vw,25px);margin:16px 0;color:#eaf4ff}
+#hemoglobinopathy-masterclass .hb-kicker{color:var(--hb-cyan);font-size:11px;font-weight:900;letter-spacing:1.5px}
+#hemoglobinopathy-masterclass h2{font-size:clamp(23px,4vw,34px);margin:7px 0 10px}
+#hemoglobinopathy-masterclass h3{color:#bceeff;margin:18px 0 8px}
+#hemoglobinopathy-masterclass p,#hemoglobinopathy-masterclass li{color:#d4e5f3}
+#hemoglobinopathy-masterclass .hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hemoglobinopathy-masterclass .hb-card{border:1px solid #34536d;border-radius:14px;padding:14px;background:#0b1d30}
+#hemoglobinopathy-masterclass .hb-tag{display:inline-block;border:1px solid #39728a;border-radius:99px;padding:4px 9px;color:#9cebf0;font-size:11px;font-weight:800}
+#hemoglobinopathy-masterclass .hb-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:14px 0}
+#hemoglobinopathy-masterclass .hb-step{background:#132f49;border:1px solid #3b617c;border-radius:12px;padding:12px;text-align:center}
+#hemoglobinopathy-masterclass .hb-step b{display:block;color:#ffe0a2;margin-bottom:5px}
+#hemoglobinopathy-masterclass .hb-table{width:100%;border-collapse:collapse;font-size:13px}
+#hemoglobinopathy-masterclass .hb-table th,#hemoglobinopathy-masterclass .hb-table td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hemoglobinopathy-masterclass .hb-table th{background:#173650;color:#bceeff}
+#hemoglobinopathy-masterclass .hb-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hemoglobinopathy-masterclass .hb-quiz button:disabled{opacity:.75;cursor:default}
+#hemoglobinopathy-masterclass .hb-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;min-height:52px;margin-top:10px}
+#hemoglobinopathy-masterclass button:focus-visible{outline:3px solid var(--hb-gold);outline-offset:3px}
+@media(max-width:650px){#hemoglobinopathy-masterclass .hb-flow{grid-template-columns:repeat(2,minmax(0,1fr))}#hemoglobinopathy-masterclass .hb-table{font-size:11px}#hemoglobinopathy-masterclass .hb-table th,#hemoglobinopathy-masterclass .hb-table td{padding:6px}}
+</style>
+<div class="hb-shell">
+<span class="hb-kicker">HEMATOLOGY · TRACK 11 · ADVANCED RBC & HAEMOGLOBIN SCIENCE</span>
+<h2 id="hbm-title">Hemoglobinopathies: Thalassemia, Sickle Cell & Hemoglobin Analysis</h2>
+<p>Hemoglobin disorders arise from either altered globin-chain production (thalassemias) or structural globin variants (for example HbS). Laboratory interpretation combines CBC indices, blood-film findings, hemoglobin fraction analysis, clinical context and transfusion history.</p>
+<div class="hb-grid">
+<div class="hb-card"><span class="hb-tag">LEARNING OUTCOME 01</span><h3>Explain the molecule</h3><p>Adult HbA is made of two alpha and two beta chains (α₂β₂). HbA₂ contains alpha and delta chains (α₂δ₂); HbF contains alpha and gamma chains (α₂γ₂).</p></div>
+<div class="hb-card"><span class="hb-tag">LEARNING OUTCOME 02</span><h3>Separate the mechanisms</h3><p>Thalassemia reduces production of one or more globin chains. Structural variants change the globin protein sequence and may alter its behaviour.</p></div>
+<div class="hb-card"><span class="hb-tag">LEARNING OUTCOME 03</span><h3>Choose the evidence</h3><p>CBC, smear, iron status and HPLC/capillary electrophoresis answer different questions. No single result should be interpreted in isolation.</p></div>
+</div>
+<h3>1 · Hemoglobin composition and developmental switch</h3>
+<div class="hb-card">
+<svg viewBox="0 0 760 190" role="img" aria-label="Schematic hemoglobin tetramer with two alpha and two beta globin chains" style="width:100%;max-height:220px">
+<circle cx="290" cy="86" r="53" fill="#183c59" stroke="#70dce8" stroke-width="3"/><circle cx="470" cy="86" r="53" fill="#183c59" stroke="#70dce8" stroke-width="3"/>
+<path d="M290 34 Q360 -2 470 34 M290 138 Q360 174 470 138" fill="none" stroke="#ffd28b" stroke-width="5" stroke-dasharray="8 7"/>
+<text x="290" y="82" fill="#fff" text-anchor="middle" font-size="22" font-weight="bold">α</text><text x="290" y="105" fill="#bceeff" text-anchor="middle" font-size="12">alpha</text>
+<text x="470" y="82" fill="#fff" text-anchor="middle" font-size="22" font-weight="bold">β</text><text x="470" y="105" fill="#bceeff" text-anchor="middle" font-size="12">beta</text>
+<text x="380" y="181" fill="#eaf4ff" text-anchor="middle" font-size="13">Conceptual tetramer · two alpha + two non-alpha chains</text>
+</svg>
+<div class="hb-grid"><div><b>HbA · α₂β₂</b><p>Predominant adult hemoglobin.</p></div><div><b>HbA₂ · α₂δ₂</b><p>Minor adult fraction; often increased in beta-thalassemia trait.</p></div><div><b>HbF · α₂γ₂</b><p>Predominant before birth; normally declines after birth.</p></div></div>
+<p><b>Reference caution:</b> Adult fraction percentages vary with age, method and laboratory. Newborns have a different pattern because HbF is initially dominant. Always use the laboratory's age-appropriate reference intervals.</p>
+</div>
+<h3>2 · Two major disease mechanisms</h3>
+<div class="hb-flow"><div class="hb-step"><b>Globin gene change</b><span>Inherited variant or reduced gene expression</span></div><div class="hb-step"><b>Chain effect</b><span>Structural change or chain imbalance</span></div><div class="hb-step"><b>RBC effect</b><span>Altered haemoglobin or ineffective erythropoiesis</span></div><div class="hb-step"><b>Lab pattern</b><span>CBC + smear + fraction analysis</span></div></div>
+<div class="hb-grid">
+<div class="hb-card"><h3>Thalassemia</h3><p>Reduced synthesis of alpha or beta globin chains creates chain imbalance. The phenotype ranges from carrier states to severe transfusion-dependent disease.</p><ul><li>Microcytosis and hypochromia may be prominent.</li><li>RBC count can be relatively preserved or increased in a trait state.</li><li>Target cells and anisopoikilocytosis may appear.</li><li>Iron deficiency must be assessed separately; do not assume all microcytosis is iron deficiency.</li></ul></div>
+<div class="hb-card"><h3>Structural variants</h3><p>HbS is a structural beta-globin variant. Under deoxygenating conditions, HbS can polymerize, causing RBC deformation and haemolysis in sickle cell disease.</p><ul><li>Clinical severity varies by genotype and modifiers.</li><li>Smear may show sickle forms, target cells and polychromasia.</li><li>Newborn screening and confirmatory fraction analysis are important.</li><li>Trait and disease patterns must not be conflated.</li></ul></div>
+</div>
+<h3>3 · Peripheral smear: schematic recognition atlas</h3>
+<div class="hb-grid">
+<div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic target cells"><g fill="#bd7185" stroke="#f2c1ca" stroke-width="2"><circle cx="65" cy="60" r="31"/><circle cx="130" cy="60" r="31"/><circle cx="195" cy="60" r="31"/></g><g fill="#633d60"><circle cx="65" cy="60" r="9"/><circle cx="130" cy="60" r="9"/><circle cx="195" cy="60" r="9"/></g><g fill="#e8a8b6"><circle cx="65" cy="60" r="18"/><circle cx="130" cy="60" r="18"/><circle cx="195" cy="60" r="18"/></g></svg><b>Target cells</b><p>May be seen in thalassemia and other conditions; not specific alone.</p></div>
+<div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic microcytic hypochromic red cells"><g fill="#a95f76" stroke="#efb9c4" stroke-width="2"><circle cx="65" cy="60" r="23"/><circle cx="130" cy="60" r="23"/><circle cx="195" cy="60" r="23"/></g><g fill="#0b1d30"><circle cx="65" cy="60" r="14"/><circle cx="130" cy="60" r="14"/><circle cx="195" cy="60" r="14"/></g></svg><b>Microcytic hypochromic cells</b><p>Consider thalassemia and iron deficiency; correlate indices and iron studies.</p></div>
+<div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic sickle-shaped red cells"><g fill="#b9687e" stroke="#efbdc6" stroke-width="3"><path d="M24 73 Q55 5 110 44 Q72 116 24 73Z"/><path d="M137 76 Q171 6 226 48 Q185 119 137 76Z"/></g></svg><b>Sickle forms</b><p>Can support a sickling process in the right context; absence on one film does not exclude disease.</p></div>
+</div>
+<p><b>Important:</b> These are original schematic teaching drawings, not patient photomicrographs. Morphology is supportive evidence, not a stand-alone genotype test.</p>
+<h3>4 · Hemoglobin fraction analysis: method and interpretation</h3>
+<div class="hb-card"><p><b>HPLC</b> separates hemoglobin fractions by chromatographic retention behaviour. <b>Capillary electrophoresis</b> separates fractions according to their migration characteristics. The laboratory reports fractions and flags that require method-aware interpretation.</p>
+<table class="hb-table"><thead><tr><th>Pattern (illustrative)</th><th>Possible interpretation</th><th>Key caution</th></tr></thead><tbody>
+<tr><td>HbA predominant, HbA₂ in expected adult range</td><td>Common adult pattern</td><td>Does not exclude every alpha-thalassemia carrier state.</td></tr>
+<tr><td>HbA₂ increased with microcytosis</td><td>Supports beta-thalassemia trait in the right context</td><td>Iron deficiency and co-inherited variants can complicate interpretation.</td></tr>
+<tr><td>HbS present with HbA greater than HbS</td><td>Often compatible with sickle cell trait</td><td>Confirm with method, history and clinical context.</td></tr>
+<tr><td>HbS predominant and HbA absent</td><td>May fit HbSS or another sickling genotype</td><td>Recent transfusion and other genotypes can change the pattern; specialist interpretation required.</td></tr>
+<tr><td>HbF substantially increased</td><td>May occur in infancy or selected inherited/acquired conditions</td><td>Age is essential; do not apply adult intervals to infants.</td></tr>
+</tbody></table>
+<p><b>Pre-analytical alert:</b> Recent red-cell transfusion can introduce donor hemoglobin and alter fraction percentages. Record transfusion timing and follow the laboratory's validated interpretive pathway.</p></div>
+<h3>5 · Practical interpretation workflow</h3>
+<div class="hb-grid">
+<div class="hb-card"><b>Step 1 · CBC</b><p>Review Hb, RBC count, MCV, MCH, RDW and reticulocyte response.</p></div>
+<div class="hb-card"><b>Step 2 · Smear</b><p>Assess microcytosis, hypochromia, target cells, sickle forms and polychromasia.</p></div>
+<div class="hb-card"><b>Step 3 · Iron status</b><p>Use ferritin and other iron studies as clinically appropriate; inflammation can affect ferritin.</p></div>
+<div class="hb-card"><b>Step 4 · Fraction analysis</b><p>Interpret HPLC/electrophoresis with age, method, transfusion and family history.</p></div>
+</div>
+<h3>6 · Knowledge check: case-based quiz</h3>
+<div class="hb-card hb-quiz" id="hb-quiz">
+<div class="hb-tag" id="hb-qcount">CASE 1 / 5</div><h3 id="hb-question">Loading case…</h3><div id="hb-options"></div><div class="hb-feedback" id="hb-feedback" aria-live="polite">Select the best answer to see the reasoning.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="hb-next" style="width:auto;padding:10px 16px">Next case →</button><button type="button" id="hb-restart" style="width:auto;padding:10px 16px">Restart</button></div>
+</div>
+<p class="muted"><b>Scope note:</b> This is an educational learning module, not a diagnostic protocol. Actual patient results require validated local methods, appropriate reference intervals and qualified clinical review.</p>
+</div>
+<script>
+(()=>{const root=document.getElementById('hb-quiz');if(!root)return;
+const cases=[
+{q:'A person has persistent microcytosis, a relatively preserved RBC count and increased HbA₂. Which possibility is supported?',o:['Beta-thalassemia trait','Acute blood loss','Isolated hereditary spherocytosis'],a:0,w:'Correct. Increased HbA₂ with microcytosis can support beta-thalassemia trait. Review iron status, method and co-inherited conditions before interpretation.'},
+{q:'Which statement best distinguishes thalassemia from a structural variant such as HbS?',o:['Thalassemia reduces globin-chain production; HbS changes globin structure','Both always cause the same chain-production defect','Thalassemia is acquired after transfusion'],a:0,w:'Correct. Thalassemias are quantitative production disorders; HbS is a structural hemoglobin variant.'},
+{q:'Why must recent transfusion be documented before interpreting HPLC?',o:['Donor red cells can alter measured hemoglobin fractions','Transfusion always removes HbA₂','It makes every fraction result invalid forever'],a:0,w:'Correct. Donor hemoglobin may change the measured fractions, so timing and transfusion history matter.'},
+{q:'A normal adult hemoglobin fraction pattern does not reliably exclude which condition?',o:['Every alpha-thalassemia carrier state','All beta-thalassemia major cases','Every HbSS case'],a:0,w:'Correct. Some alpha-thalassemia carrier states may have a normal routine hemoglobin fraction pattern; molecular or additional testing may be considered by the clinical team.'},
+{q:'Which test is a separation/quantification method for hemoglobin fractions?',o:['HPLC or capillary electrophoresis','ESR alone','Bleeding time alone'],a:0,w:'Correct. HPLC and capillary electrophoresis are methods used to separate and quantify hemoglobin fractions.'}
+];let index=0,answered=false;
+function draw(){const c=cases[index];answered=false;document.getElementById('hb-qcount').textContent='CASE '+(index+1)+' / '+cases.length;document.getElementById('hb-question').textContent=c.q;document.getElementById('hb-options').innerHTML=c.o.map((v,i)=>'<button type="button" data-hb-opt="'+i+'">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');document.getElementById('hb-feedback').textContent='Select the best answer to see the reasoning.';}
+document.getElementById('hb-options').addEventListener('click',e=>{const b=e.target.closest('[data-hb-opt]');if(!b||answered)return;answered=true;const c=cases[index];const correct=Number(b.dataset.hbOpt)===c.a;document.getElementById('hb-feedback').textContent=(correct?'✓ Correct. ':'Review this concept. ')+c.w;document.querySelectorAll('#hb-options button').forEach(x=>x.disabled=true);});
+document.getElementById('hb-next').addEventListener('click',()=>{index=(index+1)%cases.length;draw();});
+document.getElementById('hb-restart').addEventListener('click',()=>{index=0;draw();});
+draw();
 })();
 </script>
 </section>
