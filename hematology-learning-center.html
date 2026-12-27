@@ -1476,4 +1476,71 @@ const qs=[
 })();
 </script>
 
+
+<section class="section" id="cb-coverage-audit">
+<style>
+#cb-coverage-audit .cba-wrap{background:linear-gradient(145deg,#10283a,#0a1728);border:1px solid #42647a;border-radius:18px;padding:16px;margin:16px 0;color:#e7f2fb}
+#cb-coverage-audit .cba-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#cb-coverage-audit .cba-k{font-size:10px;letter-spacing:1.4px;color:#8fe5d2;font-weight:900}
+#cb-coverage-audit .cba-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#cb-coverage-audit .cba-stat{background:#0c2032;border:1px solid #36576f;border-radius:12px;padding:12px}
+#cb-coverage-audit .cba-stat b{display:block;font-size:22px;color:#fff}
+#cb-coverage-audit .cba-stat span{font-size:10px;color:#b9cbd9}
+#cb-coverage-audit .cba-bar{height:9px;background:#263d50;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+#cb-coverage-audit .cba-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#55c7ad,#9cc8ff);transition:width .3s}
+#cb-coverage-audit .cba-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#cb-coverage-audit .cba-filter{background:#17334a;border:1px solid #4b7187;color:#eef8ff;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer}
+#cb-coverage-audit .cba-filter[aria-pressed=true]{background:#235c60;border-color:#8fe5d2}
+#cb-coverage-audit .cba-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#cb-coverage-audit .cba-item{background:#0c2032;border:1px solid #34536a;border-radius:12px;padding:12px}
+#cb-coverage-audit .cba-item h3{font-size:13px;color:#d9efff;margin:0 0 6px}
+#cb-coverage-audit .cba-item p{font-size:11px;line-height:1.55;color:#bdcedd;margin:0 0 9px}
+#cb-coverage-audit .cba-state{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:900}
+#cb-coverage-audit .cba-state.depth{background:#493b20;color:#ffdf9b}
+#cb-coverage-audit .cba-state.pending{background:#482c36;color:#ffc0c9}
+#cb-coverage-audit .cba-state.covered{background:#1c453e;color:#9cebd5}
+#cb-coverage-audit .cba-foot{font-size:11px;line-height:1.6;color:#d4e2ed;background:#1a3042;border-left:3px solid #f2ce87;border-radius:8px;padding:11px;margin-top:13px}
+@media(max-width:650px){#cb-coverage-audit .cba-list{grid-template-columns:1fr}#cb-coverage-audit .cba-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#cb-coverage-audit *{transition:none!important}}
+</style>
+<div class="section-head"><div><h2>🧭 Clinical Biochemistry — Coverage & Quality Audit</h2><p>Topic-by-topic audit tracker. A topic is not marked complete just because its heading exists.</p></div><span class="status live">Audit in progress</span></div>
+<div class="cba-wrap">
+ <div class="cba-head"><div><div class="cba-k">CURRICULUM CONTROL PANEL · PASS 1</div><h3 style="margin:5px 0">What is covered — and what still needs real depth?</h3><p style="font-size:11px;color:#c3d6e4;line-height:1.6;margin:0">Current status is based on the content present in this file. “Needs depth” means an introductory treatment exists, but advanced teaching, bench workflow, cases, or assessment still need strengthening.</p></div></div>
+ <div class="cba-stats"><div class="cba-stat"><b id="cba-covered">0</b><span>Foundation covered</span></div><div class="cba-stat"><b id="cba-depth">0</b><span>Needs depth</span></div><div class="cba-stat"><b id="cba-pending">0</b><span>Pending build</span></div></div>
+ <div class="cba-bar" aria-label="Audit completion indicator"><i id="cba-progress"></i></div>
+ <div class="cba-filters" role="group" aria-label="Filter audit topics">
+  <button class="cba-filter" data-filter="all" aria-pressed="true">All topics</button>
+  <button class="cba-filter" data-filter="covered" aria-pressed="false">Foundation covered</button>
+  <button class="cba-filter" data-filter="depth" aria-pressed="false">Needs depth</button>
+  <button class="cba-filter" data-filter="pending" aria-pressed="false">Pending</button>
+ </div>
+ <div class="cba-list" id="cba-list">
+  <article class="cba-item" data-state="covered"><h3>1. Core biomolecules & metabolism</h3><p>Carbohydrate, renal, liver, lipid, electrolyte and protein pathway introductions exist. Expand pathway regulation, clinical patterns and integrated cases.</p><span class="cba-state covered">Foundation covered</span></article>
+  <article class="cba-item" data-state="depth"><h3>2. Glucose & diabetes testing</h3><p>FPG, random glucose, OGTT, HbA1c and fructosamine are introduced. Add diagnostic criteria framework, pre-analytical glycolysis, variant/RBC effects, gestational protocols and QC.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>3. Renal function & urine markers</h3><p>Creatinine, eGFR, urea and albuminuria are introduced. Add cystatin C, AKI/CKD patterns, tubular markers, urine ACR/PCR and limitations of equations.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>4. Electrolytes, osmolality & ISE</h3><p>Na, K, Cl, Ca, phosphate and Mg are introduced. Add direct/indirect ISE comparison, osmolality, osmolar gap, pseudohyponatremia, sample contamination and hemolysis cases.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>5. Liver & hepatobiliary profiles</h3><p>Enzymes, bilirubin and synthetic markers are introduced. Add pattern recognition, cholestatic/hepatocellular/mixed profiles, bilirubin fractions and confounders.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>6. Lipids & lipoproteins</h3><p>Lipoprotein roles and lipid profile are introduced. Add dyslipidemia patterns, non-HDL-C, ApoB, Lp(a), calculated LDL limitations and pre-analytical factors.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>7. Plasma proteins & electrophoresis</h3><p>Protein fractions and electrophoresis are mentioned. Add SPEP patterns, immunofixation, free light chains, acute-phase response and monoclonal-protein limitations.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>8. Enzymology & isoenzymes</h3><p>Kinetics and activity assays are introduced. Add AST/ALT/ALP/CK/LDH/GGT patterns, isoenzyme applications, IFCC principles and method-specific calculations.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>9. Acid–base & blood gas integration</h3><p>Four primary disorders and a basic interpretation sequence exist. Add compensation calculations, mixed disorders, albumin-corrected anion gap, delta analysis and specimen-quality cases.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>10. Endocrine & dynamic testing</h3><p>Thyroid, adrenal, pituitary and reproductive axes are introduced. Add parathyroid/calcium axis, detailed stimulation/suppression protocols, timing and discordant-result algorithms.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>11. Cardiac markers & biomarkers</h3><p>Troponin, CK-MB and natriuretic peptides are introduced. Add assay-specific delta concepts, timing, non-ischemic injury, false results and integrated interpretation cases.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>12. Vitamins, minerals & trace elements</h3><p>Selected analytes are named. Add B12/folate, vitamin D, iron indices, zinc/copper and specimen/method-specific limitations.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="pending"><h3>13. Therapeutic drug monitoring</h3><p>Build peak/trough timing principles, steady state, pharmacokinetic interpretation, assay limitations and result communication workflows.</p><span class="cba-state pending">Pending build</span></article>
+  <article class="cba-item" data-state="pending"><h3>14. Clinical toxicology</h3><p>Build screening vs confirmation, immunoassay limitations, chromatography/mass spectrometry overview, specimen validity and cautious result interpretation.</p><span class="cba-state pending">Pending build</span></article>
+  <article class="cba-item" data-state="depth"><h3>15. Analytical methods & instrumentation</h3><p>Photometry, ISE, immunoassay, chromatography and electrophoresis are introduced. Add method diagrams, calibration curves, linearity, carryover and instrument troubleshooting.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>16. Interferences & troubleshooting</h3><p>Hemolysis, lipemia, icterus, biotin, heterophile antibodies and carryover are introduced. Add analyte-specific examples, decision trees and alternate-method cases.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="depth"><h3>17. Quality control & method verification</h3><p>Precision, bias, Westgard, sigma, delta checks and verification are introduced. Add worked Levey–Jennings cases, QC rejection workflow, EQA, uncertainty and acceptance criteria.</p><span class="cba-state depth">Needs depth</span></article>
+  <article class="cba-item" data-state="pending"><h3>18. Complete bench workflow & reporting</h3><p>Build end-to-end specimen reception, centrifugation, aliquoting, analyzer workflow, rerun/dilution rules, critical result escalation and report authorization scenarios.</p><span class="cba-state pending">Pending build</span></article>
+  <article class="cba-item" data-state="pending"><h3>19. Reference intervals & biological variation</h3><p>Build reference interval establishment/verification, decision limits, age/sex/pregnancy partitions, within-person variation and reference change value.</p><span class="cba-state pending">Pending build</span></article>
+  <article class="cba-item" data-state="pending"><h3>20. Integrated case bank & PYQ assessment</h3><p>Expand beyond introductory MCQs into progressive cases, calculations, report interpretation, troubleshooting stations and exam-style question sets with explanations.</p><span class="cba-state pending">Pending build</span></article>
+ </div>
+ <div class="cba-foot"><b>Quality rule:</b> No topic will be called complete until its concept teaching, labelled diagrams, relevant animation/visual, practical workflow, interpretation limits, common errors, case practice and assessment have been checked. This tracker is a first-pass audit, not a claim of final curriculum completeness.</div>
+</div>
+<script>
+(()=>{const root=document.getElementById('cb-coverage-audit');if(!root)return;const cards=[...root.querySelectorAll('.cba-item')],buttons=[...root.querySelectorAll('.cba-filter')];const count=s=>cards.filter(c=>c.dataset.state===s).length;root.querySelector('#cba-covered').textContent=count('covered');root.querySelector('#cba-depth').textContent=count('depth');root.querySelector('#cba-pending').textContent=count('pending');root.querySelector('#cba-progress').style.width=(count('covered')/cards.length*100)+'%';buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.state!==b.dataset.filter)}));})();
+</script>
+</section>
+
 </body></html>
