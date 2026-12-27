@@ -29,7 +29,7 @@
 <div class="layout">
 <aside class="side">
 <h3>Chapter navigator</h3>
-<div class="progress-meta"><span>Lesson progress</span><b id="percent">0%</b></div><div class="progress-track"><div class="progress-fill" id="bar"></div></div><div class="progress-meta"><span id="doneCount">0 of 8 sections</span><span>Saved on device</span></div>
+<div class="progress-meta"><span>Section progress</span><b id="percent">0%</b></div><div class="progress-track"><div class="progress-fill" id="bar"></div></div><div class="progress-meta"><span id="doneCount">0 of 8 sections</span><span>Sections opened</span></div>
 <nav class="nav" id="nav">
 <a href="#overview">01 · Overview</a><a href="#objectives">02 · Objectives</a><a href="#foundation">03 · Foundations</a><a href="#morphology">04 · Morphology</a><a href="#interpretation">05 · Interpretation</a><a href="#quality">06 · Quality & limitations</a><a href="#exam">07 · Exam practice</a><a href="#revision">08 · Revision</a>
 </nav>
@@ -129,10 +129,10 @@ const bar=document.getElementById('bar'),percent=document.getElementById('percen
 let state={done:[],notes:''};
 try{state=Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function paint(){const n=state.done.length,p=Math.round(n/sections.length*100);bar.style.width=p+'%';percent.textContent=p+'%';doneCount.textContent=n+' of '+sections.length+' sections';document.querySelectorAll('.nav a').forEach((a,i)=>a.classList.toggle('active',i===Number(location.hash.replace('#','')&&sections.findIndex(s=>s.id===location.hash.slice(1))));}
+function paint(){const n=state.done.length,p=Math.round(n/sections.length*100);bar.style.width=p+'%';percent.textContent=p+'%';doneCount.textContent=n+' of '+sections.length+' sections opened';document.querySelectorAll('.nav a').forEach((a,i)=>a.classList.toggle('active',i===Number(location.hash.replace('#','')&&sections.findIndex(s=>s.id===location.hash.slice(1))));}
 function mark(i,v){state.done=state.done.filter(x=>x!==i);if(v)state.done.push(i);state.done.sort((a,b)=>a-b);save();paint();}
 sections.forEach((s,i)=>{const a=document.querySelector('.nav a[href="#'+s.id+'"]');if(a){a.addEventListener('click',()=>{mark(i,true);});}});
-document.querySelectorAll('.objective input').forEach((c,i)=>{c.addEventListener('change',()=>{const sectionIndex=Math.floor(i/6);if(c.checked)mark(sectionIndex,true);});});
+
 document.getElementById('markAll').addEventListener('click',()=>{state.done=sections.map((_,i)=>i);save();paint();});
 document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset this lesson progress and checklist state on this device?')){state.done=[];document.querySelectorAll('.objective input').forEach(c=>c.checked=false);save();paint();}});
 document.getElementById('print').addEventListener('click',()=>window.print());
@@ -148,8 +148,7 @@ const qs=[
 let qi=0,score=0,answered=false;
 const qEl=document.getElementById('question'),opts=document.getElementById('options'),fb=document.getElementById('feedback'),check=document.getElementById('check');
 function render(){const q=qs[qi];qEl.textContent=(qi+1)+'. '+q.q;opts.innerHTML='';q.o.forEach((v,i)=>{const l=document.createElement('label');l.className='quiz-option';const inp=document.createElement('input');inp.type='radio';inp.name='answer';inp.value=i;const span=document.createElement('span');span.textContent=v;l.append(inp,span);opts.append(l);});fb.textContent='';fb.className='feedback';check.textContent='Check answer';answered=false;document.getElementById('qCount').textContent='Question '+(qi+1)+' of '+qs.length;document.getElementById('qScore').textContent='Score: '+score;}
-check.addEventListener('click',()=>{if(answered){qi++;if(qi>=qs.length){qEl.textContent='Assessment complete';opts.innerHTML='';fb.className='feedback good';fb.textContent='Final score: '+score+' / '+qs.length+'. Review the explanations and revisit any weak concepts.';check.textContent='Restart quiz';qi=qs.length;return;}render();return;}const pick=opts.querySelector('input:checked');if(!pick){fb.className='feedback bad';fb.textContent='Choose one answer first.';return;}const q=qs[qi],ok=Number(pick.value)===q.a;if(ok)score++;fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.e;document.getElementById('qScore').textContent='Score: '+score;check.textContent='Next question';answered=true;});
-const originalRender=render;
+check.addEventListener('click',()=>{if(qi>=qs.length){qi=0;score=0;render();return;}if(answered){qi++;if(qi>=qs.length){qEl.textContent='Assessment complete';opts.innerHTML='';fb.className='feedback good';fb.textContent='Final score: '+score+' / '+qs.length+'. Review the explanations and revisit any weak concepts.';check.textContent='Restart quiz';qi=qs.length;return;}render();return;}const pick=opts.querySelector('input:checked');if(!pick){fb.className='feedback bad';fb.textContent='Choose one answer first.';return;}const q=qs[qi],ok=Number(pick.value)===q.a;if(ok)score++;fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.e;document.getElementById('qScore').textContent='Score: '+score;check.textContent='Next question';answered=true;});
 check.addEventListener('dblclick',()=>{if(qi>=qs.length){qi=0;score=0;render();}});
 paint();render();
 })();
