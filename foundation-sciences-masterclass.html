@@ -3,7 +3,16 @@
 <style>
 :root{--bg:#07152b;--panel:#102440;--line:#294464;--ink:#eef6ff;--muted:#a9bdd5;--cyan:#5de0e6;--violet:#b5a2ff;--gold:#ffd27a;--green:#8ce3b2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#173d5d 0,transparent 32%),linear-gradient(140deg,#061326,#0a1c35 55%,#101c3c);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--cyan)}.wrap{width:min(1120px,92%);margin:auto}.top{padding:18px 0;border-bottom:1px solid #ffffff18}.top a{text-decoration:none;font-weight:700}.hero{padding:58px 0 34px}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(2.1rem,6vw,4.6rem);line-height:1.05;margin:12px 0}.hero p{max-width:760px;color:var(--muted);font-size:1.08rem}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.chip{border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:#d5e6fa;font-size:.84rem}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:#102440;color:var(--ink);border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer}.tab[aria-selected=true]{background:linear-gradient(110deg,#146c83,#50438b);border-color:#6bdde7}.panel{display:none}.panel.active{display:block}.section{margin:22px 0;padding:24px;background:linear-gradient(145deg,#102440ed,#0d2039ed);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 50px #0002}.section h2{margin-top:0;font-size:1.55rem}.section h3{color:var(--cyan);margin-bottom:6px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tile{background:#071a31;border:1px solid #2b4767;border-radius:14px;padding:16px}.tile h3{margin:0 0 7px}.tile p{margin:0;color:var(--muted);font-size:.94rem}.callout{border-left:3px solid var(--gold);padding:12px 16px;background:#ffd27a12;color:#f7e6c4;border-radius:0 12px 12px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow span{padding:9px 12px;background:#0a1a30;border:1px solid var(--line);border-radius:10px}.flow b{color:var(--gold)}.quiz{border:1px solid #446486;background:#0a1a30;border-radius:15px;padding:18px;margin-top:14px}.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 13px;border:1px solid #365574;border-radius:10px;background:#112b48;color:var(--ink);cursor:pointer}.quiz button:hover{border-color:var(--cyan)}.feedback{min-height:26px;color:var(--green);font-weight:700}.footer{padding:35px 0;color:var(--muted);font-size:.9rem}ul{padding-left:22px}li{margin:5px 0}.tag{font-size:.76rem;color:var(--gold);letter-spacing:.1em;font-weight:800}@media(max-width:600px){.hero{padding-top:38px}.section{padding:18px}.tab{flex:1;min-width:29%}}
-</style></head><body>
+</style><style>
+#organ-stage{height:390px;position:relative;background:radial-gradient(ellipse at center,#173d5a,#071629 72%);border:1px solid #345477;border-radius:16px;overflow:hidden}
+#organ-stage canvas{display:block;width:100%;height:100%}
+#organ-status{position:absolute;left:12px;bottom:10px;color:#c4d8ed;font-size:.78rem;background:#061326bd;padding:6px 9px;border-radius:8px}
+.organ-controls{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.organ-controls button{background:#102b47;color:#eef6ff;border:1px solid #3a5c7d;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.organ-controls button[aria-pressed=true]{background:#145b70;border-color:#5de0e6}
+.organ-info{min-height:80px}
+@media(max-width:600px){#organ-stage{height:310px}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script></head><body>
 <header class="top"><div class="wrap"><a href="mlt-global-quest-home-dashboard.html">← MLT GLOBAL QUEST</a></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">FOUNDATION SCIENCES · ZERO TO ADVANCED</div><h1>Understand the body.<br><span style="color:var(--cyan)">Read the tissue.</span></h1><p>An integrated starting point for Human Anatomy, Human Physiology and Histology. Learn structure, function and microscopic organisation together—then connect them to laboratory medicine.</p><div class="chips"><span class="chip">🦴 Anatomy</span><span class="chip">❤️ Physiology</span><span class="chip">🔭 Histology</span><span class="chip">🧪 MLT correlation</span></div></section>
 <nav class="tabs" aria-label="Foundation subjects"><button class="tab" aria-selected="true" data-tab="anatomy">🦴 Anatomy</button><button class="tab" aria-selected="false" data-tab="physiology">❤️ Physiology</button><button class="tab" aria-selected="false" data-tab="histology">🔭 Histology</button><button class="tab" aria-selected="false" data-tab="integration">🧪 Integration</button></nav>
@@ -29,7 +38,7 @@
 <div class="section"><h2>How a routine H&E slide is understood</h2><div class="flow"><span>Specimen</span><b>→</b><span>Fixation</span><b>→</b><span>Processing</span><b>→</b><span>Embedding</span><b>→</b><span>Sectioning</span><b>→</b><span>Staining</span><b>→</b><span>Microscopy</span></div><p class="muted">Hematoxylin generally highlights nuclei blue-purple; eosin generally stains many cytoplasmic and extracellular proteins pink. Staining appearance depends on technique and tissue.</p><div class="callout">A teaching slide is not a substitute for validated laboratory procedures, supervised practical training or a pathologist's interpretation.</div></div>
 <div class="section"><h2>Organ histology: recognition anchors</h2><div class="grid">
 <div class="tile"><h3>Kidney</h3><p>Glomeruli and tubules are key landmarks in renal cortex; medulla has organised tubules and collecting ducts.</p></div><div class="tile"><h3>Lung</h3><p>Alveolar spaces and thin septa support gas exchange; airways show progressively changing epithelial and wall features.</p></div><div class="tile"><h3>Liver</h3><p>Hepatocyte plates, sinusoids and portal areas form the basic architectural pattern.</p></div><div class="tile"><h3>Small intestine</h3><p>Villi and crypts increase absorptive surface and house specialised epithelial and immune cells.</p></div><div class="tile"><h3>Lymph node</h3><p>Capsule, cortex, paracortex and medulla organise immune-cell regions.</p></div><div class="tile"><h3>Bone marrow</h3><p>Haematopoietic cells at different maturation stages are interspersed with stromal elements and sinusoids.</p></div></div></div></section>
-<section class="panel" id="integration">
+<section class="panel" id="integration"><section class="section" id="interactive-organs"><div class="tag">INTERACTIVE 3D · ANATOMY EXPLORER</div><h2>Rotate and explore major organs</h2><p class="muted">Choose an organ, rotate the model and zoom to explore its broad external form. These are simplified educational 3D models—not exact anatomical reconstructions or clinical imaging.</p><div class="organ-controls" role="group" aria-label="Choose organ"><button data-organ="heart" aria-pressed="true">❤️ Heart</button><button data-organ="lungs" aria-pressed="false">🫁 Lungs</button><button data-organ="kidney" aria-pressed="false">Kidney</button><button id="organ-reset">Reset view</button></div><div id="organ-stage"><div id="organ-status">Loading interactive 3D scene…</div></div><div class="tile organ-info"><h3 id="organ-name">Heart</h3><p id="organ-description">The heart is a muscular pump with four chambers. The model highlights the main external mass and great-vessel connections in a simplified teaching form.</p></div><p class="muted">Controls: drag to rotate · scroll or pinch to zoom. If 3D does not load, check internet access and browser WebGL support.</p></section>
 <div class="section"><div class="tag">04 · INTEGRATED THINKING</div><h2>Connect structure → function → laboratory evidence</h2><p class="muted">This is the core habit of a strong medical laboratory professional: understand the biological system before memorising test names.</p><div class="grid">
 <div class="tile"><h3>Kidney example</h3><p><b>Anatomy:</b> kidneys and nephrons. <b>Physiology:</b> filtration and tubular handling. <b>Histology:</b> glomeruli and tubules. <b>Lab:</b> creatinine, urea, electrolytes and urine examination.</p></div>
 <div class="tile"><h3>Lung example</h3><p><b>Anatomy:</b> airways and alveoli. <b>Physiology:</b> ventilation and gas exchange. <b>Histology:</b> alveolar septa. <b>Lab:</b> blood gas and oxygenation parameters.</p></div>
@@ -41,4 +50,48 @@
 const tabs=[...document.querySelectorAll(".tab")],panels=[...document.querySelectorAll(".panel")];
 tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",String(x===t)));panels.forEach(p=>p.classList.toggle("active",p.id===t.dataset.tab));}));
 document.querySelectorAll(".quiz button").forEach(b=>b.addEventListener("click",()=>{const f=b.parentElement.querySelector(".feedback");f.textContent=b.dataset.answer==="right"?"Correct. Cells organise into tissues, tissues into organs, and organs into systems.":"Not quite. Think from the smallest living structural unit upward."; }));
+</script><script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const host=document.getElementById("organ-stage"),status=document.getElementById("organ-status");
+const scene=new THREE.Scene();scene.background=new THREE.Color("#071629");
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.2,7);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=11;
+scene.add(new THREE.HemisphereLight(0xc9e8ff,0x26344c,2));
+const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(4,5,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0x52c9ed,1.5);rim.position.set(-5,1,-4);scene.add(rim);
+const root=new THREE.Group();scene.add(root);
+const mat=(color,roughness=.48)=>new THREE.MeshStandardMaterial({color,roughness,metalness:.02});
+const sphere=(g,x,y,z,sx,sy,sz,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o;};
+function tube(g,pts,r,m){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const o=new THREE.Mesh(new THREE.TubeGeometry(c,48,r,12,false),m);g.add(o);return o;}
+function heart(){const g=new THREE.Group(),red=mat("#bd4056"),dark=mat("#873247"),blue=mat("#477fbd"),artery=mat("#d96c64");
+sphere(g,-.25,0,0,.72,1.02,.55,red);sphere(g,.35,-.08,.02,.62,.9,.53,dark);
+tube(g,[[-.28,.65,0],[-.35,1.15,0],[-.22,1.5,0],[.1,1.52,0],[.22,1.2,0]],.17,artery);
+tube(g,[[.18,.72,0],[.48,1.12,0],[.65,1.5,0],[.88,1.58,0]],.13,blue);
+tube(g,[[-.42,.55,0],[-.78,.9,0],[-.92,1.23,0]],.11,blue);
+tube(g,[[.2,.5,0],[.5,.75,0],[.82,.9,0]],.12,artery);
+return g;}
+function lungs(){const g=new THREE.Group(),pink=mat("#d97983"),bronch=mat("#e6b1a9"),trachea=mat("#d5dce8");
+sphere(g,-.88,-.12,0,.78,1.35,.55,pink);sphere(g,.88,-.12,0,.78,1.35,.55,pink);
+const stern=tube(g,[[0,1.55,0],[0,.95,0],[0,.55,0]],.13,trachea);
+tube(g,[[0,.62,0],[-.45,.3,0],[-.7,-.05,0],[-1,-.35,0]],.09,bronch);
+tube(g,[[0,.62,0],[.45,.3,0],[.7,-.05,0],[1,-.35,0]],.09,bronch);
+tube(g,[[-.7,-.05,0],[-1.1,.1,0],[-1.25,.45,0]],.045,bronch);
+tube(g,[[.7,-.05,0],[1.1,.1,0],[1.25,.45,0]],.045,bronch);
+return g;}
+function kidney(){const g=new THREE.Group(),k=mat("#a94d55"),pelvis=mat("#e6c7a0"),ureter=mat("#e4b58d");
+const shape=new THREE.Shape();shape.moveTo(0,1.45);shape.bezierCurveTo(-1.1,1.7,-1.45,.75,-1.2,-.2);shape.bezierCurveTo(-1.02,-1.2,-.35,-1.6,.25,-1.25);shape.bezierCurveTo(.7,-1.02,.55,-.55,.25,-.22);shape.bezierCurveTo(.05,.05,.65,.15,.7,.7);shape.bezierCurveTo(.72,1.1,.42,1.4,0,1.45);
+const geo=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.12,bevelThickness:.12,curveSegments:24});geo.center();
+const body=new THREE.Mesh(geo,k);body.rotation.y=.12;g.add(body);
+sphere(g,.32,-.08,.42,.24,.34,.16,pelvis);
+tube(g,[[.35,-.12,.45],[.5,-.48,.4],[.55,-.95,.35],[.6,-1.55,.3]],.09,ureter);
+return g;}
+const models={heart:heart(),lungs:lungs(),kidney:kidney()};
+let current="heart";function setOrgan(name){current=name;root.clear();root.add(models[name]);controls.reset();camera.position.set(0,1.2,7);const info={heart:["Heart","Four chambers coordinate to pump blood through pulmonary and systemic circulations. The model shows a simplified outer form and major vessel connections."],lungs:["Lungs","Paired lungs contain branching airways ending in alveoli, where oxygen and carbon dioxide are exchanged across a thin respiratory membrane."],kidney:["Kidney","The kidneys contain nephrons that filter plasma and regulate water, electrolytes and acid–base balance. The model shows a simplified outer contour and ureter."]}[name];document.getElementById("organ-name").textContent=info[0];document.getElementById("organ-description").textContent=info[1];document.querySelectorAll("[data-organ]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.organ===name)));}
+document.querySelectorAll("[data-organ]").forEach(b=>b.addEventListener("click",()=>setOrgan(b.dataset.organ)));
+document.getElementById("organ-reset").addEventListener("click",()=>{controls.reset();camera.position.set(0,1.2,7);});
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(host);resize();setOrgan("heart");status.textContent="3D ready · drag to rotate · scroll to zoom";
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
 </script></body></html>
