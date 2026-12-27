@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'android-demo/**'
+      - 'sales-demo.html'
+      - 'rbc-3d-morphology-lab.html'
+      - 'mlt-global-quest-home-dashboard.html'
       - '.github/workflows/build-android-demo.yml'
   workflow_dispatch:
 jobs:
