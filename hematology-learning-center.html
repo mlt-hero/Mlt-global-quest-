@@ -119,7 +119,7 @@
 <article class="card" data-title="bone marrow aspiration biopsy hematopoiesis leukemia myeloma" data-status="roadmap"><div class="card-top"><span class="number">TRACK 10</span><span class="status plan">Roadmap</span></div><div class="ico">🦴</div><h3>Bone Marrow & Hematological Disorders</h3><p>Marrow architecture, lineage assessment, broad neoplastic categories and diagnostic work-up principles.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="9">Mark complete</button></div></article>
 <article class="card" data-title="hemoglobin electrophoresis thalassemia sickle cell hemoglobinopathy" data-status="available"><div class="card-top"><span class="number">TRACK 11</span><span class="status live">Available lesson</span></div><div class="ico">🧫</div><h3>Hemoglobinopathies</h3><p>Hemoglobin structure, thalassemia patterns, sickling disorders, HPLC/electrophoresis and interpretation cases.</p><div class="card-bottom"><a href="#hemoglobinopathy-masterclass">Open hemoglobinopathy masterclass ↗</a><button type="button" data-done="10">Mark complete</button></div></article>
 <article class="card" data-title="hematology analyzer automation flags histogram quality control" data-status="available"><div class="card-top"><span class="number">TRACK 12</span><span class="status live">Available lesson</span></div><div class="ico">⚙️</div><h3>Analyzers, QC & Troubleshooting</h3><p>Analyzer principles, 3-part vs 5-part systems, CBC flags, QC interpretation, Westgard rules and troubleshooting.</p><div class="card-bottom"><a href="#hematology-analyzer-qc-advanced">Open analyzer & QC masterclass ↗</a><button type="button" data-done="11">Mark complete</button></div></article>
-<article class="card" data-title="laboratory quality assurance pre analytical analytical post analytical safety" data-status="roadmap"><div class="card-top"><span class="number">TRACK 13</span><span class="status plan">Roadmap</span></div><div class="ico">🛡️</div><h3>Quality, Safety & Professional Practice</h3><p>Pre-analytical to post-analytical quality, biosafety, documentation and professional communication.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="12">Mark complete</button></div></article>
+<article class="card" data-title="laboratory quality assurance pre analytical analytical post analytical safety" data-status="available"><div class="card-top"><span class="number">TRACK 13</span><span class="status live">Available lesson</span></div><div class="ico">🛡️</div><h3>Quality, Safety & Professional Practice</h3><p>Total testing process, biosafety, documentation, EQA, ethics and professional communication.</p><div class="card-bottom"><a href="#hematology-quality-safety-masterclass">Open quality & safety masterclass ↗</a><button type="button" data-done="12">Mark complete</button></div></article>
 <article class="card" data-title="exam pyq mcq cases integrated diagnostics revision" data-status="roadmap"><div class="card-top"><span class="number">TRACK 14</span><span class="status plan">Roadmap</span></div><div class="ico">🎯</div><h3>Integrated Cases & Exam Practice</h3><p>Case-based interpretation, PYQ mapping, MCQ explanations, revision cycles and exam strategy.</p><div class="card-bottom"><span class="muted">Planned detailed lesson</span><button type="button" data-done="13">Mark complete</button></div></article>
 </div><div class="empty" id="empty">No matching track. Try a different keyword or filter.</div></section>
 <section class="section"><div class="section-head"><div><h2>The learning sequence</h2><p>Build knowledge in layers instead of jumping between unrelated topics.</p></div></div><div class="roadmap"><div class="phase"><small>PHASE 01</small><b>Foundation</b><p>Blood, cells, hematopoiesis, specimen and CBC basics.</p></div><div class="phase"><small>PHASE 02</small><b>Core interpretation</b><p>RBC, WBC, platelets, indices, morphology and anemia.</p></div><div class="phase"><small>PHASE 03</small><b>Advanced diagnostics</b><p>Coagulation, transfusion, marrow, hemoglobin disorders.</p></div><div class="phase"><small>PHASE 04</small><b>Professional mastery</b><p>Analyzers, QC, cases, reporting, PYQs and career readiness.</p></div></div></section>
@@ -2500,6 +2500,109 @@ function draw(){answered=false;const c=cases[i];$('ha-qcount').textContent='CASE
 $('ha-options').addEventListener('click',e=>{const b=e.target.closest('[data-ha-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('ha-feedback').textContent=(Number(b.dataset.haOpt)===c.a?'✓ Correct. ':'Review this concept. ')+c.e;root.querySelectorAll('[data-ha-opt]').forEach(x=>x.disabled=true);});
 $('ha-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});
 $('ha-restart').addEventListener('click',()=>{i=0;draw();});draw();
+})();
+</script>
+
+
+<section id="hematology-quality-safety-masterclass" aria-labelledby="haq-title" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
+<style>
+#hematology-quality-safety-masterclass{--hq-cyan:#55d9e8;--hq-gold:#ffcf70;--hq-muted:#a9bfd3}
+#hematology-quality-safety-masterclass .hq-k{font-size:11px;letter-spacing:1.4px;font-weight:900;color:var(--hq-cyan)}
+#hematology-quality-safety-masterclass h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#hematology-quality-safety-masterclass h3{color:#bceeff;margin:20px 0 9px}
+#hematology-quality-safety-masterclass p,#hematology-quality-safety-masterclass li{line-height:1.65;color:#d4e5f3}
+#hematology-quality-safety-masterclass .hq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hematology-quality-safety-masterclass .hq-card{background:#0b1b2c;border:1px solid #34536d;border-radius:14px;padding:14px;min-width:0}
+#hematology-quality-safety-masterclass .hq-tag{display:inline-block;border:1px solid #39728a;color:#9cebf0;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800}
+#hematology-quality-safety-masterclass table{width:100%;border-collapse:collapse;font-size:13px}
+#hematology-quality-safety-masterclass th,#hematology-quality-safety-masterclass td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hematology-quality-safety-masterclass th{background:#173650;color:#bceeff}
+#hematology-quality-safety-masterclass .hq-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;align-items:stretch}
+#hematology-quality-safety-masterclass .hq-step{padding:12px;border:1px solid #3c647e;border-radius:12px;background:#102940;text-align:center}
+#hematology-quality-safety-masterclass .hq-step b{display:block;color:#9cebf0;margin-bottom:5px}
+#hematology-quality-safety-masterclass .hq-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hematology-quality-safety-masterclass button:focus-visible{outline:3px solid var(--hq-gold);outline-offset:3px}
+#hematology-quality-safety-masterclass .hq-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;margin-top:10px;min-height:48px}
+@media(max-width:650px){#hematology-quality-safety-masterclass table{font-size:11px}#hematology-quality-safety-masterclass th,#hematology-quality-safety-masterclass td{padding:6px}}
+</style>
+<div class="hq-k">HEMATOLOGY · TRACK 13 · QUALITY SYSTEMS & PROFESSIONAL PRACTICE</div>
+<h2 id="haq-title">Quality, Safety & Professional Practice</h2>
+<p>This masterclass develops the quality mindset behind reliable laboratory results. Analyzer-specific IQC and Westgard interpretation are covered in Track 12; here we connect the whole testing pathway, quality assurance, biosafety, records, ethics and communication.</p>
+<div class="hq-grid">
+<div class="hq-card"><span class="hq-tag">TRACK 12 CROSS-LINK</span><h3>Analytical QC</h3><p>Internal QC charts, Westgard patterns and analyzer troubleshooting remain in the dedicated analyzer module.</p><a href="#hematology-analyzer-qc-advanced">Review Track 12 ↗</a></div>
+<div class="hq-card"><span class="hq-tag">TRACK 13 FOCUS</span><h3>Total quality system</h3><p>Pre-examination through post-examination quality, risk-based prevention, traceability and continual improvement.</p></div>
+</div>
+<h3>1 · Total testing process: quality at every stage</h3>
+<div class="hq-card">
+<div class="hq-flow" role="img" aria-label="Total testing process flow from request and patient preparation through collection, transport, analysis, validation and reporting">
+<div class="hq-step"><b>01 · Request</b><small>Right test, patient and clinical question</small></div><div class="hq-step"><b>02 · Preparation</b><small>Instructions and patient identification</small></div><div class="hq-step"><b>03 · Collection</b><small>Correct specimen, tube and labelling</small></div><div class="hq-step"><b>04 · Transport</b><small>Time, temperature and integrity</small></div><div class="hq-step"><b>05 · Analysis</b><small>Validated method and acceptable QC</small></div><div class="hq-step"><b>06 · Validation</b><small>Flags, plausibility and review</small></div><div class="hq-step"><b>07 · Report</b><small>Accurate, timely and secure communication</small></div></div>
+<p><b>Key idea:</b> A technically perfect analyzer cannot correct a wrong-patient sample, unsuitable collection or incorrect result communication. Quality is a chain; a failure at any stage can affect the final report.</p>
+</div>
+<h3>2 · Pre-examination, examination and post-examination risks</h3>
+<div class="hq-card">
+<table><thead><tr><th>Stage</th><th>Examples of risk</th><th>Quality control approach</th></tr></thead><tbody>
+<tr><td>Pre-examination</td><td>Misidentification, wrong tube, unsuitable volume, clot, delay, unsuitable storage</td><td>Positive identification, collection guidance, specimen acceptance criteria and traceability</td></tr>
+<tr><td>Examination</td><td>Uncalibrated method, failed QC, reagent issue, interference, transcription or instrument error</td><td>Validated methods, IQC/EQA, maintenance, competency and review rules</td></tr>
+<tr><td>Post-examination</td><td>Wrong units/reference interval, delayed report, missed critical communication, privacy breach</td><td>Autoverification rules, authorized review, secure reporting and communication audit trail</td></tr>
+</tbody></table>
+<p>Use a documented specimen acceptance/rejection policy. When a specimen is unsuitable, pause and escalate according to the laboratory SOP rather than silently changing or guessing the result.</p>
+</div>
+<h3>3 · Quality assurance toolkit</h3>
+<div class="hq-grid">
+<div class="hq-card"><b>Quality control (QC)</b><p>Operational checks that monitor whether a method or process is performing acceptably. Track 12 covers hematology analyzer IQC interpretation in detail.</p></div>
+<div class="hq-card"><b>Quality assurance (QA)</b><p>Planned, system-wide activities that build confidence in the entire service—from request and collection to reporting.</p></div>
+<div class="hq-card"><b>External quality assessment (EQA)</b><p>Comparison of performance using externally provided samples or inter-laboratory comparison. Review poor performance, investigate causes and document improvement.</p></div>
+<div class="hq-card"><b>Audit & indicators</b><p>Measure defined processes such as specimen rejection, turnaround time, corrected reports and critical-result communication. Define numerator, denominator and review period.</p></div>
+</div>
+<h3>4 · Nonconformity, root cause and corrective action</h3>
+<div class="hq-card">
+<div class="hq-flow"><div class="hq-step"><b>Detect</b><small>Identify and record the deviation</small></div><div class="hq-step"><b>Contain</b><small>Protect patient and staff; hold affected work if required</small></div><div class="hq-step"><b>Investigate</b><small>Gather facts and examine contributing factors</small></div><div class="hq-step"><b>Correct</b><small>Apply approved correction and document it</small></div><div class="hq-step"><b>Verify</b><small>Check whether action prevented recurrence</small></div></div>
+<p><b>Correction vs corrective action:</b> correction addresses the immediate detected problem; corrective action addresses its cause to reduce recurrence. Avoid blame-first thinking—investigate the process, training, workload, equipment, environment and communication factors.</p>
+<p><b>Risk-based thinking:</b> assess likelihood, impact and detectability using the laboratory’s chosen method. Prioritise risks that could cause patient harm, wrong identification, delayed critical communication or unreliable results.</p>
+</div>
+<h3>5 · Biosafety, PPE and waste awareness</h3>
+<div class="hq-grid">
+<div class="hq-card"><b>Standard precautions</b><p>Assume clinical specimens may present a biological hazard. Follow institutional training, hand hygiene, appropriate barriers and safe work practices.</p></div>
+<div class="hq-card"><b>PPE selection</b><p>Choose gloves, protective clothing and eye/face protection according to the task-specific risk assessment and local policy. PPE does not replace safe technique.</p></div>
+<div class="hq-card"><b>Sharps & spills</b><p>Use approved sharps systems and the institution’s spill/exposure response procedure. Stop, secure the area and promptly notify the designated supervisor or safety contact.</p></div>
+<div class="hq-card"><b>Waste segregation</b><p>Segregate waste at the point of generation using current local rules, labelled containers and institutional procedures. Never improvise disposal categories.</p></div>
+</div>
+<p>For any exposure, injury, spill or unsafe condition: follow the facility’s emergency procedure, seek prompt help from the designated supervisor/occupational-health service and complete the required report. This lesson is not a substitute for hands-on safety training or local regulations.</p>
+<h3>6 · Documentation, ethics and confidentiality</h3>
+<div class="hq-card">
+<table><thead><tr><th>Professional principle</th><th>What it means in practice</th></tr></thead><tbody>
+<tr><td>Traceability</td><td>Records identify who performed, checked, changed or authorized an activity and when, using approved systems.</td></tr>
+<tr><td>Data integrity</td><td>Entries are accurate, attributable, contemporaneous and preserved according to record policy. Never conceal or silently overwrite an error.</td></tr>
+<tr><td>Confidentiality</td><td>Access and share patient information only for authorized work, through approved channels and minimum necessary disclosure.</td></tr>
+<tr><td>Competency</td><td>Work within assessed authorization; seek supervision when a task, result or instrument condition is outside competence.</td></tr>
+<tr><td>Impartiality</td><td>Report findings honestly. Do not alter, fabricate, suppress or selectively communicate results.</td></tr>
+<tr><td>Communication</td><td>Use clear, respectful, closed-loop communication for urgent or corrected reports and document required acknowledgement.</td></tr>
+</tbody></table>
+</div>
+<h3>7 · Standards and continual improvement</h3>
+<div class="hq-card">
+<p><b>ISO 15189</b> is an international standard for quality and competence in medical laboratories. At a learning level, connect it with impartiality, confidentiality, personnel competence, equipment, processes, risk management, result validity and continual improvement.</p>
+<p>Accreditation requirements, national regulations and local SOPs can change. Always consult the current official standard, regulator and facility documents; this overview is not a clause-by-clause compliance checklist.</p>
+</div>
+<h3>8 · Case-based professional judgement</h3>
+<div class="hq-card hq-quiz" id="hq13-quiz">
+<div class="hq-tag" id="hq13-count">CASE 1 / 5</div><h3 id="hq13-question">Loading…</h3><div id="hq13-options"></div><div class="hq-feedback" id="hq13-feedback" aria-live="polite">Choose the best response.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="hq13-next" style="width:auto;padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next case →</button><button type="button" id="hq13-restart" style="width:auto;padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div>
+</div>
+<p style="color:#9fb5c9;font-size:12px">Educational overview. Apply current institutional SOPs, local biomedical-waste rules, applicable accreditation requirements and supervised training. Do not use this module as an operational protocol.</p>
+</section>
+<script>
+(()=>{const root=document.getElementById('hematology-quality-safety-masterclass');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const cases=[
+{q:'A specimen arrives with a patient identifier mismatch. What is the quality-first response?',o:['Pause processing and resolve identity using the approved policy','Guess the intended patient from the request form','Relabel it from memory'],a:0,e:'Correct. Identity uncertainty is a patient-safety risk. Follow the documented discrepancy and recollection/escalation process.'},
+{q:'An EQA result is unacceptable. What is the best next step?',o:['Document, investigate the cause, take corrective action and assess effectiveness','Ignore it if internal QC was acceptable','Change the submitted result after seeing the peer group'],a:0,e:'Correct. EQA is an external performance signal; investigate objectively and record effective improvement.'},
+{q:'A report was issued with an incorrect unit. What should happen?',o:['Use the authorized corrected-report process and preserve an audit trail','Delete the original record','Quietly change the value without notification'],a:0,e:'Correct. Corrections must be authorized, traceable and communicated to relevant recipients according to policy.'},
+{q:'A staff member encounters a spill or possible exposure. What is the safest general response?',o:['Follow the facility emergency procedure and promptly notify the designated supervisor','Continue working and mention it at the end of the shift','Improvise a cleanup method'],a:0,e:'Correct. Follow trained local procedures, secure the situation as instructed and promptly seek designated help.'},
+{q:'A colleague asks for patient results without an authorized work reason. What principle applies?',o:['Confidentiality: share only through authorized channels for legitimate duties','Share because they work in the same building','Send a screenshot to a personal account'],a:0,e:'Correct. Patient information must be accessed and disclosed only for authorized purposes through approved systems.'}
+];let i=0,answered=false;const $=id=>root.querySelector('#'+id);
+function draw(){answered=false;const c=cases[i];$('hq13-count').textContent='CASE '+(i+1)+' / '+cases.length;$('hq13-question').textContent=c.q;$('hq13-options').innerHTML=c.o.map((x,n)=>'<button type="button" data-hq13-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+x+'</button>').join('');$('hq13-feedback').textContent='Choose the best response.';}
+$('hq13-options').addEventListener('click',e=>{const b=e.target.closest('[data-hq13-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('hq13-feedback').textContent=(Number(b.dataset.hq13Opt)===c.a?'✓ Correct. ':'Review this principle. ')+c.e;root.querySelectorAll('[data-hq13-opt]').forEach(x=>x.disabled=true);});
+$('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('hq13-restart').addEventListener('click',()=>{i=0;draw();});draw();
 })();
 </script>
 
