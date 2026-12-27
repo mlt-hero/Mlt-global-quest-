@@ -103,4 +103,21 @@ const grid=document.getElementById('subject-grid'),search=document.getElementByI
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){const q=search.value.toLowerCase().trim(),cat=level.value,active=document.querySelector('.filter.active')?.dataset.filter||'all';let shown=0;grid.innerHTML=subjects.map((s,i)=>{const hay=(s.name+' '+s.desc+' '+s.stages.flat().join(' ')).toLowerCase();const ok=hay.includes(q)&&(cat==='all'||s.cat===cat)&&(active==='all'||s.cat===active);if(!ok)return '';shown++;return '<details class="subject" id="'+s.id+'" data-cat="'+s.cat+'"><summary><span class="subject-icon">'+s.icon+'</span><span class="subject-title"><b>'+String(i+1).padStart(2,'0')+' · '+esc(s.name)+'</b><small>'+esc(s.desc)+'</small></span></summary><div class="subject-content"><div class="stage-grid">'+s.stages.map(st=>'<section class="stage"><h4>'+esc(st[0])+'</h4><ul>'+st[1].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>').join('')+'</div><div class="subject-links"><a href="'+hub+'#'+s.id+'">Open complete subject roadmap ↗</a>'+s.links.map(l=>'<a href="'+l[1]+'">'+esc(l[0])+' ↗</a>').join('')+'</div><div class="roadmap-note">Topic map preview · Detailed lesson availability varies by subject. Open the roadmap or an available module to continue.</div></div></details>';}).join('');empty.style.display=shown?'none':'block'}
 search.addEventListener('input',render);level.addEventListener('change',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render()});document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');level.value='all';render()}));render();
+
+// Reliable in-page navigation: featured cards and subject links must OPEN the target card.
+function openDashboardTarget(id,shouldScroll=true){
+ const target=document.getElementById(id);
+ if(!target || !target.classList.contains('subject')) return false;
+ target.open=true;
+ if(shouldScroll) target.scrollIntoView({behavior:'smooth',block:'start'});
+ return true;
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link) return;
+ const id=decodeURIComponent(link.getAttribute('href').slice(1));
+ if(openDashboardTarget(id,true)) event.preventDefault();
+});
+window.addEventListener('hashchange',()=>openDashboardTarget(decodeURIComponent(location.hash.slice(1)),true));
+if(location.hash){setTimeout(()=>openDashboardTarget(decodeURIComponent(location.hash.slice(1)),false),80);}
 </script></body></html>
