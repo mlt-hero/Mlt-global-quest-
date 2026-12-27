@@ -2503,7 +2503,13 @@ render();
 </section>
 
 
-<section class="section" id="hemoglobinopathy-masterclass" aria-labelledby="hbm-title">
+<section class="section" id="hemoglobinopathy-masterclass" aria-labelledby="hbm-title"><style>
+#hemoglobinopathy-masterclass .hbm-shell{background:linear-gradient(145deg,#10283e,#081827);border:1px solid #34546e;border-radius:16px;padding:14px;margin:14px 0}
+#hemoglobinopathy-masterclass .hbm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#hemoglobinopathy-masterclass .hbm-grid a{display:block;text-decoration:none;background:#102b42;border:1px solid #456985;border-radius:10px;padding:10px;color:#eaf6ff;font-size:12px;font-weight:750}
+#hemoglobinopathy-masterclass .hbm-grid a:focus-visible{outline:2px solid #8de8ef;outline-offset:2px}
+@media(max-width:620px){#hemoglobinopathy-masterclass .hbm-grid{grid-template-columns:1fr}}
+</style><nav class="hbm-shell" aria-label="Hemoglobinopathy lesson navigation"><h3>Hemoglobinopathies · Topic Navigation</h3><div class="hbm-grid"><a href="#hbm-topic-composition">01 · Hemoglobin structure & development</a><a href="#hbm-topic-mechanisms">02 · Disease mechanisms</a><a href="#hbm-topic-thalassemia">03 · Thalassemia</a><a href="#hbm-topic-variants">04 · Structural variants & sickling</a><a href="#hbm-topic-morphology">05 · Peripheral smear morphology</a><a href="#hbm-topic-fractions">06 · HPLC & electrophoresis</a><a href="#hbm-topic-workflow">07 · Laboratory interpretation workflow</a><a href="#hbm-topic-quiz">08 · Case-based knowledge check</a></div></nav>
 <style>
 #hemoglobinopathy-masterclass{--hb-cyan:#68dce8;--hb-gold:#ffd28b;--hb-line:#31516c}
 #hemoglobinopathy-masterclass .hb-shell{background:linear-gradient(145deg,#10283e,#091a2c);border:1px solid var(--hb-line);border-radius:20px;padding:clamp(15px,3vw,25px);margin:16px 0;color:#eaf4ff}
@@ -2535,7 +2541,7 @@ render();
 <div class="hb-card"><span class="hb-tag">LEARNING OUTCOME 02</span><h3>Separate the mechanisms</h3><p>Thalassemia reduces production of one or more globin chains. Structural variants change the globin protein sequence and may alter its behaviour.</p></div>
 <div class="hb-card"><span class="hb-tag">LEARNING OUTCOME 03</span><h3>Choose the evidence</h3><p>CBC, smear, iron status and HPLC/capillary electrophoresis answer different questions. No single result should be interpreted in isolation.</p></div>
 </div>
-<h3>1 · Hemoglobin composition and developmental switch</h3>
+<h3 id="hbm-topic-composition">1 · Hemoglobin composition and developmental switch</h3>
 <div class="hb-card">
 <svg viewBox="0 0 760 190" role="img" aria-label="Schematic hemoglobin tetramer with two alpha and two beta globin chains" style="width:100%;max-height:220px">
 <circle cx="290" cy="86" r="53" fill="#183c59" stroke="#70dce8" stroke-width="3"/><circle cx="470" cy="86" r="53" fill="#183c59" stroke="#70dce8" stroke-width="3"/>
@@ -2547,20 +2553,20 @@ render();
 <div class="hb-grid"><div><b>HbA · α₂β₂</b><p>Predominant adult hemoglobin.</p></div><div><b>HbA₂ · α₂δ₂</b><p>Minor adult fraction; often increased in beta-thalassemia trait.</p></div><div><b>HbF · α₂γ₂</b><p>Predominant before birth; normally declines after birth.</p></div></div>
 <p><b>Reference caution:</b> Adult fraction percentages vary with age, method and laboratory. Newborns have a different pattern because HbF is initially dominant. Always use the laboratory's age-appropriate reference intervals.</p>
 </div>
-<h3>2 · Two major disease mechanisms</h3>
+<h3 id="hbm-topic-mechanisms">2 · Two major disease mechanisms</h3>
 <div class="hb-flow"><div class="hb-step"><b>Globin gene change</b><span>Inherited variant or reduced gene expression</span></div><div class="hb-step"><b>Chain effect</b><span>Structural change or chain imbalance</span></div><div class="hb-step"><b>RBC effect</b><span>Altered haemoglobin or ineffective erythropoiesis</span></div><div class="hb-step"><b>Lab pattern</b><span>CBC + smear + fraction analysis</span></div></div>
 <div class="hb-grid">
-<div class="hb-card"><h3>Thalassemia</h3><p>Reduced synthesis of alpha or beta globin chains creates chain imbalance. The phenotype ranges from carrier states to severe transfusion-dependent disease.</p><ul><li>Microcytosis and hypochromia may be prominent.</li><li>RBC count can be relatively preserved or increased in a trait state.</li><li>Target cells and anisopoikilocytosis may appear.</li><li>Iron deficiency must be assessed separately; do not assume all microcytosis is iron deficiency.</li></ul></div>
-<div class="hb-card"><h3>Structural variants</h3><p>HbS is a structural beta-globin variant. Under deoxygenating conditions, HbS can polymerize, causing RBC deformation and haemolysis in sickle cell disease.</p><ul><li>Clinical severity varies by genotype and modifiers.</li><li>Smear may show sickle forms, target cells and polychromasia.</li><li>Newborn screening and confirmatory fraction analysis are important.</li><li>Trait and disease patterns must not be conflated.</li></ul></div>
+<div class="hb-card"><h3 id="hbm-topic-thalassemia">Thalassemia</h3><p>Reduced synthesis of alpha or beta globin chains creates chain imbalance. The phenotype ranges from carrier states to severe transfusion-dependent disease.</p><ul><li>Microcytosis and hypochromia may be prominent.</li><li>RBC count can be relatively preserved or increased in a trait state.</li><li>Target cells and anisopoikilocytosis may appear.</li><li>Iron deficiency must be assessed separately; do not assume all microcytosis is iron deficiency.</li></ul></div>
+<div class="hb-card"><h3 id="hbm-topic-variants">Structural variants</h3><p>HbS is a structural beta-globin variant. Under deoxygenating conditions, HbS can polymerize, causing RBC deformation and haemolysis in sickle cell disease.</p><ul><li>Clinical severity varies by genotype and modifiers.</li><li>Smear may show sickle forms, target cells and polychromasia.</li><li>Newborn screening and confirmatory fraction analysis are important.</li><li>Trait and disease patterns must not be conflated.</li></ul></div>
 </div>
-<h3>3 · Peripheral smear: schematic recognition atlas</h3>
+<h3 id="hbm-topic-morphology">3 · Peripheral smear: schematic recognition atlas</h3>
 <div class="hb-grid">
 <div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic target cells"><g fill="#bd7185" stroke="#f2c1ca" stroke-width="2"><circle cx="65" cy="60" r="31"/><circle cx="130" cy="60" r="31"/><circle cx="195" cy="60" r="31"/></g><g fill="#633d60"><circle cx="65" cy="60" r="9"/><circle cx="130" cy="60" r="9"/><circle cx="195" cy="60" r="9"/></g><g fill="#e8a8b6"><circle cx="65" cy="60" r="18"/><circle cx="130" cy="60" r="18"/><circle cx="195" cy="60" r="18"/></g></svg><b>Target cells</b><p>May be seen in thalassemia and other conditions; not specific alone.</p></div>
 <div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic microcytic hypochromic red cells"><g fill="#a95f76" stroke="#efb9c4" stroke-width="2"><circle cx="65" cy="60" r="23"/><circle cx="130" cy="60" r="23"/><circle cx="195" cy="60" r="23"/></g><g fill="#0b1d30"><circle cx="65" cy="60" r="14"/><circle cx="130" cy="60" r="14"/><circle cx="195" cy="60" r="14"/></g></svg><b>Microcytic hypochromic cells</b><p>Consider thalassemia and iron deficiency; correlate indices and iron studies.</p></div>
 <div class="hb-card"><svg viewBox="0 0 260 125" role="img" aria-label="Schematic sickle-shaped red cells"><g fill="#b9687e" stroke="#efbdc6" stroke-width="3"><path d="M24 73 Q55 5 110 44 Q72 116 24 73Z"/><path d="M137 76 Q171 6 226 48 Q185 119 137 76Z"/></g></svg><b>Sickle forms</b><p>Can support a sickling process in the right context; absence on one film does not exclude disease.</p></div>
 </div>
 <p><b>Important:</b> These are original schematic teaching drawings, not patient photomicrographs. Morphology is supportive evidence, not a stand-alone genotype test.</p>
-<h3>4 · Hemoglobin fraction analysis: method and interpretation</h3>
+<h3 id="hbm-topic-fractions">4 · Hemoglobin fraction analysis: method and interpretation</h3>
 <div class="hb-card"><p><b>HPLC</b> separates hemoglobin fractions by chromatographic retention behaviour. <b>Capillary electrophoresis</b> separates fractions according to their migration characteristics. The laboratory reports fractions and flags that require method-aware interpretation.</p>
 <table class="hb-table"><thead><tr><th>Pattern (illustrative)</th><th>Possible interpretation</th><th>Key caution</th></tr></thead><tbody>
 <tr><td>HbA predominant, HbA₂ in expected adult range</td><td>Common adult pattern</td><td>Does not exclude every alpha-thalassemia carrier state.</td></tr>
@@ -2570,14 +2576,14 @@ render();
 <tr><td>HbF substantially increased</td><td>May occur in infancy or selected inherited/acquired conditions</td><td>Age is essential; do not apply adult intervals to infants.</td></tr>
 </tbody></table>
 <p><b>Pre-analytical alert:</b> Recent red-cell transfusion can introduce donor hemoglobin and alter fraction percentages. Record transfusion timing and follow the laboratory's validated interpretive pathway.</p></div>
-<h3>5 · Practical interpretation workflow</h3>
+<h3 id="hbm-topic-workflow">5 · Practical interpretation workflow</h3>
 <div class="hb-grid">
 <div class="hb-card"><b>Step 1 · CBC</b><p>Review Hb, RBC count, MCV, MCH, RDW and reticulocyte response.</p></div>
 <div class="hb-card"><b>Step 2 · Smear</b><p>Assess microcytosis, hypochromia, target cells, sickle forms and polychromasia.</p></div>
 <div class="hb-card"><b>Step 3 · Iron status</b><p>Use ferritin and other iron studies as clinically appropriate; inflammation can affect ferritin.</p></div>
 <div class="hb-card"><b>Step 4 · Fraction analysis</b><p>Interpret HPLC/electrophoresis with age, method, transfusion and family history.</p></div>
 </div>
-<h3>6 · Knowledge check: case-based quiz</h3>
+<h3 id="hbm-topic-quiz">6 · Knowledge check: case-based quiz</h3>
 <div class="hb-card hb-quiz" id="hb-quiz">
 <div class="hb-tag" id="hb-qcount">CASE 1 / 5</div><h3 id="hb-question">Loading case…</h3><div id="hb-options"></div><div class="hb-feedback" id="hb-feedback" aria-live="polite">Select the best answer to see the reasoning.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="hb-next" style="width:auto;padding:10px 16px">Next case →</button><button type="button" id="hb-restart" style="width:auto;padding:10px 16px">Restart</button></div>
 </div>
