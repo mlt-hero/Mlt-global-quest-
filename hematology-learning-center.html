@@ -1789,4 +1789,94 @@ const qs=[
 </script>
 </section>
 
+
+<section id="hematology-analyzer-practical-simulator" class="hq-cbc-atlas" aria-labelledby="haps-title" style="margin:34px 0;padding:clamp(16px,3vw,28px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0b1b2c,#10263b);color:#e8f3fc">
+<style>
+#hematology-analyzer-practical-simulator{--haps-cyan:#55d9e8;--haps-gold:#ffcf70;--haps-muted:#a9bfd3}
+#hematology-analyzer-practical-simulator .haps-kicker{color:var(--haps-cyan);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#hematology-analyzer-practical-simulator .haps-lead{color:#c3d5e5;max-width:900px;line-height:1.65}
+#hematology-analyzer-practical-simulator .haps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+#hematology-analyzer-practical-simulator .haps-card{background:#0b1a2a;border:1px solid #35536d;border-radius:15px;padding:16px;min-width:0}
+#hematology-analyzer-practical-simulator .haps-card h3{margin-top:0;color:#f3f8ff}
+#hematology-analyzer-practical-simulator .haps-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#hematology-analyzer-practical-simulator button{font:inherit;cursor:pointer}
+#hematology-analyzer-practical-simulator .haps-tabs button,#hematology-analyzer-practical-simulator .haps-choice{border:1px solid #42627e;background:#142d45;color:#e8f3fc;border-radius:10px;padding:10px 13px}
+#hematology-analyzer-practical-simulator button[aria-pressed=true]{background:#17465b;border-color:var(--haps-cyan);box-shadow:inset 0 0 0 1px var(--haps-cyan)}
+#hematology-analyzer-practical-simulator .haps-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#hematology-analyzer-practical-simulator .haps-table td,#hematology-analyzer-practical-simulator .haps-table th{padding:8px 6px;border-bottom:1px solid #29445d;text-align:left}
+#hematology-analyzer-practical-simulator .haps-table th{color:var(--haps-cyan)}
+#hematology-analyzer-practical-simulator .haps-muted{color:var(--haps-muted);font-size:.9rem}
+#hematology-analyzer-practical-simulator .haps-step{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:11px;background:#10243a;border-radius:11px}
+#hematology-analyzer-practical-simulator .haps-step b{color:var(--haps-gold);min-width:25px}
+#hematology-analyzer-practical-simulator .haps-feedback{padding:13px;border-radius:12px;background:#102d40;border:1px solid #3c6a7b;margin-top:12px;min-height:52px}
+#hematology-analyzer-practical-simulator .haps-choice{display:block;width:100%;text-align:left;margin:8px 0}
+#hematology-analyzer-practical-simulator .haps-choice:focus-visible,#hematology-analyzer-practical-simulator .haps-tabs button:focus-visible{outline:3px solid var(--haps-gold);outline-offset:3px}
+#hematology-analyzer-practical-simulator svg{width:100%;height:auto;display:block}
+@media(max-width:680px){#hematology-analyzer-practical-simulator .haps-grid{grid-template-columns:1fr}}
+</style>
+<div class="haps-kicker">Hematology · Practical Lab Simulator 02</div>
+<h2 id="haps-title">Analyzer Flags → CBC Indices → Smear Correlation</h2>
+<p class="haps-lead">अब केवल analyzer का principle नहीं—एक simulated bench पर report को क्रम से पढ़ना सीखो। Case बदलो, CBC pattern देखो, flag का अर्थ समझो और अगला सुरक्षित laboratory review step चुनो। सभी values काल्पनिक teaching examples हैं; ये diagnosis या किसी वास्तविक patient की report नहीं हैं।</p>
+<div class="haps-grid">
+<div class="haps-card">
+<h3>RBC indices का relationship</h3>
+<svg viewBox="0 0 520 260" role="img" aria-label="Diagram connecting RBC count, hemoglobin and hematocrit to MCV, MCH and MCHC indices">
+<rect x="8" y="8" width="504" height="244" rx="15" fill="#0b1a2a" stroke="#35536d"/>
+<g font-size="14" fill="#e8f3fc" text-anchor="middle">
+<rect x="20" y="28" width="140" height="52" rx="9" fill="#173c55" stroke="#55d9e8"/><text x="90" y="49">Hematocrit</text><text x="90" y="67" fill="#a9bfd3">PCV / Hct</text>
+<rect x="190" y="28" width="140" height="52" rx="9" fill="#173c55" stroke="#ffcf70"/><text x="260" y="49">RBC count</text><text x="260" y="67" fill="#a9bfd3">cells / µL</text>
+<rect x="360" y="28" width="140" height="52" rx="9" fill="#173c55" stroke="#ef8e83"/><text x="430" y="49">Hemoglobin</text><text x="430" y="67" fill="#a9bfd3">Hb</text>
+<path d="M90 80 V120 H260 V144 M260 80 V144 M430 80 V120 H260" stroke="#55d9e8" stroke-width="2.5" fill="none"/>
+<rect x="175" y="144" width="170" height="42" rx="9" fill="#17465b" stroke="#55d9e8"/><text x="260" y="170">Calculated indices</text>
+<path d="M260 186 V204 M95 204 H425 M95 204 V218 M260 204 V218 M425 204 V218" stroke="#ffcf70" stroke-width="2" fill="none"/>
+<g fill="#e8f3fc"><text x="95" y="239">MCV</text><text x="260" y="239">MCH</text><text x="425" y="239">MCHC</text></g>
+</g></svg>
+<p class="haps-muted">Concept map only. MCV ≈ Hct × 10 / RBC; MCH ≈ Hb × 10 / RBC; MCHC ≈ Hb × 100 / Hct (units and analyzer conventions matter).</p>
+</div>
+<div class="haps-card">
+<h3>Flag review pathway</h3>
+<div class="haps-step"><b>1</b><span><strong>Check specimen</strong><br><span class="haps-muted">Patient/sample identity, tube, mixing, clot, hemolysis and age of specimen.</span></span></div>
+<div class="haps-step"><b>2</b><span><strong>Check analyzer status</strong><br><span class="haps-muted">QC acceptance, calibration/service alerts and reagent status.</span></span></div>
+<div class="haps-step"><b>3</b><span><strong>Check plausibility</strong><br><span class="haps-muted">Indices, delta check, histogram/scattergram and related parameters.</span></span></div>
+<div class="haps-step"><b>4</b><span><strong>Correlate / escalate</strong><br><span class="haps-muted">Smear review, repeat or alternate method only as validated SOP directs.</span></span></div>
+</div>
+</div>
+<div class="haps-card">
+<h3>Choose a simulated case</h3>
+<div class="haps-tabs" role="group" aria-label="Choose simulated CBC case">
+<button type="button" data-case="0" aria-pressed="true">Case A · Microcytic pattern</button>
+<button type="button" data-case="1" aria-pressed="false">Case B · Macrocytic pattern</button>
+<button type="button" data-case="2" aria-pressed="false">Case C · Platelet flag</button>
+</div>
+<div id="haps-case-content" aria-live="polite">
+<div class="haps-grid">
+<div class="haps-card"><h3 id="haps-case-title">Case A · Microcytic pattern</h3><p id="haps-case-context" class="haps-muted">Routine CBC teaching case. Review indices before naming a cause.</p>
+<table class="haps-table"><tbody id="haps-values"></tbody></table></div>
+<div class="haps-card"><h3>Interpretation desk</h3><p id="haps-pattern"></p><p id="haps-next" class="haps-muted"></p></div>
+</div>
+</div>
+</div>
+<div class="haps-card" style="margin-top:14px">
+<h3>Decision check · अगला best review step क्या होगा?</h3>
+<p id="haps-question">Case A: microcytosis के pattern को देखकर सबसे उपयुक्त अगला laboratory correlation क्या है?</p>
+<div id="haps-options"></div>
+<div id="haps-feedback" class="haps-feedback" aria-live="polite">एक विकल्प चुनो—फिर reasoning देखो।</div>
+</div>
+<p class="haps-muted" style="margin-top:14px">Important: Analyzer flags are screening signals, not diagnoses. Reference intervals, flag rules, smear criteria and result-release procedures must follow the laboratory's validated SOP and qualified supervision.</p>
+<script>
+(()=>{const root=document.getElementById('hematology-analyzer-practical-simulator');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const cases=[
+{title:'Case A · Microcytic pattern',context:'Simulated adult CBC pattern; use indices as a starting point, not a final diagnosis.',rows:[['Hb','9.4 g/dL'],['RBC','4.1 ×10¹²/L'],['Hct','30%'],['MCV','73 fL'],['MCH','22.9 pg'],['MCHC','31.3 g/dL'],['RDW-CV','17.8%'],['Analyzer note','Microcytosis flag']],pattern:'Low MCV with low Hb indicates a microcytic anaemia pattern. Increased RDW suggests size variation, but does not establish iron deficiency by itself.',next:'Correlate with smear morphology and iron studies (ferritin interpreted with inflammation context, transferrin saturation and other tests per protocol). Consider clinical context and differential causes.',question:'Microcytosis के pattern को देखकर सबसे उपयुक्त अगला laboratory correlation क्या है?',options:['Only repeat Hb and release immediately','Peripheral smear review plus appropriate iron-status testing','Declare iron deficiency from MCV alone'],answer:1,why:'Correct: indices classify the pattern; smear and iron-status testing help evaluate the cause. MCV alone cannot diagnose iron deficiency.'},
+{title:'Case B · Macrocytic pattern',context:'Simulated CBC with increased cell volume; first validate and then correlate.',rows:[['Hb','10.2 g/dL'],['RBC','3.2 ×10¹²/L'],['Hct','31%'],['MCV','104 fL'],['MCH','31.9 pg'],['MCHC','32.9 g/dL'],['RDW-CV','16.2%'],['Analyzer note','Macrocytosis flag']],pattern:'Raised MCV indicates macrocytosis. Causes include megaloblastic and non-megaloblastic processes; the index does not distinguish them.',next:'Review smear for macro-ovalocytes and hypersegmented neutrophils where relevant; correlate B12/folate, reticulocyte response, liver/thyroid context and medication history through the clinical team.',question:'Macrocytosis flag के बाद सबसे useful morphology correlation कौन-सा है?',options:['Look for macro-ovalocytes and hypersegmented neutrophils on smear','Assume every macrocytosis is B12 deficiency','Ignore the flag if Hb is only mildly reduced'],answer:0,why:'Correct: morphology can support a megaloblastic pattern, but B12/folate and other causes still require appropriate correlation.'},
+{title:'Case C · Platelet flag',context:'Simulated low platelet count with an analyzer platelet-clump flag.',rows:[['Platelets','78 ×10⁹/L'],['MPV','Not reported / flagged'],['WBC','Within simulated interval'],['Hb','Within simulated interval'],['Analyzer note','Platelet clump flag']],pattern:'A platelet-clump flag raises concern that aggregation may affect the automated count. A low reported count must be verified before interpretation.',next:'Inspect the specimen and peripheral smear for clumps; follow validated laboratory SOP for repeat/alternative anticoagulant collection and count verification. Check for collection-related issues.',question:'Low platelet count के साथ platelet-clump flag आए तो पहला review क्या है?',options:['Report severe thrombocytopenia without review','Review smear for clumps and follow validated verification SOP','Manually add a fixed number to the count'],answer:1,why:'Correct: clumping can cause a falsely low automated platelet count. Verify using smear and the laboratory's validated procedure; never apply an arbitrary correction.'}
+];
+let active=0;const byId=id=>root.querySelector('#'+id);
+function render(){const c=cases[active];root.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.case)===active)));byId('haps-case-title').textContent=c.title;byId('haps-case-context').textContent=c.context;byId('haps-values').innerHTML=c.rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('');byId('haps-pattern').textContent=c.pattern;byId('haps-next').textContent=c.next;byId('haps-question').textContent=c.question;byId('haps-options').innerHTML=c.options.map((o,i)=>'<button type="button" class="haps-choice" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('');byId('haps-feedback').textContent='एक विकल्प चुनो—फिर reasoning देखो।'}
+root.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.case);render()}));
+byId('haps-options').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const c=cases[active],chosen=Number(b.dataset.answer);byId('haps-feedback').textContent=(chosen===c.answer?'✓ सही reasoning. ':'अभी सही नहीं। ') + c.why;root.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;x.style.opacity='.78';});});
+render();
+})();
+</script>
+</section>
+
 </body></html>
