@@ -25,10 +25,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install Android SDK packages
+      - name: Install Android SDK packages and SVG renderer
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0"
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+      - name: Generate app icon and launch branding assets
+        run: |
+          mkdir -p android-demo/app/src/main/res/drawable-nodpi
+          mkdir -p android-demo/app/src/main/res/mipmap-mdpi
+          mkdir -p android-demo/app/src/main/res/mipmap-hdpi
+          mkdir -p android-demo/app/src/main/res/mipmap-xhdpi
+          mkdir -p android-demo/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android-demo/app/src/main/res/mipmap-xxxhdpi
+          rsvg-convert -w 512 -h 512 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/drawable-nodpi/app_logo.png
+          rsvg-convert -w 48 -h 48 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          rsvg-convert -w 72 -h 72 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          rsvg-convert -w 96 -h 96 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          rsvg-convert -w 144 -h 144 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          rsvg-convert -w 192 -h 192 android-demo/branding/mlt-global-quest-logo.svg -o android-demo/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
