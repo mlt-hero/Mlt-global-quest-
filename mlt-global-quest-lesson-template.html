@@ -33,7 +33,7 @@
 <nav class="nav" id="nav">
 <a href="#overview">01 · Overview</a><a href="#objectives">02 · Objectives</a><a href="#foundation">03 · Foundations</a><a href="#morphology">04 · Morphology</a><a href="#interpretation">05 · Interpretation</a><a href="#quality">06 · Quality & limitations</a><a href="#exam">07 · Exam practice</a><a href="#revision">08 · Revision</a>
 </nav>
-<div class="side-actions"><button class="btn" id="markAll">Mark lesson complete</button><button class="btn" id="reset">Reset progress</button><button class="btn" id="print">Print / Save PDF</button></div>
+<div class="side-actions"><button class="btn" id="markAll">Mark lesson complete</button><button class="btn" id="reset">Reset progress</button></div>
 </aside>
 <main class="main">
 <section class="section" id="overview" data-section="0"><div class="eyebrow">01 · OVERVIEW</div><h2>What is RBC morphology?</h2>
@@ -135,7 +135,7 @@ sections.forEach((s,i)=>{const a=document.querySelector('.nav a[href="#'+s.id+'"
 
 document.getElementById('markAll').addEventListener('click',()=>{state.done=sections.map((_,i)=>i);save();paint();});
 document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset this lesson progress and checklist state on this device?')){state.done=[];document.querySelectorAll('.objective input').forEach(c=>c.checked=false);save();paint();}});
-document.getElementById('print').addEventListener('click',()=>window.print());
+
 const notes=document.getElementById('notes');notes.value=state.notes||'';
 document.getElementById('saveNotes').addEventListener('click',()=>{state.notes=notes.value;save();document.getElementById('noteStatus').textContent='Saved on this device.';});
 const qs=[
