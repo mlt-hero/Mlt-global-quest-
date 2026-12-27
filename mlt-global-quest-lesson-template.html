@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Reusable professional MLT lesson template with structured learning, revision, glossary, assessment and local progress tracking.">
+<title>MLT Global Quest — Professional Lesson Template</title>
+<style>
+:root{--bg:#07111f;--panel:#10243a;--panel2:#142d46;--line:#294763;--text:#eef6ff;--muted:#a9bfd3;--cyan:#65e2eb;--violet:#aaa1ff;--green:#8de0b4;--amber:#ffd28a;--red:#ff9d9d;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 12% 0,#173c57,transparent 36%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,Arial}.shell{max-width:1320px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#071522;font-weight:950}.brand b{display:block;letter-spacing:.5px}.brand small,.muted{color:var(--muted)}a{color:var(--cyan);text-decoration:none}.toplinks{display:flex;gap:8px;flex-wrap:wrap}.toplinks a,.btn{border:1px solid var(--line);background:#10263b;color:var(--text);border-radius:10px;padding:9px 12px;font-weight:750;font-size:12px}.hero{padding:clamp(22px,4vw,38px);border:1px solid #3a5b78;border-radius:24px;background:linear-gradient(120deg,#173b56,#202847);box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--cyan)}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:9px 0}h2{font-size:24px;line-height:1.25;margin:0 0 14px}h3{font-size:17px;margin:20px 0 8px}.hero p{color:#c8d9e8;max-width:850px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.chip{border:1px solid #46627d;border-radius:30px;padding:5px 9px;color:#d9eaf7;font-size:10px}.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}.side,.main{background:#0c1d2e;border:1px solid var(--line);border-radius:18px;padding:16px}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.side h3{margin:0 0 9px}.progress-track{height:8px;border-radius:20px;background:#263d54;overflow:hidden;margin:8px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.nav{display:grid;gap:4px;margin-top:15px}.nav a{padding:8px 10px;border-radius:9px;color:#c6d9e9;font-size:12px}.nav a:hover,.nav a.active{background:#1a3851;color:white}.side-actions{display:grid;gap:7px;margin-top:14px}.side-actions button{width:100%;text-align:left}.btn{cursor:pointer}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#071522}.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.section{padding:21px 0;border-bottom:1px solid #263e55}.section:first-child{padding-top:0}.section:last-child{border-bottom:0}.section p,.section li{color:#d0deeb}.callout{border:1px solid #3b607c;border-left:4px solid var(--cyan);background:#122b41;padding:13px 15px;border-radius:12px;margin:13px 0}.callout.warn{border-left-color:var(--amber)}.callout.good{border-left-color:var(--green)}.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.objective{display:flex;gap:9px;background:#11283e;border:1px solid var(--line);border-radius:11px;padding:10px;color:#dce9f4;font-size:13px}.objective input{accent-color:var(--cyan);margin-top:4px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid #29435d;vertical-align:top}th{background:#18334c;color:#e9f6ff}td{color:#cbdbea}tr:last-child td{border-bottom:0}.term{color:var(--cyan);font-weight:800}.formula{font-size:19px;text-align:center;padding:18px;border-radius:12px;background:#081827;border:1px solid var(--line);letter-spacing:.4px}.quiz{background:#11283e;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.quiz-options{display:grid;gap:8px;margin:12px 0}.quiz-option{display:flex;gap:9px;align-items:flex-start;border:1px solid #34516d;border-radius:10px;padding:10px;color:#dce9f4;cursor:pointer}.quiz-option input{accent-color:var(--cyan);margin-top:5px}.feedback{min-height:22px;font-size:13px;margin-top:8px}.feedback.good{color:var(--green)}.feedback.bad{color:var(--amber)}.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.glossary div{padding:10px;background:#11283e;border:1px solid var(--line);border-radius:10px;font-size:13px;color:#cfdeeb}.glossary b{color:var(--cyan)}details{border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0;background:#10263a}summary{cursor:pointer;font-weight:750;color:#e8f3fc}details p{margin-bottom:0}.notes{width:100%;min-height:115px;background:#081827;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.footer{color:#849bb1;text-align:center;font-size:11px;padding:24px 0}.mobile-progress{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-actions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:11px}.top{align-items:flex-start}.toplinks{max-width:130px}.toplinks a{font-size:10px;padding:7px}.hero{padding:20px}.side,.main{padding:13px}.objectives,.glossary{grid-template-columns:1fr}.nav{grid-template-columns:1fr 1fr}h2{font-size:21px}.section{padding:17px 0}}
+@media print{body{background:#fff;color:#111}.side,.toplinks,.side-actions,.btn{display:none!important}.layout{display:block}.hero,.main{background:#fff;color:#111;box-shadow:none;border:1px solid #aaa}.section p,.section li,.muted{color:#222}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<div class="brand"><div class="logo">MLT</div><div><b>MLT GLOBAL QUEST</b><small>Professional Learning System</small></div></div>
+<div class="toplinks"><a href="mlt-global-quest-home-dashboard.html">← Dashboard</a><a href="mlt-global-quest-complete-subject-hub.html">Subject Hub</a></div>
+</header>
+<section class="hero">
+<div class="eyebrow">REUSABLE LESSON ARCHITECTURE · DEMONSTRATION MODULE</div>
+<h1>Red Blood Cell Morphology</h1>
+<p>A model lesson showing how every future MLT chapter can combine learning objectives, foundational science, morphology, interpretation, quality considerations, exam practice and revision in one consistent learning experience.</p>
+<div class="chips"><span class="chip">Hematology</span><span class="chip">BMLT → MMLT</span><span class="chip">Foundation to Advanced</span><span class="chip">Illustrative lesson template</span></div>
+</section>
+<div class="layout">
+<aside class="side">
+<h3>Chapter navigator</h3>
+<div class="progress-meta"><span>Lesson progress</span><b id="percent">0%</b></div><div class="progress-track"><div class="progress-fill" id="bar"></div></div><div class="progress-meta"><span id="doneCount">0 of 8 sections</span><span>Saved on device</span></div>
+<nav class="nav" id="nav">
+<a href="#overview">01 · Overview</a><a href="#objectives">02 · Objectives</a><a href="#foundation">03 · Foundations</a><a href="#morphology">04 · Morphology</a><a href="#interpretation">05 · Interpretation</a><a href="#quality">06 · Quality & limitations</a><a href="#exam">07 · Exam practice</a><a href="#revision">08 · Revision</a>
+</nav>
+<div class="side-actions"><button class="btn" id="markAll">Mark lesson complete</button><button class="btn" id="reset">Reset progress</button><button class="btn" id="print">Print / Save PDF</button></div>
+</aside>
+<main class="main">
+<section class="section" id="overview" data-section="0"><div class="eyebrow">01 · OVERVIEW</div><h2>What is RBC morphology?</h2>
+<p>Red blood cell (RBC) morphology is the systematic assessment of erythrocyte size, shape, colour, inclusions and arrangement on a properly prepared and stained peripheral blood film. It contributes to interpretation of hematological findings but must be correlated with the complete blood count (CBC), clinical context and laboratory quality checks.</p>
+<div class="callout good"><b>Core principle:</b> Describe what is observed first. Interpret the pattern only after considering specimen quality, analyzer data and the clinical question.</div>
+<p><b>Where this topic fits:</b> Hematology → Erythrocytes → Peripheral blood film → Morphological assessment.</p>
+</section>
+<section class="section" id="objectives" data-section="1"><div class="eyebrow">02 · LEARNING OBJECTIVES</div><h2>What you should be able to do</h2>
+<div class="objectives">
+<label class="objective"><input type="checkbox"> Explain the purpose and limitations of RBC morphology.</label>
+<label class="objective"><input type="checkbox"> Distinguish size, shape, colour and inclusion findings.</label>
+<label class="objective"><input type="checkbox"> Recognize common descriptive terms.</label>
+<label class="objective"><input type="checkbox"> Correlate film findings with CBC indices carefully.</label>
+<label class="objective"><input type="checkbox"> Identify pre-analytical and smear-quality limitations.</label>
+<label class="objective"><input type="checkbox"> Answer foundational exam questions with reasoning.</label>
+</div>
+</section>
+<section class="section" id="foundation" data-section="2"><div class="eyebrow">03 · FOUNDATION</div><h2>Start with normal erythrocytes</h2>
+<p>In a well-prepared peripheral blood film, normal mature erythrocytes are generally anucleate, approximately 7–8 μm in diameter, with a fairly uniform disc-like appearance and central pallor occupying roughly one-third of the cell diameter. Actual appearance varies with smear area, staining, preparation and microscopy conditions.</p>
+<h3>Connect morphology with CBC indices</h3>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>What it represents</th><th>Useful correlation</th></tr></thead><tbody>
+<tr><td><b>MCV</b></td><td>Average red cell volume</td><td>Supports microcytic, normocytic or macrocytic classification.</td></tr>
+<tr><td><b>MCH</b></td><td>Average hemoglobin amount per RBC</td><td>Relates to average hemoglobin content, not directly to colour of every cell.</td></tr>
+<tr><td><b>MCHC</b></td><td>Average hemoglobin concentration in packed RBC volume</td><td>May support assessment of hypochromia or unusual analyzer patterns.</td></tr>
+<tr><td><b>RDW</b></td><td>Variation in RBC volume</td><td>Reflects anisocytosis statistically; film review adds visual context.</td></tr>
+</tbody></table></div>
+<div class="callout warn">CBC indices are averages. A normal average does not guarantee that every red cell is morphologically normal, and a smear finding should not be interpreted in isolation.</div>
+</section>
+<section class="section" id="morphology" data-section="3"><div class="eyebrow">04 · MORPHOLOGY</div><h2>Describe cells using a consistent framework</h2>
+<h3>A. Size variation — anisocytosis</h3><p><span class="term">Anisocytosis</span> means variation in RBC size. Microcytes are smaller than expected; macrocytes are larger. The film description should be correlated with MCV and RDW, not substituted for them.</p>
+<h3>B. Shape variation — poikilocytosis</h3><p><span class="term">Poikilocytosis</span> means variation in RBC shape. A descriptive report should identify the important forms observed rather than using the word alone when specific forms can be named.</p>
+<div class="table-wrap"><table><thead><tr><th>Descriptive term</th><th>Recognition concept</th><th>Interpretive caution</th></tr></thead><tbody>
+<tr><td>Target cell</td><td>Central hemoglobinized area with surrounding pallor and peripheral rim</td><td>Can occur in several clinical settings; not disease-specific.</td></tr>
+<tr><td>Spherocyte</td><td>Round, dense-appearing cell with reduced or absent central pallor</td><td>Correlate with hemolysis data and other findings.</td></tr>
+<tr><td>Schistocyte</td><td>Fragmented RBC form</td><td>Recognition and quantitation require standardized criteria and trained review.</td></tr>
+<tr><td>Elliptocyte</td><td>Elongated oval or pencil-like form</td><td>Significance depends on proportion, context and other findings.</td></tr>
+<tr><td>Teardrop cell</td><td>Cell with a tapered, tear-like outline</td><td>Check film quality and the broader hematological picture.</td></tr>
+<tr><td>Sickle-shaped cell</td><td>Elongated curved form with pointed ends</td><td>Requires clinical and confirmatory laboratory correlation.</td></tr>
+</tbody></table></div>
+<h3>C. Colour and central pallor</h3><p><span class="term">Hypochromia</span> describes increased central pallor associated with reduced hemoglobinization. Polychromasia describes larger, bluish-grey young RBCs on Romanowsky-stained films, often reflecting circulating reticulocytes. Confirm with the reticulocyte count when clinically indicated.</p>
+<h3>D. Inclusions and arrangement</h3><p>Inclusions may include Howell–Jolly bodies, basophilic stippling and other recognized structures. RBC arrangement may show rouleaux or agglutination. Distinguish true findings from stain precipitate, drying artefact or poor film preparation.</p>
+</section>
+<section class="section" id="interpretation" data-section="4"><div class="eyebrow">05 · INTERPRETATION</div><h2>From observation to a defensible conclusion</h2>
+<p>Use a disciplined sequence: verify specimen and film quality → review CBC flags and indices → assess the appropriate monolayer → describe dominant morphology → correlate with reticulocytes and other relevant tests → communicate significant findings according to laboratory policy.</p>
+<div class="formula">Observation + CBC context + clinical context + quality review</div>
+<h3>Example of integrated reasoning</h3><p>A microcytic, hypochromic pattern may be seen in iron deficiency and thalassemia syndromes among other causes. RBC count, RDW, iron studies, clinical history and appropriate confirmatory testing help distinguish possibilities. Morphology alone does not establish the diagnosis.</p>
+<div class="callout"><b>Professional reporting habit:</b> Separate descriptive findings from interpretive comments. Avoid making a definitive diagnosis from one film feature.</div>
+</section>
+<section class="section" id="quality" data-section="5"><div class="eyebrow">06 · QUALITY & LIMITATIONS</div><h2>When morphology can mislead</h2>
+<ul><li>Old or improperly stored specimens may show cellular artefacts.</li><li>Thick, thin or poorly distributed films can distort apparent cell size and shape.</li><li>Staining variation, precipitate and drying artefacts can mimic inclusions.</li><li>Excessive feather-edge review can overrepresent unusually large cells or aggregates.</li><li>Automated flags guide review but do not replace a validated smear-review policy.</li></ul>
+<div class="callout warn"><b>Safety and scope:</b> This is educational content. Specimen handling, smear preparation, staining, microscopy, reporting and critical-result escalation must follow the current institutional SOP, validated method, training and authorized supervision.</div>
+<h3>Quality checklist</h3><div class="objectives">
+<label class="objective"><input type="checkbox"> Correct patient and specimen identification verified.</label>
+<label class="objective"><input type="checkbox"> Film and staining quality acceptable for review.</label>
+<label class="objective"><input type="checkbox"> Appropriate film area selected.</label>
+<label class="objective"><input type="checkbox"> Findings correlated with analyzer data and flags.</label>
+<label class="objective"><input type="checkbox"> Significant findings documented and escalated per policy.</label>
+</div>
+</section>
+<section class="section" id="exam" data-section="6"><div class="eyebrow">07 · EXAM PRACTICE</div><h2>Check your understanding</h2>
+<div class="quiz" id="quiz">
+<b id="question">1. Which CBC parameter represents average red cell volume?</b>
+<div class="quiz-options" id="options"></div>
+<button class="btn primary" id="check">Check answer</button>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="progress-meta"><span id="qCount">Question 1 of 5</span><span id="qScore">Score: 0</span></div>
+</div>
+</section>
+<section class="section" id="revision" data-section="7"><div class="eyebrow">08 · REVISION</div><h2>Glossary and active recall</h2>
+<div class="glossary">
+<div><b>Anisocytosis</b><br>Variation in RBC size.</div><div><b>Poikilocytosis</b><br>Variation in RBC shape.</div>
+<div><b>Hypochromia</b><br>Reduced hemoglobinization with increased central pallor.</div><div><b>Polychromasia</b><br>Bluish-grey young RBC appearance on a suitable stain.</div>
+<div><b>Microcyte</b><br>Smaller-than-expected RBC.</div><div><b>Macrocyte</b><br>Larger-than-expected RBC.</div>
+</div>
+<h3>Write your own revision notes</h3><p class="muted">Notes are saved only in this browser on this device. Do not enter patient-identifiable information.</p>
+<textarea class="notes" id="notes" placeholder="Write key points, doubts, and concepts to revise..."></textarea>
+<div class="side-actions"><button class="btn" id="saveNotes">Save notes</button><span class="muted" id="noteStatus" aria-live="polite"></span></div>
+<h3>Further study prompts</h3>
+<details><summary>What is the difference between anisocytosis and poikilocytosis?</summary><p>Anisocytosis describes variation in size; poikilocytosis describes variation in shape.</p></details>
+<details><summary>Why should morphology be correlated with CBC indices?</summary><p>Indices provide quantitative averages and variation measures; the film provides visual cellular detail. Neither should be interpreted alone.</p></details>
+<details><summary>Why is a film-quality check essential?</summary><p>Preparation, staining and specimen artefacts can create or hide apparent morphological findings and lead to incorrect interpretation.</p></details>
+<div class="callout good"><b>Lesson completion standard:</b> Explain the core terms without notes, correlate a morphology pattern with CBC data, describe limitations, and justify why confirmation may be needed.</div>
+</section>
+</main>
+</div>
+<footer class="footer">MLT GLOBAL QUEST · REUSABLE PROFESSIONAL LESSON TEMPLATE · Educational use only</footer>
+</div>
+<script>
+(function(){
+const KEY='mltLessonTemplateV1';
+const sections=[...document.querySelectorAll('[data-section]')];
+const bar=document.getElementById('bar'),percent=document.getElementById('percent'),doneCount=document.getElementById('doneCount');
+let state={done:[],notes:''};
+try{state=Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function paint(){const n=state.done.length,p=Math.round(n/sections.length*100);bar.style.width=p+'%';percent.textContent=p+'%';doneCount.textContent=n+' of '+sections.length+' sections';document.querySelectorAll('.nav a').forEach((a,i)=>a.classList.toggle('active',i===Number(location.hash.replace('#','')&&sections.findIndex(s=>s.id===location.hash.slice(1))));}
+function mark(i,v){state.done=state.done.filter(x=>x!==i);if(v)state.done.push(i);state.done.sort((a,b)=>a-b);save();paint();}
+sections.forEach((s,i)=>{const a=document.querySelector('.nav a[href="#'+s.id+'"]');if(a){a.addEventListener('click',()=>{mark(i,true);});}});
+document.querySelectorAll('.objective input').forEach((c,i)=>{c.addEventListener('change',()=>{const sectionIndex=Math.floor(i/6);if(c.checked)mark(sectionIndex,true);});});
+document.getElementById('markAll').addEventListener('click',()=>{state.done=sections.map((_,i)=>i);save();paint();});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset this lesson progress and checklist state on this device?')){state.done=[];document.querySelectorAll('.objective input').forEach(c=>c.checked=false);save();paint();}});
+document.getElementById('print').addEventListener('click',()=>window.print());
+const notes=document.getElementById('notes');notes.value=state.notes||'';
+document.getElementById('saveNotes').addEventListener('click',()=>{state.notes=notes.value;save();document.getElementById('noteStatus').textContent='Saved on this device.';});
+const qs=[
+{q:'Which CBC parameter represents average red cell volume?',o:['MCV','MCHC','RDW','Platelet count'],a:0,e:'MCV is the mean corpuscular volume: the average volume of red cells.'},
+{q:'Variation in RBC shape is called:',o:['Anisocytosis','Poikilocytosis','Leukocytosis','Reticulocytosis'],a:1,e:'Poikilocytosis describes variation in RBC shape. Anisocytosis describes size variation.'},
+{q:'Which statement about morphology is most appropriate?',o:['One cell shape proves a diagnosis','Morphology replaces CBC','Morphology should be correlated with CBC and clinical context','Film quality is unimportant'],a:2,e:'Morphology is one part of the evidence and must be interpreted with quantitative data, specimen quality and clinical context.'},
+{q:'Increased central pallor is commonly described as:',o:['Hypochromia','Polychromasia','Rouleaux','Agglutination'],a:0,e:'Hypochromia describes reduced hemoglobinization with increased central pallor.'},
+{q:'What should be checked before interpreting a blood film?',o:['Only the patient age','Film and staining quality','Only the analyzer brand','Nothing if a flag is present'],a:1,e:'Film preparation and staining quality can create artefacts or hide real features.'}
+];
+let qi=0,score=0,answered=false;
+const qEl=document.getElementById('question'),opts=document.getElementById('options'),fb=document.getElementById('feedback'),check=document.getElementById('check');
+function render(){const q=qs[qi];qEl.textContent=(qi+1)+'. '+q.q;opts.innerHTML='';q.o.forEach((v,i)=>{const l=document.createElement('label');l.className='quiz-option';const inp=document.createElement('input');inp.type='radio';inp.name='answer';inp.value=i;const span=document.createElement('span');span.textContent=v;l.append(inp,span);opts.append(l);});fb.textContent='';fb.className='feedback';check.textContent='Check answer';answered=false;document.getElementById('qCount').textContent='Question '+(qi+1)+' of '+qs.length;document.getElementById('qScore').textContent='Score: '+score;}
+check.addEventListener('click',()=>{if(answered){qi++;if(qi>=qs.length){qEl.textContent='Assessment complete';opts.innerHTML='';fb.className='feedback good';fb.textContent='Final score: '+score+' / '+qs.length+'. Review the explanations and revisit any weak concepts.';check.textContent='Restart quiz';qi=qs.length;return;}render();return;}const pick=opts.querySelector('input:checked');if(!pick){fb.className='feedback bad';fb.textContent='Choose one answer first.';return;}const q=qs[qi],ok=Number(pick.value)===q.a;if(ok)score++;fb.className='feedback '+(ok?'good':'bad');fb.textContent=(ok?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.e;document.getElementById('qScore').textContent='Score: '+score;check.textContent='Next question';answered=true;});
+const originalRender=render;
+check.addEventListener('dblclick',()=>{if(qi>=qs.length){qi=0;score=0;render();}});
+paint();render();
+})();
+</script>
+</body>
+</html>
