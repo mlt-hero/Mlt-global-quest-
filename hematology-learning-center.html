@@ -112,7 +112,7 @@
 <article class="card" data-title="anemia classification iron deficiency megaloblastic hemolytic aplastic" data-status="available"><div class="card-top"><span class="number">TRACK 03</span><span class="status live">Available lesson</span></div><div class="ico">🧬</div><h3>Anemia: Laboratory Approach</h3><p>Classification, CBC patterns, reticulocyte response, morphology and integrated differential reasoning.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><button type="button" data-done="2">Mark complete</button></div></article>
 <article class="card" data-title="rbc indices mcv mch mchc rdw calculations" data-status="available"><div class="card-top"><span class="number">TRACK 04</span><span class="status live">Available lesson</span></div><div class="ico">📊</div><h3>RBC Indices & Calculations</h3><p>MCV, MCH, MCHC, RDW, derived values, interpretation patterns and common pitfalls.</p><div class="card-bottom"><a href="#hematology-analyzer-practical-simulator">Open CBC indices simulator ↗</a><a href="#hematology-manual-methods-lab">Open ESR & PCV practical lab ↗</a><button type="button" data-done="3">Mark complete</button></div></article>
 <article class="card" data-title="reticulocyte count erythropoiesis maturation production index" data-status="available"><div class="card-top"><span class="number">TRACK 05</span><span class="status live">Available lesson</span></div><div class="ico">🔴</div><h3>Reticulocytes & RBC Production</h3><p>Reticulocyte maturation, absolute count, corrected count, RPI and marrow response.</p><div class="card-bottom"><a href="#reticulocyte-response-advanced-lab">Open reticulocyte calculation lab ↗</a><button type="button" data-done="4">Mark complete</button></div></article>
-<article class="card" data-title="white blood cells wbc differential neutrophil lymphocyte monocyte eosinophil basophil" data-status="available"><div class="card-top"><span class="number">TRACK 06</span><span class="status live">Available lesson</span></div><div class="ico">⚪</div><h3>WBC Differential & Morphology</h3><p>Leukocyte maturation, differential count, reactive changes, abnormal populations and clinical correlation.</p><div class="card-bottom"><a href="hematology-advanced-master.html#wbc">Open WBC masterclass ↗</a><button type="button" data-done="5">Mark complete</button></div></article>
+<article class="card" data-title="white blood cells wbc differential neutrophil lymphocyte monocyte eosinophil basophil" data-status="available"><div class="card-top"><span class="number">TRACK 06</span><span class="status live">Available lesson</span></div><div class="ico">⚪</div><h3>WBC Differential & Morphology</h3><p>Leukocyte maturation, differential count, reactive changes, abnormal populations and clinical correlation.</p><div class="card-bottom"><a href="#wbc-differential-identification-lab">Open WBC morphology & manual differential lab ↗</a><button type="button" data-done="5">Mark complete</button></div></article>
 <article class="card" data-title="platelets thrombopoiesis platelet count thrombocytopenia function" data-status="available"><div class="card-top"><span class="number">TRACK 07</span><span class="status live">Available lesson</span></div><div class="ico">🟣</div><h3>Platelets & Thrombocytopenia</h3><p>Platelet production, count evaluation, morphology, function and common interpretive problems.</p><div class="card-bottom"><a href="hematology-advanced-master.html#platelet">Open platelet masterclass ↗</a><button type="button" data-done="6">Mark complete</button></div></article>
 <article class="card" data-title="hemostasis coagulation pathways pt aptt inr fibrinogen d dimer" data-status="available"><div class="card-top"><span class="number">TRACK 08</span><span class="status live">Available lesson</span></div><div class="ico">🧪</div><h3>Hemostasis & Coagulation</h3><p>Primary and secondary hemostasis, screening tests, pathways, interpretation and limitations.</p><div class="card-bottom"><a href="hematology-advanced-master.html#coag">Open coagulation masterclass ↗</a><button type="button" data-done="7">Mark complete</button></div></article>
 <article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><a href="#hdfn-advanced-masterclass">Open HDFN masterclass ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
@@ -2064,6 +2064,34 @@ r.querySelector('#pb-options').addEventListener('click',e=>{const b=e.target.clo
 </div>
 </div>
 <div class="wi-card">
+
+<h3>5A · Manual differential count & absolute leukocyte calculations</h3>
+<div class="wi-grid">
+ <div class="wi-card">
+  <h3>Relative differential</h3>
+  <p>A differential expresses each leukocyte class as a percentage of the cells classified. The total classified cells form the denominator.</p>
+  <div class="wi-diagram" role="img" aria-label="Differential count formula: cell category count divided by total classified cells times one hundred">
+   <svg viewBox="0 0 560 125"><rect x="12" y="12" width="536" height="101" rx="12" fill="#102940" stroke="#3c647e"/><text x="280" y="48" text-anchor="middle" fill="#9cebf0" font-size="19" font-weight="700">Relative % = category count ÷ total × 100</text><text x="280" y="80" text-anchor="middle" fill="#d4e5f3" font-size="13">Example: 60 neutrophils among 100 classified cells = 60%</text></svg>
+  </div>
+  <p class="wi-muted">The number of cells classified and the review approach must follow the validated laboratory SOP. A differential is subject to sampling and distribution variation.</p>
+ </div>
+ <div class="wi-card">
+  <h3>Absolute neutrophil count (ANC)</h3>
+  <p><b>ANC = total WBC × (neutrophil % + band %) ÷ 100</b></p>
+  <p>Worked educational example: WBC 8.0 × 10⁹/L; neutrophils 60%; bands 4%.</p>
+  <p><b>ANC = 8.0 × 0.64 = 5.12 × 10⁹/L</b></p>
+  <p class="wi-muted">Use the reporting convention and inclusion rules defined by the laboratory. Do not compare values without checking units and age-appropriate reference intervals.</p>
+ </div>
+</div>
+<div class="wi-card">
+ <h3>Interpretation checkpoints</h3>
+ <ul>
+  <li>Relative percentage can change because another leukocyte class changes; review absolute counts as well.</li>
+  <li>Compare the manual differential with the automated differential, analyzer flags and smear morphology.</li>
+  <li>Unusual cells, suspected blasts, marked left shift or discordant results require qualified review and the laboratory escalation pathway.</li>
+  <li>Reference intervals vary with age, population, method and laboratory; avoid treating one range as universal.</li>
+ </ul>
+</div>
 <h3>6 · Interactive identification challenge</h3>
 <div class="wi-tabs" role="group" aria-label="Select WBC morphology case"><button type="button" data-wcase="0" aria-pressed="true">Case 1 · Toxic change</button><button type="button" data-wcase="1" aria-pressed="false">Case 2 · Left shift</button><button type="button" data-wcase="2" aria-pressed="false">Case 3 · Hypersegmentation</button></div>
 <p id="wi-question">Neutrophils show coarse dark cytoplasmic granules with pale blue inclusions. Which description best fits?</p>
