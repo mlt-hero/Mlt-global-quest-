@@ -850,4 +850,93 @@ render();
 })();
 </script>
 
+
+<section class="section" id="abnormal-morphology-atlas">
+<style>
+#abnormal-morphology-atlas .am-shell{background:linear-gradient(145deg,#10283d,#091827);border:1px solid #35546d;border-radius:19px;padding:16px;margin:14px 0}
+#abnormal-morphology-atlas .am-tabs,#abnormal-morphology-atlas .am-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#abnormal-morphology-atlas .am-btn{background:#102b42;border:1px solid #456985;color:#eaf6ff;padding:9px 11px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer}
+#abnormal-morphology-atlas .am-btn[aria-pressed=true]{background:#17536a;border-color:#8beaf0}
+#abnormal-morphology-atlas .am-grid .am-btn{flex:1 1 145px;text-align:left;min-height:54px}
+#abnormal-morphology-atlas .am-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.9fr);gap:12px}
+#abnormal-morphology-atlas .am-visual{min-height:265px;display:grid;place-items:center;border-radius:15px;border:1px solid #36556f;background:radial-gradient(circle,#24435d,#071525 72%);padding:10px}
+#abnormal-morphology-atlas svg{width:100%;max-width:440px;height:auto}
+#abnormal-morphology-atlas .am-copy{background:#0b1c2d;border:1px solid #34536e;border-radius:14px;padding:14px;color:#d6e5f2}
+#abnormal-morphology-atlas .am-copy h3{color:#8de8ef;margin:4px 0 9px}
+#abnormal-morphology-atlas .am-copy p{font-size:12px;line-height:1.55}
+#abnormal-morphology-atlas .am-fact{background:#142d45;border-radius:9px;padding:9px;margin-top:7px;font-size:11px}
+#abnormal-morphology-atlas .am-fact b{color:#ffdda0}
+#abnormal-morphology-atlas .am-note{font-size:11px;color:#c9d9e7;background:#1b2c3e;border-left:3px solid #ffd28a;padding:11px;border-radius:8px;margin-top:12px}
+@media(max-width:700px){#abnormal-morphology-atlas .am-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#abnormal-morphology-atlas *{transition:none!important;animation:none!important}}
+</style>
+<div class="section-head"><div><h2>🧫 Abnormal Morphology & Dysplasia Atlas</h2><p>Recognize red-cell shape changes, granulocyte abnormalities and marrow dysplasia patterns—then connect them to a disciplined smear-review workflow.</p></div><span class="status live">Interactive atlas</span></div>
+<div class="am-shell">
+<div class="mw-kicker">CHOOSE A MORPHOLOGY FAMILY</div>
+<div class="am-tabs"><button class="am-btn" data-am-family="rbc" aria-pressed="true">🔴 RBC abnormalities</button><button class="am-btn" data-am-family="wbc" aria-pressed="false">🟣 WBC / dysplasia</button></div>
+<div class="am-layout"><div><div class="am-grid" id="am-patterns"></div><div class="am-visual"><svg id="am-svg" viewBox="0 0 440 260" role="img" aria-label="Schematic educational blood-cell morphology illustration"></svg></div></div>
+<div class="am-copy"><div class="mw-kicker" id="am-kicker">RBC MORPHOLOGY</div><h3 id="am-title">Target cell</h3><p id="am-description"></p><div id="am-facts"></div></div></div>
+<div class="am-note"><b>Interpretation discipline:</b> Morphology is a pattern, not a stand-alone diagnosis. Confirm smear quality and staining, review the full film systematically, correlate with CBC/histograms and relevant tests, and follow local criteria for escalation. Dysplasia requires context and cannot be established from one isolated cell feature.</div>
+</div>
+<div class="am-shell"><div class="mw-kicker">BENCH-TO-REPORT THINKING</div><h3>Peripheral smear review sequence</h3>
+<div class="am-grid">
+<div class="am-fact"><b>1 · Verify specimen</b><br>Check identity, anticoagulant/sample suitability, clot or delay flags and analyzer context.</div>
+<div class="am-fact"><b>2 · Assess film</b><br>Review staining, thickness, feathered edge and the appropriate monolayer area.</div>
+<div class="am-fact"><b>3 · Scan systematically</b><br>Assess RBC distribution and morphology, WBC differential/morphology, and platelet estimate/clumping.</div>
+<div class="am-fact"><b>4 · Correlate</b><br>Compare with CBC indices, differential, reticulocytes and prior results where available.</div>
+<div class="am-fact"><b>5 · Document</b><br>Use standardized terminology, local reference criteria and authorized review/escalation pathways.</div>
+</div></div>
+</section>
+<script>
+(()=>{const root=document.getElementById('abnormal-morphology-atlas');if(!root)return;
+const data={
+rbc:[
+['Target cell','Central haemoglobinized area surrounded by a pale ring and peripheral rim; bull’s-eye appearance.','May occur with haemoglobin disorders, liver disease or after splenectomy; interpret with indices and history.','Central target-like zone','Shape variation and staining pattern must be judged across the film.'],
+['Spherocyte','Small, dense round RBC with reduced or absent central pallor.','Can be seen in hereditary membrane disorders and immune-mediated haemolysis; correlate with MCHC, DAT and clinical context.','Dense round cell; no central pallor','Do not infer cause from morphology alone.'],
+['Schistocyte','Fragmented RBC forms, including helmet-like or irregular fragments.','May occur with mechanical fragmentation and microangiopathic processes; quantify using validated criteria and urgent local pathways.','Fragmented / helmet-like outline','A significant finding needs prompt review under laboratory policy.'],
+['Sickle cell','Elongated curved or crescent-like RBC in a schematic representation.','Associated with HbS polymerization under particular physiologic conditions; confirmatory haemoglobin analysis is required.','Curved elongated outline','A drawing is not a substitute for haemoglobin testing.'],
+['Tear-drop cell','RBC with one tapered end and a rounded opposite end.','Can be associated with marrow architectural distortion and other conditions; assess frequency and accompanying film features.','One pointed pole','Check for additional leukoerythroblastic or marrow-related clues.'],
+['Elliptocyte','Oval or elongated elliptical RBC.','May be inherited or acquired; interpret proportion and associated indices.','Long axis exceeds short axis','Avoid overcalling occasional elongated cells.'],
+['Macro-ovalocyte','Large oval RBC.','May accompany impaired DNA synthesis; correlate with MCV, B12/folate assessment and neutrophil morphology.','Large oval profile','Morphology guides correlation; it does not independently establish deficiency.'],
+['Acanthocyte','RBC with irregularly spaced, variably sized projections.','Can be seen in selected liver and lipid-related disorders; distinguish from evenly spiculated echinocytes.','Uneven projections','Preparation artifact and storage can mimic spiculation.']
+],
+wbc:[
+['Hypogranular neutrophil','Neutrophil with visibly reduced specific granulation.','Can be a dysplastic feature; assess reproducibility, other lineages and clinical/laboratory context.','Reduced cytoplasmic granules','Do not diagnose a marrow neoplasm from one cell.'],
+['Pseudo-Pelger-Huët pattern','Neutrophil with bilobed or hyposegmented nucleus and condensed chromatin.','May be acquired in dysplasia or drug-related settings; congenital forms and other mimics exist.','Bilobed / hyposegmented nucleus','Review medication and clinical context via authorized workflow.'],
+['Hypersegmented neutrophil','Neutrophil with increased nuclear lobulation.','Can occur with megaloblastic change and other contexts; correlate with RBC indices and macro-ovalocytes.','Many distinct nuclear lobes','Use validated local definition for lobe count.'],
+['Toxic granulation','Coarse, dark cytoplasmic granules in neutrophils.','Reactive change can occur with significant inflammation or infection; interpret with clinical context.','Coarse dark granules','Not specific to one infectious cause.'],
+['Döhle body','Pale blue cytoplasmic inclusion, often near the cell edge.','Reactive neutrophil change; may accompany toxic granulation and vacuolation.','Pale blue peripheral inclusion','Stain artifacts and context matter.'],
+['Auer rod','Needle-like azurophilic inclusion in a myeloid blast/promyelocyte.','Important abnormal finding requiring immediate review and escalation under institutional policy.','Needle-like cytoplasmic inclusion','Do not delay escalation while attempting to classify independently.'],
+['Nuclear budding','Irregular nuclear contour with budding or separated nuclear fragments.','Can be described among dysplastic erythroid precursor features in marrow assessment.','Irregular budding nucleus','Marrow dysplasia assessment is multiparametric and specialist-led.'],
+['Multinucleation','Erythroid precursor schematic with more than one nucleus.','May be a dysplastic erythroid feature; assess marrow context and other abnormalities.','Two or more nuclei in precursor','Peripheral smear alone is not sufficient to establish marrow dysplasia.']
+]};
+let family='rbc',selected=0;
+const $=id=>root.querySelector('#'+id);
+function draw(name){let shape='';
+if(family==='rbc'){
+const base='<ellipse cx="205" cy="125" rx="72" ry="49" fill="#d98291" stroke="#f3c3cc" stroke-width="5"/>';
+if(name==='Target cell')shape=base+'<ellipse cx="205" cy="125" rx="38" ry="25" fill="#f0b5bd"/><ellipse cx="205" cy="125" rx="16" ry="10" fill="#b95d70"/>';
+else if(name==='Spherocyte')shape='<circle cx="205" cy="125" r="51" fill="#c96d7f" stroke="#f3c3cc" stroke-width="5"/>';
+else if(name==='Schistocyte')shape='<path d="M132 90L190 77L250 104L277 143L225 174L160 153Z" fill="#d98291" stroke="#f3c3cc" stroke-width="5"/><path d="M132 90L180 123L160 153" fill="none" stroke="#8d4058" stroke-width="5"/>';
+else if(name==='Sickle cell')shape='<path d="M118 156Q190 12 294 91Q226 83 180 174Q148 195 118 156Z" fill="#d98291" stroke="#f3c3cc" stroke-width="5"/>';
+else if(name==='Tear-drop cell')shape='<path d="M205 56C180 93 137 122 151 158C164 197 244 198 259 158C272 122 229 92 205 56Z" fill="#d98291" stroke="#f3c3cc" stroke-width="5"/>';
+else if(name==='Elliptocyte'||name==='Macro-ovalocyte')shape='<ellipse cx="205" cy="125" rx="94" ry="39" fill="#d98291" stroke="#f3c3cc" stroke-width="5"/><ellipse cx="205" cy="125" rx="45" ry="15" fill="#f0b5bd"/>';
+else shape=base+'<g fill="#d98291" stroke="#f3c3cc" stroke-width="4"><path d="M145 90l-25 -28 12 39z"/><path d="M192 75l-4 -34 22 31z"/><path d="M256 91l28 -25 -15 38z"/><path d="M268 151l35 7 -33 14z"/><path d="M151 160l-28 23 38 -8z"/></g>';
+}else{
+shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/>';
+if(name==='Hypersegmented neutrophil')shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><g fill="#51406f"><ellipse cx="145" cy="120" rx="17" ry="24"/><ellipse cx="175" cy="98" rx="17" ry="24"/><ellipse cx="205" cy="119" rx="17" ry="24"/><ellipse cx="235" cy="98" rx="17" ry="24"/><ellipse cx="263" cy="125" rx="17" ry="24"/></g>';
+else if(name==='Pseudo-Pelger-Huët pattern')shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><g fill="#51406f"><ellipse cx="175" cy="125" rx="24" ry="32"/><ellipse cx="235" cy="125" rx="24" ry="32"/></g>';
+else if(name==='Auer rod')shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><path d="M155 154L248 86" stroke="#7c365e" stroke-width="9" stroke-linecap="round"/><path d="M155 154L248 86" stroke="#f3c2d5" stroke-width="2"/>';
+else if(name==='Nuclear budding')shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><path d="M155 126Q146 78 189 86Q220 54 240 97Q279 100 255 139Q242 169 206 155Q173 174 155 126Z" fill="#51406f"/><circle cx="260" cy="83" r="13" fill="#51406f"/>';
+else if(name==='Multinucleation')shape='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><g fill="#51406f"><circle cx="180" cy="115" r="23"/><circle cx="229" cy="115" r="23"/></g>';
+else{shape+='<circle cx="205" cy="125" r="68" fill="#d8a4bd" stroke="#f0cadd" stroke-width="5"/><path d="M165 95Q192 69 211 103Q240 119 220 148Q193 169 167 145Q147 123 165 95Z" fill="#51406f"/>';if(name==='Hypogranular neutrophil'){/* deliberately sparse granules */}else for(let k=0;k<24;k++){let a=k*2.4,x=205+Math.cos(a)*48,y=125+Math.sin(a)*42;shape+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.5" fill="'+(name==='Toxic granulation'?'#5a315c':'#8c638e')+'"/>';}if(name==='Döhle body')shape+='<ellipse cx="260" cy="155" rx="17" ry="8" fill="#7db7d1"/>';}
+}
+return '<defs><filter id="amglow"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="205" cy="125" rx="100" ry="85" fill="#64e2eb" opacity=".1" filter="url(#amglow)"/>'+shape+'<g font-family="system-ui" fill="#eaf6ff" font-size="12"><path d="M260 85L340 48" stroke="#8de8ef" stroke-width="1.5"/><text x="344" y="47">Cell feature</text><text x="220" y="236" text-anchor="middle" fill="#9dbbd0">SCHEMATIC · NOT A PATIENT SMEAR</text></g>';
+}
+function render(){const row=data[family][selected];$('am-kicker').textContent=family==='rbc'?'RBC MORPHOLOGY':'WBC / DYSPLASIA MORPHOLOGY';$('am-title').textContent=row[0];$('am-description').textContent=row[1];$('am-facts').innerHTML='<div class="am-fact"><b>Possible association:</b><br>'+row[2]+'</div><div class="am-fact"><b>Visual landmark:</b><br>'+row[3]+'</div><div class="am-fact"><b>Bench caution:</b><br>'+row[4]+'</div>';$('am-svg').innerHTML=draw(row[0]);$('am-patterns').innerHTML=data[family].map((x,i)=>'<button class="am-btn" data-am-item="'+i+'" aria-pressed="'+(i===selected)+'">'+x[0]+'</button>').join('');root.querySelectorAll('[data-am-item]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.amItem);render()}));}
+root.querySelectorAll('[data-am-family]').forEach(b=>b.addEventListener('click',()=>{family=b.dataset.amFamily;selected=0;root.querySelectorAll('[data-am-family]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+render();
+})();
+</script>
+
 </body></html>
