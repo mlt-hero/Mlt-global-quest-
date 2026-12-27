@@ -1557,6 +1557,67 @@ const qs=[
  <div class="hq-stat"><strong id="hq-done">0</strong><span>Verified checkpoints</span></div>
  <div class="hq-stat"><strong id="hq-left">36</strong><span>Still to verify</span></div>
 </div>
+
+<style>
+.hq-audit .hq-diagrams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.hq-audit .hq-diagram{background:rgba(255,255,255,.045);border:1px solid var(--hq-line);border-radius:16px;padding:12px;min-width:0}
+.hq-audit .hq-diagram h3{font-size:.96rem;margin:0 0 8px;color:#e0f2fe}
+.hq-audit .hq-diagram p{font-size:.78rem;margin:8px 0 0}
+.hq-audit .hq-diagram svg{width:100%;height:auto;display:block;overflow:visible}
+.hq-audit .hq-diagram .node{fill:#162d46;stroke:#67e8f9;stroke-width:1.5}
+.hq-audit .hq-diagram .node2{fill:#183b35;stroke:#86efac;stroke-width:1.5}
+.hq-audit .hq-diagram .node3{fill:#3b2d1b;stroke:#fcd34d;stroke-width:1.5}
+.hq-audit .hq-diagram text{fill:#edf4ff;font-size:11px;font-weight:700;text-anchor:middle}
+.hq-audit .hq-diagram .arrow{stroke:#a8c7e8;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.hq-audit .hq-diagrams{grid-template-columns:1fr}.hq-audit .hq-diagram svg{max-height:220px}}
+@media(prefers-reduced-motion:no-preference){.hq-audit .hq-diagram .flow{stroke-dasharray:7 5;animation:hq-flow 2.4s linear infinite}@keyframes hq-flow{to{stroke-dashoffset:-24}}}
+</style>
+<div class="hq-diagrams" aria-label="Hematology visual learning diagrams">
+ <article class="hq-diagram">
+  <h3>① Hematopoiesis: stem cell to blood cells</h3>
+  <svg viewBox="0 0 320 236" role="img" aria-label="Hematopoietic stem cell branches into myeloid and lymphoid progenitors, then mature blood cell groups">
+   <rect class="node" x="105" y="8" width="110" height="34" rx="10"/><text x="160" y="29">HSC</text>
+   <path class="arrow flow" d="M160 42V61M160 61H78V80M160 61H242V80"/>
+   <rect class="node2" x="14" y="80" width="128" height="38" rx="10"/><text x="78" y="103">Myeloid lineage</text>
+   <rect class="node3" x="178" y="80" width="128" height="38" rx="10"/><text x="242" y="103">Lymphoid lineage</text>
+   <path class="arrow flow" d="M78 118V142M242 118V142"/>
+   <rect class="node" x="5" y="142" width="146" height="42" rx="9"/><text x="78" y="159">RBC • Platelets</text><text x="78" y="173">Granulocytes • Monocytes</text>
+   <rect class="node" x="169" y="142" width="146" height="42" rx="9"/><text x="242" y="159">B • T lymphocytes</text><text x="242" y="173">NK cells</text>
+   <path class="arrow" d="M78 184V202H242V184M160 202V216"/><text x="160" y="231">Mature circulating cells</text>
+  </svg>
+  <p>Stem-cell commitment → progenitors → maturation. Growth factors regulate lineage development.</p>
+ </article>
+ <article class="hq-diagram">
+  <h3>② CBC to peripheral smear interpretation</h3>
+  <svg viewBox="0 0 320 236" role="img" aria-label="Specimen proceeds to CBC analyzer, flags and smear review, then integrated interpretation">
+   <rect class="node" x="87" y="8" width="146" height="34" rx="10"/><text x="160" y="29">EDTA specimen</text>
+   <path class="arrow flow" d="M160 42V61"/>
+   <rect class="node2" x="87" y="61" width="146" height="36" rx="10"/><text x="160" y="83">CBC analyzer</text>
+   <path class="arrow flow" d="M160 97V115M160 115H75V132M160 115H245V132"/>
+   <rect class="node3" x="9" y="132" width="132" height="39" rx="9"/><text x="75" y="155">Flags / indices</text>
+   <rect class="node" x="179" y="132" width="132" height="39" rx="9"/><text x="245" y="155">Smear review</text>
+   <path class="arrow flow" d="M75 171V190H160M245 171V190H160V204"/>
+   <rect class="node2" x="82" y="204" width="156" height="28" rx="8"/><text x="160" y="222">Correlated report</text>
+  </svg>
+  <p>Numbers, flags and morphology are interpreted together—not in isolation.</p>
+ </article>
+ <article class="hq-diagram">
+  <h3>③ Hemostasis: coordinated response</h3>
+  <svg viewBox="0 0 320 236" role="img" aria-label="Vessel injury leads to primary platelet plug, secondary fibrin stabilization, then fibrinolysis">
+   <rect class="node" x="85" y="8" width="150" height="34" rx="10"/><text x="160" y="29">Vessel injury</text>
+   <path class="arrow flow" d="M160 42V61"/>
+   <rect class="node2" x="70" y="61" width="180" height="38" rx="10"/><text x="160" y="84">Primary hemostasis</text>
+   <text x="160" y="113">Platelet adhesion • activation</text>
+   <path class="arrow flow" d="M160 119V135"/>
+   <rect class="node3" x="70" y="135" width="180" height="38" rx="10"/><text x="160" y="158">Secondary hemostasis</text>
+   <text x="160" y="187">Thrombin → fibrin stabilization</text>
+   <path class="arrow flow" d="M160 192V207"/>
+   <rect class="node" x="85" y="207" width="150" height="27" rx="8"/><text x="160" y="225">Fibrinolysis</text>
+  </svg>
+  <p>Platelet plug and fibrin stabilization work together; fibrinolysis later helps remodel the clot.</p>
+ </article>
+</div>
+
 <div class="hq-progress" role="progressbar" aria-label="Verified audit checkpoints" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" id="hq-progress"><i id="hq-progress-fill"></i></div>
 <div class="hq-tools" role="group" aria-label="Filter audit topics">
  <button type="button" data-hq-filter="all" aria-pressed="true">All topics</button>
