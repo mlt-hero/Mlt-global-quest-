@@ -110,7 +110,7 @@
 <article class="card" data-title="blood foundations composition plasma serum hematopoiesis" data-status="available"><div class="card-top"><span class="number">TRACK 01</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Blood & Hematology Foundations</h3><p>Blood composition, plasma and serum, hematopoiesis, CBC introduction and specimen quality.</p><div class="card-bottom"><a href="hematology-module-1.html">Open foundation module ↗</a><button type="button" data-done="0">Mark complete</button></div></article>
 <article class="card" data-title="erythrocyte red blood cell rbc morphology size shape colour inclusions" data-status="available"><div class="card-top"><span class="number">TRACK 02</span><span class="status live">Available lesson</span></div><div class="ico">🔬</div><h3>RBC Morphology</h3><p>Size, shape, colour, inclusions, arrangement and a schematic interactive morphology explorer.</p><div class="card-bottom"><a href="rbc-3d-morphology-lab.html">Open morphology lesson ↗</a><button type="button" data-done="1">Mark complete</button></div></article>
 <article class="card" data-title="anemia classification iron deficiency megaloblastic hemolytic aplastic" data-status="available"><div class="card-top"><span class="number">TRACK 03</span><span class="status live">Available lesson</span></div><div class="ico">🧬</div><h3>Anemia: Laboratory Approach</h3><p>Classification, CBC patterns, reticulocyte response, morphology and integrated differential reasoning.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><button type="button" data-done="2">Mark complete</button></div></article>
-<article class="card" data-title="rbc indices mcv mch mchc rdw calculations" data-status="available"><div class="card-top"><span class="number">TRACK 04</span><span class="status live">Available lesson</span></div><div class="ico">📊</div><h3>RBC Indices & Calculations</h3><p>MCV, MCH, MCHC, RDW, derived values, interpretation patterns and common pitfalls.</p><div class="card-bottom"><a href="#hematology-analyzer-practical-simulator">Open CBC indices simulator ↗</a><button type="button" data-done="3">Mark complete</button></div></article>
+<article class="card" data-title="rbc indices mcv mch mchc rdw calculations" data-status="available"><div class="card-top"><span class="number">TRACK 04</span><span class="status live">Available lesson</span></div><div class="ico">📊</div><h3>RBC Indices & Calculations</h3><p>MCV, MCH, MCHC, RDW, derived values, interpretation patterns and common pitfalls.</p><div class="card-bottom"><a href="#hematology-analyzer-practical-simulator">Open CBC indices simulator ↗</a><a href="#hematology-manual-methods-lab">Open ESR & PCV practical lab ↗</a><button type="button" data-done="3">Mark complete</button></div></article>
 <article class="card" data-title="reticulocyte count erythropoiesis maturation production index" data-status="available"><div class="card-top"><span class="number">TRACK 05</span><span class="status live">Available lesson</span></div><div class="ico">🔴</div><h3>Reticulocytes & RBC Production</h3><p>Reticulocyte maturation, absolute count, corrected count, RPI and marrow response.</p><div class="card-bottom"><a href="#reticulocyte-response-advanced-lab">Open reticulocyte calculation lab ↗</a><button type="button" data-done="4">Mark complete</button></div></article>
 <article class="card" data-title="white blood cells wbc differential neutrophil lymphocyte monocyte eosinophil basophil" data-status="available"><div class="card-top"><span class="number">TRACK 06</span><span class="status live">Available lesson</span></div><div class="ico">⚪</div><h3>WBC Differential & Morphology</h3><p>Leukocyte maturation, differential count, reactive changes, abnormal populations and clinical correlation.</p><div class="card-bottom"><a href="hematology-advanced-master.html#wbc">Open WBC masterclass ↗</a><button type="button" data-done="5">Mark complete</button></div></article>
 <article class="card" data-title="platelets thrombopoiesis platelet count thrombocytopenia function" data-status="available"><div class="card-top"><span class="number">TRACK 07</span><span class="status live">Available lesson</span></div><div class="ico">🟣</div><h3>Platelets & Thrombocytopenia</h3><p>Platelet production, count evaluation, morphology, function and common interpretive problems.</p><div class="card-bottom"><a href="hematology-advanced-master.html#platelet">Open platelet masterclass ↗</a><button type="button" data-done="6">Mark complete</button></div></article>
@@ -2800,6 +2800,93 @@ function draw(){answered=false;const c=cases[i];$('hdfn-count').textContent='CAS
 $('hdfn-options').addEventListener('click',e=>{const b=e.target.closest('[data-hdfn-opt]');if(!b||answered)return;answered=true;const c=cases[i];$('hdfn-feedback').textContent=(Number(b.dataset.hdfnOpt)===c.a?'✓ Correct. ':'Review this concept. ')+c.e;root.querySelectorAll('[data-hdfn-opt]').forEach(x=>x.disabled=true);});
 $('hdfn-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('hdfn-restart').addEventListener('click',()=>{i=0;draw();});draw();
 })();
+</script>
+
+
+<section id="hematology-manual-methods-lab" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
+<style>
+#hematology-manual-methods-lab .mm-k{font-size:11px;letter-spacing:1.4px;font-weight:900;color:#55d9e8}
+#hematology-manual-methods-lab h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
+#hematology-manual-methods-lab h3{color:#bceeff;margin:18px 0 9px}
+#hematology-manual-methods-lab p,#hematology-manual-methods-lab li{line-height:1.65;color:#d4e5f3}
+#hematology-manual-methods-lab .mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#hematology-manual-methods-lab .mm-card{background:#0b1b2c;border:1px solid #34536d;border-radius:14px;padding:14px;min-width:0}
+#hematology-manual-methods-lab .mm-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+#hematology-manual-methods-lab .mm-step{padding:12px;border:1px solid #3c647e;border-radius:12px;background:#102940;text-align:center}
+#hematology-manual-methods-lab .mm-step b{display:block;color:#9cebf0;margin-bottom:5px}
+#hematology-manual-methods-lab table{width:100%;border-collapse:collapse;font-size:13px}
+#hematology-manual-methods-lab th,#hematology-manual-methods-lab td{border:1px solid #34536d;padding:9px;text-align:left;vertical-align:top}
+#hematology-manual-methods-lab th{background:#173650;color:#bceeff}
+#hematology-manual-methods-lab .mm-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border-radius:10px;border:1px solid #42627d;background:#112a42;color:#eaf4ff;cursor:pointer}
+#hematology-manual-methods-lab .mm-feedback{background:#102f40;border:1px solid #3a7183;border-radius:12px;padding:12px;margin-top:10px;min-height:48px}
+#hematology-manual-methods-lab button:focus-visible{outline:3px solid #ffcf70;outline-offset:3px}
+@media(max-width:650px){#hematology-manual-methods-lab table{font-size:11px}#hematology-manual-methods-lab th,#hematology-manual-methods-lab td{padding:6px}}
+</style>
+<div class="mm-k">HEMATOLOGY · PRACTICAL METHODS EXTENSION</div>
+<h2>ESR, PCV & Manual Hematology Methods Lab</h2>
+<p>यह module existing CBC indices और analyzer lessons का replacement नहीं है। इसका focus manual/reference methods, method limitations, quality checks और result correlation पर है। Actual specimen handling और testing केवल trained supervision तथा validated SOP के अंतर्गत करें।</p>
+<div class="mm-grid">
+<div class="mm-card"><h3>ESR · Erythrocyte Sedimentation Rate</h3><p>ESR is a non-specific measure of red-cell sedimentation over a defined interval. Plasma proteins, red-cell properties and technical conditions influence the result.</p><span style="color:#9cebf0">Key idea: indirect inflammatory marker, not a diagnosis.</span></div>
+<div class="mm-card"><h3>PCV / Hematocrit</h3><p>PCV is the proportion of blood volume occupied by red cells. It can be measured by validated centrifugation methods or estimated by some analyzers.</p><span style="color:#9cebf0">Key idea: compare with Hb and RBC indices.</span></div>
+<div class="mm-card"><h3>Manual cell counting</h3><p>Hemocytometer counting is based on a defined chamber area and depth, dilution factor and counted cells. Precision depends on specimen mixing, chamber loading and counting consistency.</p><span style="color:#9cebf0">Key idea: chamber geometry determines the calculation.</span></div>
+</div>
+<h3>1 · ESR: principle and interpretation</h3>
+<div class="mm-card">
+<div class="mm-flow"><div class="mm-step"><b>Specimen</b><small>Correct anticoagulant and accepted sample</small></div><div class="mm-step"><b>Standardized column</b><small>Defined geometry and vertical alignment</small></div><div class="mm-step"><b>Timed settling</b><small>Controlled time and environmental conditions</small></div><div class="mm-step"><b>Reading</b><small>Report sedimentation distance per method</small></div></div>
+<p><b>Westergren principle:</b> a standardized vertical blood column is allowed to settle for the method-defined period; the distance of clear plasma above the red-cell column is read and reported in mm/hour. Modified methods may not be directly interchangeable.</p>
+<p><b>Influences:</b> red-cell shape and concentration, fibrinogen and immunoglobulins, age and pregnancy, temperature, tube tilt, vibration, delay and method variation. Anemia can influence ESR; interpret with the CBC and clinical context.</p>
+<p><b>Limitations:</b> ESR is non-specific, changes relatively slowly compared with some acute markers, and cannot identify the cause of inflammation. Do not use it alone to confirm or exclude a disease.</p>
+</div>
+<h3>2 · PCV / Hematocrit: visual model and calculation</h3>
+<div class="mm-card">
+<svg viewBox="0 0 720 245" role="img" aria-label="Schematic packed cell volume tube with packed red cells, buffy coat and plasma" style="width:100%;height:auto">
+<rect x="72" y="18" width="130" height="205" rx="16" fill="#0b1522" stroke="#9ec9df" stroke-width="3"/>
+<rect x="78" y="24" width="118" height="94" fill="#e9d8a7"/><rect x="78" y="118" width="118" height="7" fill="#e8f2e8"/><rect x="78" y="125" width="118" height="92" fill="#9b3444"/>
+<g fill="#eaf4ff" font-size="15"><text x="230" y="72">Plasma</text><text x="230" y="119">Buffy coat</text><text x="230" y="174">Packed red cells</text><text x="72" y="239" font-size="12">Schematic only · not to scale</text></g>
+<g stroke="#9ec9df" stroke-width="2"><path d="M197 70 H220 M197 121 H220 M197 170 H220"/></g>
+<g fill="#9cebf0" font-size="13"><text x="430" y="62">PCV (%) =</text><text x="430" y="88">Packed red-cell column</text><path d="M425 98 H650" stroke="#9cebf0" stroke-width="2"/><text x="430" y="120">Total blood column</text><text x="430" y="166">× 100</text></g>
+</svg>
+<p><b>Formula:</b> PCV (%) = (height of packed red-cell column ÷ total blood column height) × 100.</p>
+<p>Buffy coat is not included in the packed red-cell column. The reading is method-dependent and should be checked against Hb, RBC count, MCV and the clinical/laboratory context.</p>
+</div>
+<h3>3 · Manual hemocytometer: counting principle</h3>
+<div class="mm-card">
+<svg viewBox="0 0 720 270" role="img" aria-label="Schematic hemocytometer ruled grid showing large square subdivisions and central counting area" style="width:100%;height:auto">
+<rect x="130" y="18" width="245" height="230" rx="4" fill="#0b1b2c" stroke="#8ec8df" stroke-width="3"/>
+<g stroke="#5a9bb4" stroke-width="1.4"><path d="M179 18V248 M228 18V248 M277 18V248 M326 18V248 M130 64H375 M130 110H375 M130 156H375 M130 202H375"/></g>
+<rect x="179" y="64" width="147" height="138" fill="none" stroke="#ffcf70" stroke-width="3"/>
+<g fill="#d7e9f5" font-size="14"><text x="415" y="68">Defined ruled area</text><text x="415" y="100">Known chamber depth</text><text x="415" y="132">Known dilution factor</text><text x="415" y="164">Count cells consistently</text><text x="130" y="265" font-size="12">Simplified grid illustration, not a counting instruction</text></g>
+</svg>
+<p><b>General calculation principle:</b> cell concentration per unit volume = (number of cells counted × dilution factor) ÷ volume represented by the counted area. The represented volume depends on the exact chamber, area and depth.</p>
+<p>Different cell types use different validated chamber areas and counting conventions. Do not transfer a formula from one cell type or chamber to another without checking the method instructions.</p>
+</div>
+<h3>4 · Manual vs automated methods: comparison</h3>
+<div class="mm-card"><table><thead><tr><th>Parameter</th><th>Manual / reference approach</th><th>Automated approach</th><th>Interpretive check</th></tr></thead><tbody>
+<tr><td>PCV</td><td>Measured packed cell volume by a validated method</td><td>May be derived from RBC count and MCV, depending on analyzer</td><td>Discrepancy may reflect method or sample effects.</td></tr>
+<tr><td>ESR</td><td>Standardized sedimentation method</td><td>Some instruments use alternative validated principles</td><td>Methods may not be interchangeable.</td></tr>
+<tr><td>Cell count</td><td>Chamber-based count with defined volume</td><td>Impedance/optical or other validated detection</td><td>Flags, linearity and low-count limitations matter.</td></tr>
+<tr><td>Differential</td><td>Microscopic review of a stained film</td><td>Automated classification by analyzer</td><td>Abnormal flags and clinical criteria may require film review.</td></tr>
+</tbody></table></div>
+<h3>5 · Sources of error and quality checkpoints</h3>
+<div class="mm-grid">
+<div class="mm-card"><b>Pre-analytical</b><ul><li>Wrong tube or unsuitable specimen</li><li>Clotting, inadequate mixing or delay</li><li>Incorrect patient/sample identification</li></ul></div>
+<div class="mm-card"><b>Analytical</b><ul><li>Method-specific timing or temperature variation</li><li>Instrument/chamber calibration or setup issues</li><li>Inconsistent chamber loading or counting technique</li></ul></div>
+<div class="mm-card"><b>Post-analytical</b><ul><li>Wrong units or reference interval</li><li>Failure to correlate discordant results</li><li>Transcription and reporting errors</li></ul></div>
+</div>
+<h3>6 · Body-fluid hematology: existing lesson link</h3>
+<div class="mm-card"><p>CSF, synovial and pleural-fluid topics already appear in the Integrated Diagnostics master. This hematology center will link to that existing material rather than duplicate it.</p><p><a href="integrated-diagnostics-master-ii.html" style="color:#9cebf0;font-weight:800">Open Integrated Diagnostics Master II ↗</a></p><p>For any body-fluid count, interpretation is specimen-specific and method-dependent; follow the laboratory's validated procedure and urgent communication policy.</p></div>
+<h3>7 · Knowledge check</h3>
+<div class="mm-card mm-quiz" id="mm-quiz"><div id="mm-count" style="color:#9cebf0;font-weight:800">QUESTION 1 / 5</div><h3 id="mm-question">Loading…</h3><div id="mm-options"></div><div class="mm-feedback" id="mm-feedback" aria-live="polite">Choose the best answer.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="mm-next" style="padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next →</button><button type="button" id="mm-restart" style="padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div></div>
+<p style="font-size:12px;color:#9fb5c9">Educational material only. Actual laboratory procedures, specimen handling, calculations, acceptance criteria and result release must follow validated local SOPs, method instructions and qualified supervision.</p>
+</section>
+<script>
+(()=>{const r=document.getElementById('hematology-manual-methods-lab');if(!r||r.dataset.ready)return;r.dataset.ready='1';const data=[
+{q:'Which statement best describes ESR?',o:['A non-specific measure influenced by plasma proteins and red-cell properties','A test that identifies the exact cause of infection','A direct measurement of hemoglobin concentration'],a:0,e:'ESR is non-specific and influenced by multiple biological and technical variables; it must be interpreted in context.'},
+{q:'In the PCV calculation, which column is used as the numerator?',o:['Packed red-cell column height','Plasma plus buffy coat height','Total tube height only'],a:0,e:'PCV is the packed red-cell column divided by total blood column height, multiplied by 100. Buffy coat is excluded.'},
+{q:'Why must the chamber depth be known in a hemocytometer calculation?',o:['It contributes to the volume represented by the counted area','It identifies the cell lineage','It corrects the patient age'],a:0,e:'Count concentration depends on the volume represented by area multiplied by chamber depth, together with dilution.'},
+{q:'A manual and automated result disagree. What is the best first response?',o:['Check specimen quality, method limitations, flags and validated review criteria','Choose whichever value is higher','Average the two results automatically'],a:0,e:'Discrepancies require method-aware investigation and approved review, repeat or recollection pathways—not arbitrary averaging.'},
+{q:'Which statement about body-fluid content in this project is correct?',o:['Use the existing Integrated Diagnostics lesson and avoid duplicating it here','It is absent from the project','All body fluids use one universal reference interval'],a:0,e:'Body-fluid content already exists in Integrated Diagnostics Master II; interpretation remains specimen- and method-specific.'}
+];let i=0,done=false;const $=id=>r.querySelector('#'+id);function draw(){done=false;const c=data[i];$('mm-count').textContent='QUESTION '+(i+1)+' / '+data.length;$('mm-question').textContent=c.q;$('mm-options').innerHTML=c.o.map((v,n)=>'<button type="button" data-mm-opt="'+n+'">'+String.fromCharCode(65+n)+'. '+v+'</button>').join('');$('mm-feedback').textContent='Choose the best answer.';} $('mm-options').addEventListener('click',e=>{const b=e.target.closest('[data-mm-opt]');if(!b||done)return;done=true;const c=data[i];$('mm-feedback').textContent=(Number(b.dataset.mmOpt)===c.a?'✓ Correct. ':'Review the concept. ')+c.e;r.querySelectorAll('[data-mm-opt]').forEach(x=>x.disabled=true);});$('mm-next').addEventListener('click',()=>{i=(i+1)%data.length;draw();});$('mm-restart').addEventListener('click',()=>{i=0;draw();});draw();})();
 </script>
 
 </body></html>
