@@ -113,7 +113,7 @@
 <article class="card" data-title="rbc indices mcv mch mchc rdw calculations" data-status="available"><div class="card-top"><span class="number">TRACK 04</span><span class="status live">Available lesson</span></div><div class="ico">📊</div><h3>RBC Indices & Calculations</h3><p>MCV, MCH, MCHC, RDW, derived values, interpretation patterns and common pitfalls.</p><div class="card-bottom"><a href="#hematology-analyzer-practical-simulator">Open CBC indices simulator ↗</a><a href="#hematology-manual-methods-lab">Open ESR & PCV practical lab ↗</a><button type="button" data-done="3">Mark complete</button></div></article>
 <article class="card" data-title="reticulocyte count erythropoiesis maturation production index" data-status="available"><div class="card-top"><span class="number">TRACK 05</span><span class="status live">Available lesson</span></div><div class="ico">🔴</div><h3>Reticulocytes & RBC Production</h3><p>Reticulocyte maturation, absolute count, corrected count, RPI and marrow response.</p><div class="card-bottom"><a href="#reticulocyte-response-advanced-lab">Open reticulocyte calculation lab ↗</a><button type="button" data-done="4">Mark complete</button></div></article>
 <article class="card" data-title="white blood cells wbc differential neutrophil lymphocyte monocyte eosinophil basophil" data-status="available"><div class="card-top"><span class="number">TRACK 06</span><span class="status live">Available lesson</span></div><div class="ico">⚪</div><h3>WBC Differential & Morphology</h3><p>Leukocyte maturation, differential count, reactive changes, abnormal populations and clinical correlation.</p><div class="card-bottom"><a href="#wbc-differential-identification-lab">Open WBC morphology & manual differential lab ↗</a><button type="button" data-done="5">Mark complete</button></div></article>
-<article class="card" data-title="platelets thrombopoiesis platelet count thrombocytopenia function" data-status="available"><div class="card-top"><span class="number">TRACK 07</span><span class="status live">Available lesson</span></div><div class="ico">🟣</div><h3>Platelets & Thrombocytopenia</h3><p>Platelet production, count evaluation, morphology, function and common interpretive problems.</p><div class="card-bottom"><a href="hematology-advanced-master.html#platelet">Open platelet masterclass ↗</a><button type="button" data-done="6">Mark complete</button></div></article>
+<article class="card" data-title="platelets thrombopoiesis platelet count thrombocytopenia function" data-status="available"><div class="card-top"><span class="number">TRACK 07</span><span class="status live">Available lesson</span></div><div class="ico">🟣</div><h3>Platelets & Thrombocytopenia</h3><p>Platelet production, count evaluation, morphology, function and common interpretive problems.</p><div class="card-bottom"><a href="#platelet-morphology-hemostasis-lab">Open platelet morphology & count lab ↗</a><button type="button" data-done="6">Mark complete</button></div></article>
 <article class="card" data-title="hemostasis coagulation pathways pt aptt inr fibrinogen d dimer" data-status="available"><div class="card-top"><span class="number">TRACK 08</span><span class="status live">Available lesson</span></div><div class="ico">🧪</div><h3>Hemostasis & Coagulation</h3><p>Primary and secondary hemostasis, screening tests, pathways, interpretation and limitations.</p><div class="card-bottom"><a href="hematology-advanced-master.html#coag">Open coagulation masterclass ↗</a><button type="button" data-done="7">Mark complete</button></div></article>
 <article class="card" data-title="blood grouping abo rh compatibility crossmatch transfusion" data-status="available"><div class="card-top"><span class="number">TRACK 09</span><span class="status live">Available lesson</span></div><div class="ico">🩸</div><h3>Transfusion Science</h3><p>ABO/Rh principles, compatibility, pre-transfusion testing, components and reaction investigation.</p><div class="card-bottom"><a href="hematology-advanced-master.html">Open advanced master ↗</a><a href="#hdfn-advanced-masterclass">Open HDFN masterclass ↗</a><button type="button" data-done="8">Mark complete</button></div></article>
 <article class="card" data-title="bone marrow aspiration biopsy hematopoiesis leukemia myeloma" data-status="available"><div class="card-top"><span class="number">TRACK 10</span><span class="status live">Available lessons</span></div><div class="ico">🦴</div><h3>Bone Marrow & Hematological Disorders</h3><p>Marrow aspirate vs trephine, cellularity, M:E ratio, lineage assessment and hematological malignancy overview.</p><div class="card-bottom"><a href="#bone-marrow-masterclass">Open bone marrow masterclass ↗</a><a href="#hematological-malignancy-masterclass">Open malignancy masterclass ↗</a><button type="button" data-done="9">Mark complete</button></div></article>
@@ -2181,6 +2181,39 @@ r.querySelector('#pb-options').addEventListener('click',e=>{const b=e.target.clo
 </div>
 </div>
 <div class="pm-card">
+
+<h3>4A · Platelet indices, count principles & false-low results</h3>
+<div class="pm-grid">
+ <div class="pm-card">
+  <h3>Platelet indices: what they describe</h3>
+  <div class="pm-diagram"><svg viewBox="0 0 560 190" role="img" aria-label="Platelet indices concept map showing count, mean platelet volume, distribution width and immature platelet fraction"><rect x="12" y="12" width="536" height="166" rx="12" fill="#102940" stroke="#3c647e"/><g font-size="14" text-anchor="middle" fill="#e7f2fc"><rect x="25" y="35" width="115" height="52" rx="8" fill="#1c4960" stroke="#65ddeb"/><text x="82" y="56">PLT</text><text x="82" y="74" font-size="10">Number</text><rect x="158" y="35" width="115" height="52" rx="8" fill="#1c4960" stroke="#65ddeb"/><text x="215" y="56">MPV</text><text x="215" y="74" font-size="10">Mean volume</text><rect x="291" y="35" width="115" height="52" rx="8" fill="#1c4960" stroke="#65ddeb"/><text x="348" y="56">PDW</text><text x="348" y="74" font-size="10">Size spread</text><rect x="424" y="35" width="115" height="52" rx="8" fill="#1c4960" stroke="#65ddeb"/><text x="481" y="56">IPF</text><text x="481" y="74" font-size="10">Immature fraction*</text><text x="280" y="128" font-size="12">Interpret indices with count, smear, analyzer method and flags</text><text x="280" y="151" font-size="10" fill="#b1c2d3">*Where available and validated; not universally reported</text></g></svg></div>
+  <ul>
+   <li><b>PLT:</b> measured platelet concentration.</li>
+   <li><b>MPV:</b> average platelet volume; affected by analyzer technology and specimen-related changes.</li>
+   <li><b>PDW:</b> platelet size-distribution width; definitions vary by analyzer.</li>
+   <li><b>P-LCR:</b> proportion of large platelets, where reported.</li>
+   <li><b>IPF:</b> immature platelet fraction, available on selected systems; interpret only with method-specific reference information.</li>
+  </ul>
+ </div>
+ <div class="pm-card">
+  <h3>Manual count: calculation concept</h3>
+  <p>A chamber count is based on a known counted volume and a defined dilution. The general relationship is:</p>
+  <div class="pm-diagram"><svg viewBox="0 0 560 125" role="img" aria-label="General cell concentration formula: number counted times dilution divided by counted volume"><rect x="12" y="12" width="536" height="101" rx="12" fill="#102940" stroke="#3c647e"/><text x="280" y="50" text-anchor="middle" fill="#9cebf0" font-size="18" font-weight="700">Concentration = N × dilution factor</text><path d="M125 61H435" stroke="#e7f2fc" stroke-width="1.5"/><text x="280" y="87" text-anchor="middle" fill="#e7f2fc" font-size="16">counted chamber volume</text></svg></div>
+  <p class="pm-muted">Keep volume units consistent. If the final unit is cells/L, convert from cells/mm³ using the appropriate unit conversion. The actual chamber area, depth, dilution, counting rules and method must come from the validated SOP—there is no universal one-size formula for every chamber or protocol.</p>
+ </div>
+</div>
+<div class="pm-grid">
+ <div class="pm-card">
+  <h3>Pseudothrombocytopenia: an in-vitro counting artefact</h3>
+  <p>Some specimens show anticoagulant-associated platelet aggregation after collection. The analyzer may then undercount free platelets, producing a falsely low automated result.</p>
+  <ul><li>Clump flags or unexpected histogram/scattergram patterns raise suspicion.</li><li>Smear review can reveal aggregates or platelet satellitism around leukocytes.</li><li>Alternative anticoagulants or counting approaches are selected only under validated laboratory policy; results may differ by method.</li><li>Document the limitation and communicate according to local reporting policy.</li></ul>
+ </div>
+ <div class="pm-card">
+  <h3>Giant platelets & count disagreement</h3>
+  <p>Very large platelets may overlap the size range used by some impedance-based systems and may be undercounted or classified differently.</p>
+  <ul><li>Compare analyzer flags, platelet histogram, smear estimate and morphology.</li><li>Check whether the analyzer method can reliably classify the observed size distribution.</li><li>Do not apply an arbitrary correction factor; use an approved alternative method and qualified review.</li></ul>
+ </div>
+</div>
 <h3>5 · Platelets vs coagulation tests</h3>
 <table style="width:100%;border-collapse:collapse"><tbody>
 <tr><th style="text-align:left;padding:8px;border-bottom:1px solid #35516c">Test / assessment</th><th style="text-align:left;padding:8px;border-bottom:1px solid #35516c">Main information</th></tr>
