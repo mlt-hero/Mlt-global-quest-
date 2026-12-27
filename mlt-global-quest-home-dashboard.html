@@ -129,6 +129,14 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 .universe-explore:hover{transform:translateY(-2px);box-shadow:0 8px 24px #53dfe966}.universe-explore span{font-size:15px}
 @media(max-width:570px){.universe-explore{font-size:8px;padding:9px 10px;margin-top:10px}}
 
+
+/* Laboratory world subscription preview */
+.world-choice.locked{border-color:#796343;background:linear-gradient(130deg,#302b24,#182236)}
+.world-choice.locked em{color:#ffd58a}
+.quest-lock-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:#020813d9;backdrop-filter:blur(9px)}
+.quest-lock-backdrop.open{display:flex}
+.quest-lock-card{width:min(100%,430px);padding:24px;border:1px solid #806c50;border-radius:22px;background:linear-gradient(145deg,#172d43,#211d39);box-shadow:0 25px 90px #000b;position:relative}
+.quest-lock-card .lock-icon{font-size:35px}.quest-lock-card h2{margin:8px 0;font-size:25px}.quest-lock-card p{color:#bfd0df;font-size:13px}.quest-price{font-size:36px;font-weight:950;color:#ffdc9c;margin:12px 0}.quest-qr-placeholder{margin:15px 0;padding:18px;border:1px dashed #a18a64;border-radius:14px;text-align:center;color:#e4d2ae;background:#161d2a;font-size:12px}.quest-lock-actions{display:flex;gap:9px;flex-wrap:wrap}.quest-lock-actions button{border:1px solid #647d91;border-radius:10px;padding:11px 14px;background:#122c41;color:#eef7ff;font-weight:800}.quest-lock-actions .close{background:#67e7e9;color:#071725;border-color:#67e7e9}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
@@ -142,7 +150,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
   <div class="universe-side"><div class="universe-side-label">CHOOSE YOUR WORLD</div>
    <button class="world-choice active" data-world="blood"><span>🩸</span><span><b>Blood universe</b><small>RBC forms · plasma · platelets</small></span><em>01</em></button>
    <button class="world-choice" data-world="dna"><span>🧬</span><span><b>Molecular world</b><small>DNA · genes · cell structures</small></span><em>02</em></button>
-   <button class="world-choice" data-world="lab"><span>🔬</span><span><b>Laboratory world</b><small>Microscope · instruments · discovery</small></span><em>03</em></button>
+   <button class="world-choice locked" data-world="lab" aria-label="Laboratory world locked, subscription preview"><span>🔬</span><span><b>Laboratory world</b><small>Microscope · instruments · discovery</small></span><em>🔒 ₹499</em></button>
    <div class="universe-note"><b>Built to explore, not just to look at.</b><p>Each world will connect to detailed lessons, labelled diagrams, animations and practical laboratory concepts.</p></div>
   </div>
  </div>
@@ -177,6 +185,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 <div class="notice"><b>Professional learning note:</b> Subject roadmaps are structured learning guides. Some topics still need their own complete lesson modules. Laboratory procedures, patient-result validation and reporting must follow current institutional SOPs, applicable standards and authorised professional supervision.</div>
 <footer class="footer">MLT GLOBAL QUEST · LEARNING UNIVERSE · Built for progressive, evidence-aware learning</footer>
 </main>
+<div class="quest-lock-backdrop" id="quest-lock" role="dialog" aria-modal="true" aria-labelledby="quest-lock-title"><div class="quest-lock-card"><div class="lock-icon">🔒</div><div class="section-kicker">PREMIUM LEARNING WORLD</div><h2 id="quest-lock-title">Laboratory World is locked</h2><p>Unlock the microscope, laboratory instruments and discovery experience with the proposed one-time subscription price shown in this demo.</p><div class="quest-price">₹499</div><div class="quest-qr-placeholder">PAYMENT QR WILL BE ADDED HERE<br><small>Waiting for the QR image from the platform owner.</small></div><p style="font-size:10px;color:#e6cfa8">Demo preview only. No payment is collected here. Paid access must be enabled only after secure payment verification is implemented.</p><div class="quest-lock-actions"><button class="close" id="quest-lock-close" type="button">Got it</button></div></div></div>
 <script>
 const subjects=[
 {id:"hematology",name:"Hematology",icon:"🩸",cat:"core",desc:"Blood cells, hematopoiesis, CBC, anemia, coagulation and morphology",stages:[["FOUNDATION",["Blood composition & hematopoiesis","RBC, WBC and platelet structure","Bone marrow and blood cell development","Specimen collection and anticoagulants"]],["CORE LABORATORY",["Hemoglobin, hematocrit and RBC indices","TLC, DLC and platelet count","Peripheral smear preparation and staining","Reticulocytes, ESR and automated CBC"]],["ADVANCED DIAGNOSTICS",["Microcytic, normocytic and macrocytic anemia","Hemolysis and reticulocyte response","Leukocyte and platelet disorders","Hemostasis and coagulation screening"]],["PROFESSIONAL PRACTICE",["Smear correlation with CBC flags","Quality control and delta checks","Critical result escalation","Case-based reasoning and PYQs"]]],links:[["Hematology Foundation","hematology-module-1.html"],["Hematology Advanced Master","hematology-advanced-master.html"],["Hematology Learning Center","hematology-learning-center.html"],["Anemia Masterclass","anemia-masterclass-interactive.html"],["3D RBC Morphology Lab","rbc-3d-morphology-lab.html"],["Iron Deficiency Anemia","iron-deficiency-anemia-master.html"],["Megaloblastic Anemia","megaloblastic-anemia-master.html"],["Hemolytic Anemia","hemolytic-anemia-master.html"],["Aplastic Anemia","aplastic-anemia-master.html"],["Thalassemia","thalassemia-masterclass.html"]]},
@@ -288,7 +297,8 @@ async function start(){try{const T=await import('https://cdn.jsdelivr.net/npm/th
 let current='blood';build(T,current);
 function resize(){const w=canvas.clientWidth||320,h=canvas.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
 let down=false,px=0,py=0,rotX=0,rotY=0,zoom=7.5;canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotY+=(e.clientX-px)*.008;rotX+=(e.clientY-py)*.008;px=e.clientX;py=e.clientY});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(4.8,Math.min(10,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:false});
-buttons.forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.world;if(id===current)return;current=id;label(id);scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});build(T,id);rotX=0;rotY=0}));
+const lockModal=document.getElementById('quest-lock');const closeLock=()=>lockModal.classList.remove('open');document.getElementById('quest-lock-close').addEventListener('click',closeLock);lockModal.addEventListener('click',e=>{if(e.target===lockModal)closeLock()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLock()});
+buttons.forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.world;if(id==='lab'){closeLock();lockModal.classList.add('open');return}if(id===current)return;current=id;label(id);scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});build(T,id);rotX=0;rotY=0}));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function animate(){raf=requestAnimationFrame(animate);if(!down&&!reduced)rotY+=.0025;root.rotation.x=rotX;root.rotation.y=rotY;root.children.forEach((o,i)=>{if(o.userData.phase!==undefined&&o.type==='Group')o.position.y+=Math.sin(Date.now()*.001+o.userData.phase)*.0008});renderer.render(scene,camera)}animate();
 }catch(e){fallback()}}
 buttons.forEach(b=>b.addEventListener('click',()=>label(b.dataset.world)));label('blood');start();
