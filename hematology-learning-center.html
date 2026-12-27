@@ -1985,4 +1985,99 @@ r.querySelector('#pb-options').addEventListener('click',e=>{const b=e.target.clo
 </script>
 </section>
 
+
+<section id="wbc-differential-identification-lab" aria-labelledby="wbcid-title" style="margin:34px 0;padding:clamp(16px,3vw,28px);border:1px solid #36536e;border-radius:22px;background:linear-gradient(145deg,#101b2d,#172b40);color:#edf5fc">
+<style>
+#wbc-differential-identification-lab{--wi-cyan:#65ddeb;--wi-gold:#ffd27a;--wi-muted:#b1c2d3}
+#wbc-differential-identification-lab .wi-kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--wi-cyan);font-weight:800}
+#wbc-differential-identification-lab .wi-lead{color:#c4d5e4;line-height:1.65;max-width:950px}
+#wbc-differential-identification-lab .wi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#wbc-differential-identification-lab .wi-card{background:#0d1d2e;border:1px solid #35516c;border-radius:15px;padding:15px;min-width:0}
+#wbc-differential-identification-lab .wi-card h3{margin-top:0;color:#f5f9ff}
+#wbc-differential-identification-lab .wi-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#wbc-differential-identification-lab button{font:inherit;cursor:pointer}
+#wbc-differential-identification-lab .wi-tabs button,#wbc-differential-identification-lab .wi-option{border:1px solid #49637c;border-radius:10px;background:#172f47;color:#edf5fc;padding:10px 12px}
+#wbc-differential-identification-lab button[aria-pressed=true]{border-color:var(--wi-cyan);background:#17475a;box-shadow:inset 0 0 0 1px var(--wi-cyan)}
+#wbc-differential-identification-lab .wi-diagram{background:#091827;border:1px solid #29465f;border-radius:13px;padding:8px}
+#wbc-differential-identification-lab svg{display:block;width:100%;height:auto}
+#wbc-differential-identification-lab .wi-muted{color:var(--wi-muted);font-size:.9rem;line-height:1.55}
+#wbc-differential-identification-lab .wi-label{fill:#e7f2fc;font-size:12px}
+#wbc-differential-identification-lab .wi-option{display:block;width:100%;text-align:left;margin:7px 0}
+#wbc-differential-identification-lab .wi-feedback{padding:13px;border-radius:12px;background:#102d40;border:1px solid #3b687d;margin-top:12px;min-height:48px}
+#wbc-differential-identification-lab button:focus-visible{outline:3px solid var(--wi-gold);outline-offset:3px}
+@media(max-width:680px){#wbc-differential-identification-lab .wi-grid{grid-template-columns:1fr}}
+</style>
+<div class="wi-kicker">Hematology · WBC Morphology & Differential Lab 04</div>
+<h2 id="wbcid-title">WBC Differential & Abnormal Leukocyte Identification</h2>
+<p class="wi-lead">इस practical lab में granulocyte maturation, left shift, reactive/toxic changes और abnormal-cell flags को समझेंगे। Morphology को हमेशा clinical context, CBC, analyzer flags और validated smear-review criteria के साथ correlate करना है।</p>
+<div class="wi-grid">
+<div class="wi-card">
+<h3>1 · Neutrophil maturation pathway</h3>
+<div class="wi-diagram"><svg viewBox="0 0 620 235" role="img" aria-label="Neutrophil maturation sequence from myeloblast to promyelocyte, myelocyte, metamyelocyte, band and segmented neutrophil">
+<defs><marker id="wiArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#65ddeb"/></marker></defs>
+<path d="M72 100 H548" stroke="#65ddeb" stroke-width="2.5" marker-end="url(#wiArrow)"/>
+<g transform="translate(58 94)"><circle r="30" fill="#e8c1e4" stroke="#f7e3f3" stroke-width="2"/><circle r="18" fill="#594d88"/><circle cx="5" cy="-4" r="3" fill="#a99ad4"/></g>
+<g transform="translate(158 94)"><circle r="30" fill="#e7b8d9" stroke="#f7e3f3" stroke-width="2"/><circle r="20" fill="#51447e"/><g fill="#a89acb"><circle cx="-10" cy="-8" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="4" cy="-12" r="2"/></g></g>
+<g transform="translate(258 94)"><circle r="30" fill="#e9bfdc" stroke="#f7e3f3" stroke-width="2"/><ellipse rx="17" ry="20" fill="#51447e"/><g fill="#a89acb"><circle cx="-9" cy="8" r="2"/><circle cx="8" cy="-8" r="2"/><circle cx="0" cy="10" r="2"/></g></g>
+<g transform="translate(358 94)"><circle r="30" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="2"/><path d="M-15 -10 Q-3 -24 9 -10 Q18 0 5 12 Q-8 22 -16 8Z" fill="#51447e"/></g>
+<g transform="translate(458 94)"><circle r="30" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="2"/><path d="M-17 -7 Q-3 -23 12 -8 Q23 4 8 13 Q-7 20 -17 7" fill="none" stroke="#51447e" stroke-width="10" stroke-linecap="round"/></g>
+<g transform="translate(558 94)"><circle r="30" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="2"/><g fill="#51447e"><ellipse cx="-12" cy="-3" rx="9" ry="12"/><ellipse cx="0" cy="5" rx="8" ry="11"/><ellipse cx="13" cy="-4" rx="8" ry="11"/></g><path d="M-5 -1 Q0 3 5 0" stroke="#51447e" stroke-width="5" fill="none"/></g>
+<g class="wi-label" text-anchor="middle"><text x="58" y="151">Myeloblast</text><text x="158" y="151">Promyelocyte</text><text x="258" y="151">Myelocyte</text><text x="358" y="151">Metamyelocyte</text><text x="458" y="151">Band</text><text x="558" y="151">Segmented</text><text x="310" y="205">Nucleus: round → indented → band-shaped → segmented</text></g>
+</svg></div>
+<p class="wi-muted">Schematic only. Granule appearance, nuclear chromatin and cell size change across stages. Myelocyte is the last stage normally capable of mitosis; later stages mature without further division.</p>
+</div>
+<div class="wi-card">
+<h3>2 · Left shift: what does it mean?</h3>
+<div class="wi-diagram"><svg viewBox="0 0 560 230" role="img" aria-label="Comparison of a mature neutrophil distribution and a left-shift pattern with increased immature granulocytes">
+<rect x="12" y="12" width="536" height="206" rx="12" fill="#0b1a2a" stroke="#35516c"/>
+<g class="wi-label"><text x="145" y="38" text-anchor="middle">Predominantly mature</text><text x="414" y="38" text-anchor="middle">Left-shift pattern</text></g>
+<g transform="translate(145 104)"><g fill="#e8bfdc" stroke="#f7e3f3" stroke-width="2"><circle cx="-38" cy="-12" r="25"/><circle cx="30" cy="-12" r="25"/><circle cx="-4" cy="38" r="25"/></g><g fill="#51447e"><path d="M-52 -14 q12 -18 24 0 q-12 18 -24 0 M16 -14 q12 -18 24 0 q-12 18 -24 0 M-18 36 q12 -18 24 0 q-12 18 -24 0"/></g></g>
+<g transform="translate(414 104)"><g fill="#e8bfdc" stroke="#f7e3f3" stroke-width="2"><circle cx="-48" cy="-12" r="25"/><circle cx="18" cy="-12" r="25"/><circle cx="-12" cy="38" r="25"/></g><g fill="#51447e"><ellipse cx="-48" cy="-12" rx="13" ry="16"/><path d="M6 -18 Q18 -30 31 -14 Q40 0 22 9 Q7 14 2 0Z"/><path d="M-28 34 Q-13 10 1 27 Q12 41 -6 51 Q-22 57 -28 34Z"/></g></g>
+<g class="wi-label" text-anchor="middle"><text x="145" y="190">Mature forms dominate</text><text x="414" y="190">Immature granulocytes increased</text></g>
+</svg></div>
+<p class="wi-muted"><b>Left shift</b> means increased immature neutrophil-lineage forms in peripheral blood (often bands; depending on context and severity, earlier forms). Interpret with infection/inflammation, marrow response, medication and clinical context. A left shift is not a diagnosis by itself.</p>
+</div>
+</div>
+<div class="wi-card">
+<h3>3 · Abnormal/reactive neutrophil changes</h3>
+<div class="wi-grid">
+<div class="wi-card"><div class="wi-diagram"><svg viewBox="0 0 240 150" role="img" aria-label="Toxic granulation schematic with coarse dark cytoplasmic granules"><circle cx="120" cy="72" r="51" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="3"/><path d="M91 63 Q104 36 122 58 Q139 75 116 91 Q94 103 91 63" fill="#51447e"/><g fill="#59436f"><circle cx="80" cy="47" r="4"/><circle cx="145" cy="40" r="5"/><circle cx="157" cy="79" r="4"/><circle cx="92" cy="105" r="5"/><circle cx="132" cy="112" r="4"/><circle cx="110" cy="33" r="4"/></g></svg></div><h4>Toxic granulation</h4><p class="wi-muted">Coarse, prominent cytoplasmic granules. Can occur in significant inflammation/infection and other stress states.</p></div>
+<div class="wi-card"><div class="wi-diagram"><svg viewBox="0 0 240 150" role="img" aria-label="Dohle body schematic showing pale blue peripheral cytoplasmic inclusion"><circle cx="120" cy="72" r="51" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="3"/><path d="M89 62 Q104 35 126 57 Q142 77 117 92 Q93 105 89 62" fill="#51447e"/><path d="M137 92 Q151 72 167 91 Q156 109 139 105Z" fill="#6bbbd0" stroke="#c5f2fa" stroke-width="2"/></svg></div><h4>Döhle bodies</h4><p class="wi-muted">Pale blue peripheral cytoplasmic inclusions; may accompany toxic change.</p></div>
+<div class="wi-card"><div class="wi-diagram"><svg viewBox="0 0 240 150" role="img" aria-label="Cytoplasmic vacuolation schematic"><circle cx="120" cy="72" r="51" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="3"/><path d="M89 62 Q104 35 126 57 Q142 77 117 92 Q93 105 89 62" fill="#51447e"/><g fill="#102d40" stroke="#fff" stroke-width="1.5"><circle cx="145" cy="49" r="7"/><circle cx="151" cy="91" r="9"/><circle cx="94" cy="94" r="6"/></g></svg></div><h4>Vacuolation</h4><p class="wi-muted">Cytoplasmic vacuoles may be seen in reactive states; specimen delay/artifact must also be considered.</p></div>
+<div class="wi-card"><div class="wi-diagram"><svg viewBox="0 0 240 150" role="img" aria-label="Hypersegmented neutrophil schematic with six nuclear lobes"><circle cx="120" cy="72" r="51" fill="#e8bfdc" stroke="#f7e3f3" stroke-width="3"/><g fill="#51447e"><circle cx="78" cy="69" r="12"/><circle cx="98" cy="48" r="12"/><circle cx="122" cy="46" r="12"/><circle cx="145" cy="57" r="12"/><circle cx="153" cy="83" r="12"/><circle cx="128" cy="99" r="12"/></g><g stroke="#51447e" stroke-width="5"><path d="M88 63 L91 56 M109 47 L112 46 M134 51 L138 56 M150 69 L151 73 M143 92 L136 95"/></g></svg></div><h4>Hypersegmentation</h4><p class="wi-muted">Neutrophils with increased nuclear lobes; may support a megaloblastic pattern when correlated with macro-ovalocytes and relevant tests.</p></div>
+</div>
+<p class="wi-muted">All cell drawings are conceptual vector schematics. Actual staining, focus, cell orientation and artifacts affect appearance. Use validated morphology criteria and supervised review.</p>
+</div>
+<div class="wi-grid">
+<div class="wi-card">
+<h3>4 · Reactive lymphocyte vs blast: cautious approach</h3>
+<div class="wi-diagram"><svg viewBox="0 0 520 190" role="img" aria-label="Conceptual comparison of reactive lymphocyte with abundant basophilic cytoplasm and a blast with high nuclear to cytoplasmic ratio">
+<g transform="translate(130 86)"><circle r="59" fill="#d9b4df" stroke="#f7e3f3" stroke-width="3"/><circle cx="-6" cy="-5" r="34" fill="#51447e"/><path d="M-48 20 Q-15 45 35 28" stroke="#4f93bb" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="34" cy="25" r="3" fill="#f2d8ed"/></g>
+<g transform="translate(390 86)"><circle r="50" fill="#e4b9d8" stroke="#f7e3f3" stroke-width="3"/><circle cx="0" cy="0" r="39" fill="#51447e"/><circle cx="-9" cy="-10" r="4" fill="#a99ad4"/><circle cx="12" cy="10" r="3" fill="#a99ad4"/></g>
+<g class="wi-label" text-anchor="middle"><text x="130" y="165">Reactive lymphocyte</text><text x="390" y="165">Blast-like cell</text></g></svg></div>
+<p class="wi-muted">Reactive lymphocytes can show abundant basophilic cytoplasm and variable shapes. Blasts may show a high nuclear-to-cytoplasmic ratio and immature chromatin, but morphology overlaps. Do not diagnose leukemia from a diagram or one cell—follow urgent escalation, expert review and flow cytometry/marrow work-up when indicated.</p>
+</div>
+<div class="wi-card">
+<h3>5 · Differential count: essentials</h3>
+<ul><li>Count and classify WBCs using the lab's validated differential procedure.</li><li>Report absolute counts where required: absolute count = total WBC × percentage / 100.</li><li>ANC commonly includes segmented neutrophils plus bands where the laboratory protocol defines them.</li><li>Correlate relative percentages with absolute counts; a percentage alone can mislead.</li><li>Unclassified, atypical or suspicious cells require review/escalation under SOP.</li></ul>
+<p class="wi-muted">Differential percentages and reference intervals depend on age, method and laboratory population. Use the local validated reference interval.</p>
+</div>
+</div>
+<div class="wi-card">
+<h3>6 · Interactive identification challenge</h3>
+<div class="wi-tabs" role="group" aria-label="Select WBC morphology case"><button type="button" data-wcase="0" aria-pressed="true">Case 1 · Toxic change</button><button type="button" data-wcase="1" aria-pressed="false">Case 2 · Left shift</button><button type="button" data-wcase="2" aria-pressed="false">Case 3 · Hypersegmentation</button></div>
+<p id="wi-question">Neutrophils show coarse dark cytoplasmic granules with pale blue inclusions. Which description best fits?</p>
+<div id="wi-options"><button class="wi-option" type="button" data-wanswer="0">A. Toxic change pattern</button><button class="wi-option" type="button" data-wanswer="1">B. Typical resting neutrophils</button><button class="wi-option" type="button" data-wanswer="2">C. Eosinophilia</button></div>
+<div id="wi-feedback" class="wi-feedback" aria-live="polite">एक विकल्प चुनो—फिर reasoning पढ़ो।</div>
+</div>
+<p class="wi-muted" style="margin-top:14px">Educational content only. Suspected blasts, acute leukemia, severe cytopenias or other critical morphology findings must be handled through the laboratory's critical-result and escalation SOP by qualified personnel.</p>
+<script>
+(()=>{const r=document.getElementById('wbc-differential-identification-lab');if(!r||r.dataset.ready)return;r.dataset.ready='1';const cases=[
+{q:'Neutrophils show coarse dark cytoplasmic granules with pale blue inclusions. Which description best fits?',o:['Toxic change pattern','Typical resting neutrophils','Eosinophilia'],a:0,why:'Coarse toxic granulation with Döhle bodies can occur together in reactive/toxic neutrophil change. Correlate with clinical context and specimen quality.'},
+{q:'Peripheral blood shows increased bands and other immature granulocyte forms. What is the descriptive term?',o:['Left shift','Hypersegmentation','Lymphocytosis'],a:0,why:'An increased proportion of immature neutrophil-lineage forms is described as a left shift. It is a pattern, not a diagnosis.'},
+{q:'Neutrophils have markedly increased nuclear lobes and the smear also shows macro-ovalocytes. Which pattern should be considered?',o:['Megaloblastic morphology pattern','Iron deficiency morphology pattern','Platelet clumping'],a:0,why:'Hypersegmented neutrophils with macro-ovalocytes can support a megaloblastic pattern; correlate with B12/folate and other relevant investigations.'}
+];let active=0;function render(){const c=cases[active];r.querySelectorAll('[data-wcase]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.wcase)===active)));r.querySelector('#wi-question').textContent=c.q;r.querySelector('#wi-options').innerHTML=c.o.map((v,i)=>'<button class="wi-option" type="button" data-wanswer="'+i+'">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');r.querySelector('#wi-feedback').textContent='एक विकल्प चुनो—फिर reasoning पढ़ो।'}r.querySelectorAll('[data-wcase]').forEach(b=>b.addEventListener('click',()=>{active=Number(b.dataset.wcase);render()}));r.querySelector('#wi-options').addEventListener('click',e=>{const b=e.target.closest('[data-wanswer]');if(!b)return;const c=cases[active],ok=Number(b.dataset.wanswer)===c.a;r.querySelector('#wi-feedback').textContent=(ok?'✓ सही। ':'अभी सही नहीं। ')+c.why;r.querySelectorAll('[data-wanswer]').forEach(x=>x.disabled=true)});render()})();
+</script>
+</section>
+
 </body></html>
