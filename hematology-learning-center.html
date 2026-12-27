@@ -1693,4 +1693,100 @@ const qs=[
 </script>
 </section>
 
+
+<section id="cbc-analyzer-visual-atlas" class="hq-cbc-atlas" aria-labelledby="cbc-atlas-title">
+<style>
+.hq-cbc-atlas{--ca-bg:#091526;--ca-panel:#10243a;--ca-line:#29445f;--ca-ink:#edf6ff;--ca-muted:#a9bfd3;--ca-cyan:#55d9e8;--ca-gold:#ffcf70;margin:34px auto;padding:clamp(18px,3vw,32px);max-width:1180px;border:1px solid #31506d;border-radius:24px;background:radial-gradient(circle at 90% 0%,#153653 0,transparent 34%),linear-gradient(145deg,#081321,#0d1e32);color:var(--ca-ink);box-shadow:0 20px 55px #02091455}
+.hq-cbc-atlas *{box-sizing:border-box}.hq-cbc-atlas .ca-kicker{color:var(--ca-cyan);font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hq-cbc-atlas h2{font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.15;margin:.45rem 0}.hq-cbc-atlas .ca-lead{color:var(--ca-muted);max-width:850px;line-height:1.7}.hq-cbc-atlas .ca-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.hq-cbc-atlas .ca-tabs button{border:1px solid #45627d;background:#10243a;color:#d9e9f8;border-radius:999px;padding:10px 15px;font-weight:750;cursor:pointer}.hq-cbc-atlas .ca-tabs button[aria-selected=true]{background:var(--ca-cyan);border-color:var(--ca-cyan);color:#05202b}.hq-cbc-atlas .ca-panel{background:#0c1b2d;border:1px solid var(--ca-line);border-radius:18px;padding:clamp(14px,2vw,22px)}.hq-cbc-atlas .ca-panel[hidden]{display:none}.hq-cbc-atlas .ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}.hq-cbc-atlas .ca-visual{background:linear-gradient(160deg,#102b43,#091827);border:1px solid #294b68;border-radius:15px;padding:12px;min-width:0}.hq-cbc-atlas svg{display:block;width:100%;height:auto;max-height:330px}.hq-cbc-atlas .ca-copy h3{margin:.15rem 0 .65rem;font-size:1.2rem}.hq-cbc-atlas .ca-copy p,.hq-cbc-atlas .ca-copy li{color:#c3d4e4;line-height:1.65}.hq-cbc-atlas .ca-copy ul{padding-left:1.2rem}.hq-cbc-atlas .ca-note{border-left:3px solid var(--ca-gold);background:#352c1c55;padding:11px 14px;border-radius:0 10px 10px 0;color:#f6e6c4;margin-top:14px;line-height:1.55}.hq-cbc-atlas .ca-label{font-size:12px;fill:#dcecff}.hq-cbc-atlas .ca-flow{stroke-dasharray:7 8;animation:caFlow 2.4s linear infinite}.hq-cbc-atlas .ca-pulse{animation:caPulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.hq-cbc-atlas .ca-bottom{margin-top:18px;padding:16px;border:1px solid #35536d;border-radius:15px;background:#10243a}.hq-cbc-atlas .ca-bottom strong{color:var(--ca-cyan)}.hq-cbc-atlas .ca-mini{font-size:.9rem;color:#a9bfd3}.hq-cbc-atlas .ca-hist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.hq-cbc-atlas .ca-hist figure{margin:0;background:#0c1b2d;border:1px solid #29445f;border-radius:13px;padding:10px}.hq-cbc-atlas .ca-hist figcaption{font-size:.88rem;color:#d6e7f7;text-align:center;margin-top:6px}.hq-cbc-atlas .ca-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}.hq-cbc-atlas .ca-step{padding:12px;border-radius:12px;background:#10243a;border:1px solid #35536d;text-align:center;color:#d7e8f7;font-size:.9rem}.hq-cbc-atlas .ca-step b{display:block;color:var(--ca-cyan);margin-bottom:4px}.hq-cbc-atlas .ca-disclaimer{font-size:.82rem;color:#93abc1;margin-top:14px}.hq-cbc-atlas button:focus-visible{outline:3px solid #ffcf70;outline-offset:3px}
+@keyframes caFlow{to{stroke-dashoffset:-30}}@keyframes caPulse{50%{opacity:.35;transform:scale(1.18)}}@media(max-width:700px){.hq-cbc-atlas .ca-grid{grid-template-columns:1fr}.hq-cbc-atlas .ca-hist{grid-template-columns:1fr}.hq-cbc-atlas .ca-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){.hq-cbc-atlas .ca-flow,.hq-cbc-atlas .ca-pulse{animation:none}}
+</style>
+<div class="ca-kicker">Hematology · Visual learning atlas 01</div>
+<h2 id="cbc-atlas-title">CBC Analyzer: अंदर क्या होता है?</h2>
+<p class="ca-lead">CBC analyzer एक ही सिद्धांत से सभी parameters नहीं मापता। अलग-अलग channels और technologies मिलकर RBC, WBC, platelet और hemoglobin data तैयार करते हैं। नीचे tabs चुनकर हर principle का schematic देखो।</p>
+<div class="ca-tabs" role="tablist" aria-label="CBC analyzer principles">
+<button type="button" role="tab" id="ca-tab-imp" aria-controls="ca-panel-imp" aria-selected="true">1. Impedance</button>
+<button type="button" role="tab" id="ca-tab-opt" aria-controls="ca-panel-opt" aria-selected="false">2. Optical / Flow</button>
+<button type="button" role="tab" id="ca-tab-hb" aria-controls="ca-panel-hb" aria-selected="false">3. Hb photometry</button>
+<button type="button" role="tab" id="ca-tab-graphs" aria-controls="ca-panel-graphs" aria-selected="false">4. Histograms</button>
+</div>
+<div class="ca-panel" id="ca-panel-imp" role="tabpanel" aria-labelledby="ca-tab-imp">
+<div class="ca-grid">
+<div class="ca-visual">
+<svg viewBox="0 0 620 310" role="img" aria-label="Electrical impedance schematic showing cells passing through an aperture between electrodes">
+<defs><linearGradient id="caAperture" x2="0" y2="1"><stop stop-color="#1d5673"/><stop offset="1" stop-color="#102c45"/></linearGradient></defs>
+<rect x="18" y="35" width="584" height="220" rx="18" fill="#0a1929" stroke="#294b68"/>
+<path d="M55 92 H250 Q280 92 280 124 V166 Q280 198 250 198 H55" fill="none" stroke="#55d9e8" stroke-width="5" opacity=".8"/>
+<path d="M565 92 H370 Q340 92 340 124 V166 Q340 198 370 198 H565" fill="none" stroke="#55d9e8" stroke-width="5" opacity=".8"/>
+<rect x="272" y="103" width="76" height="84" rx="10" fill="url(#caAperture)" stroke="#ffcf70" stroke-width="2"/>
+<path d="M30 145 H590" stroke="#45627d" stroke-width="2" stroke-dasharray="5 7"/>
+<g fill="#ef8e83" stroke="#ffd4cd" stroke-width="1.5"><circle class="ca-pulse" cx="130" cy="145" r="13"/><circle cx="208" cy="145" r="8"/><circle cx="405" cy="145" r="17"/><circle cx="492" cy="145" r="11"/></g>
+<path class="ca-flow" d="M82 145 H530" stroke="#ffcf70" stroke-width="3" fill="none"/>
+<g class="ca-label"><text x="40" y="72">Electrode (+)</text><text x="472" y="72">Electrode (−)</text><text x="310" y="91" text-anchor="middle">Aperture</text><text x="310" y="225" text-anchor="middle">Conductive diluent + cell passage</text><text x="310" y="278" text-anchor="middle">Cell गुजरता है → electrical resistance में brief pulse</text></g>
+</svg>
+</div>
+<div class="ca-copy"><h3>Electrical impedance / Coulter principle</h3>
+<p>Cells को conductive electrolyte में suspend करके छोटे aperture से pass कराया जाता है। Cell के गुजरने पर electrical resistance momentarily बदलता है और pulse बनता है।</p>
+<ul><li><b>Pulse count:</b> events की संख्या से cell count का अनुमान।</li><li><b>Pulse amplitude:</b> सामान्यतः cell volume से संबंधित।</li><li><b>Distribution:</b> volume data से RBC/PLT histograms बन सकते हैं।</li></ul>
+<div class="ca-note">याद रखो: impedance pulse cell की identity या disease का नाम नहीं बताता। Overlap, fragments, giant platelets, clumping और instrument-specific thresholds interpretation को प्रभावित कर सकते हैं।</div></div>
+</div>
+</div>
+<div class="ca-panel" id="ca-panel-opt" role="tabpanel" aria-labelledby="ca-tab-opt" hidden>
+<div class="ca-grid">
+<div class="ca-visual">
+<svg viewBox="0 0 620 310" role="img" aria-label="Optical flow analysis schematic with cells moving through a laser interrogation point and scattered light detectors">
+<rect x="20" y="35" width="580" height="230" rx="18" fill="#0a1929" stroke="#294b68"/>
+<path d="M48 145 H570" stroke="#55d9e8" stroke-width="30" opacity=".13"/><path d="M48 145 H570" stroke="#55d9e8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="255" y="92" width="110" height="106" rx="18" fill="#153a55" stroke="#55d9e8" stroke-width="2"/>
+<path d="M65 145 H300" stroke="#ffcf70" stroke-width="4"/><path d="M300 145 L455 65 M300 145 L455 225 M300 145 H555" stroke="#ffcf70" stroke-width="3" fill="none"/>
+<path class="ca-flow" d="M65 145 H300" stroke="#fff0b5" stroke-width="3" fill="none"/>
+<circle cx="300" cy="145" r="13" fill="#ef8e83" stroke="#ffe0da" stroke-width="2"/>
+<g fill="#55d9e8"><rect x="452" y="47" width="54" height="28" rx="7"/><rect x="452" y="211" width="54" height="28" rx="7"/><rect x="550" y="132" width="38" height="26" rx="7"/></g>
+<g class="ca-label"><text x="310" y="78" text-anchor="middle">Laser interrogation point</text><text x="478" y="39" text-anchor="middle">Side scatter</text><text x="478" y="257" text-anchor="middle">Forward scatter</text><text x="566" y="120" text-anchor="middle">Detector</text><text x="310" y="290" text-anchor="middle">Optical signals → classification algorithms / scattergram</text></g>
+</svg>
+</div>
+<div class="ca-copy"><h3>Optical / flow-based cell analysis</h3>
+<p>Cells controlled fluid stream में optical detection zone से गुजरते हैं। Laser/light interaction से forward- और side-scatter जैसे signals मिल सकते हैं; कुछ systems fluorescence या additional channels भी उपयोग करते हैं।</p>
+<ul><li><b>Forward scatter:</b> कई platforms पर approximate size-related information।</li><li><b>Side scatter:</b> internal complexity / granularity से संबंधित information।</li><li><b>Fluorescence:</b> nucleic-acid या reagent-dependent signal; platform के अनुसार उपयोग।</li></ul>
+<div class="ca-note">हर analyzer का scattergram और gating अलग हो सकता है। किसी एक diagram को सभी brands का exact channel map न समझें। Flags को clinical context और smear से correlate करना पड़ता है।</div></div>
+</div>
+</div>
+<div class="ca-panel" id="ca-panel-hb" role="tabpanel" aria-labelledby="ca-tab-hb" hidden>
+<div class="ca-grid">
+<div class="ca-visual">
+<svg viewBox="0 0 620 310" role="img" aria-label="Hemoglobin photometry schematic showing lysed sample, light source, cuvette and photodetector">
+<rect x="20" y="35" width="580" height="230" rx="18" fill="#0a1929" stroke="#294b68"/>
+<rect x="48" y="108" width="95" height="80" rx="12" fill="#183c55" stroke="#55d9e8"/><text x="95" y="143" text-anchor="middle" class="ca-label">Reagent +</text><text x="95" y="161" text-anchor="middle" class="ca-label">sample</text>
+<path d="M143 148 H226" stroke="#ffcf70" stroke-width="4"/><path d="M143 148 H226" class="ca-flow" stroke="#fff0b5" stroke-width="3"/>
+<rect x="226" y="85" width="110" height="126" rx="9" fill="#17344b" stroke="#ffcf70" stroke-width="2"/><rect x="238" y="99" width="86" height="98" rx="5" fill="#8a4e72" opacity=".7"/><text x="281" y="229" text-anchor="middle" class="ca-label">Cuvette</text>
+<path d="M336 148 H430" stroke="#55d9e8" stroke-width="5"/><path d="M336 148 H430" class="ca-flow" stroke="#d6fbff" stroke-width="3"/>
+<rect x="430" y="105" width="68" height="86" rx="10" fill="#1d5673" stroke="#55d9e8"/><text x="464" y="143" text-anchor="middle" class="ca-label">Photo</text><text x="464" y="160" text-anchor="middle" class="ca-label">detector</text>
+<rect x="525" y="115" width="54" height="65" rx="8" fill="#183c55" stroke="#55d9e8"/><path d="M498 148 H525" stroke="#55d9e8" stroke-width="3"/><text x="552" y="205" text-anchor="middle" class="ca-label">Signal</text>
+<g class="ca-label"><text x="95" y="88" text-anchor="middle">Lysis / reaction</text><text x="281" y="65" text-anchor="middle">Hb-containing solution</text><text x="281" y="290" text-anchor="middle">Absorbance is converted to Hb concentration using calibration</text></g>
+</svg>
+</div>
+<div class="ca-copy"><h3>Hemoglobin photometry</h3>
+<p>RBCs को reagent से lyse करके hemoglobin को measurable coloured compound में बदला जाता है। Photometer selected wavelength पर absorbance मापता है; calibration और method-specific conversion से Hb concentration report होती है।</p>
+<ul><li>Beer–Lambert relationship का आधार: absorbance, concentration और optical path length से संबंधित है।</li><li>Modern analyzers अक्सर cyanide-free reagent systems उपयोग करते हैं; exact chemistry platform पर निर्भर है।</li><li>Hb result से MCH और MCHC जैसे calculated indices भी प्रभावित होते हैं।</li></ul>
+<div class="ca-note">Lipemia, extreme leukocytosis, sample contamination और method-specific interference Hb को प्रभावित कर सकते हैं। Unexpected result पर analyzer instructions, QC status और specimen quality देखें।</div></div>
+</div>
+</div>
+<div class="ca-panel" id="ca-panel-graphs" role="tabpanel" aria-labelledby="ca-tab-graphs" hidden>
+<div class="ca-copy"><h3>Histograms: distribution पढ़ना सीखो</h3><p>Histogram cell-volume distribution दिखाता है। यह morphology का substitute नहीं है; abnormal shape, inclusions और cell identification के लिए smear review आवश्यक हो सकता है।</p></div>
+<div class="ca-hist">
+<figure><svg viewBox="0 0 300 190" role="img" aria-label="Schematic RBC volume histogram with a single bell-shaped distribution"><path d="M28 15 V155 H282" stroke="#9db5ca" stroke-width="2" fill="none"/><path d="M30 153 C75 153 80 140 100 90 C120 35 155 25 178 68 C202 112 215 150 280 153" stroke="#55d9e8" stroke-width="4" fill="none"/><text x="150" y="180" text-anchor="middle" class="ca-label">Cell volume →</text><text x="35" y="14" class="ca-label">Count</text></svg><figcaption>Illustrative RBC distribution</figcaption></figure>
+<figure><svg viewBox="0 0 300 190" role="img" aria-label="Schematic platelet volume histogram"><path d="M28 15 V155 H282" stroke="#9db5ca" stroke-width="2" fill="none"/><path d="M30 153 C42 45 65 32 88 80 C112 128 145 151 280 153" stroke="#ffcf70" stroke-width="4" fill="none"/><text x="150" y="180" text-anchor="middle" class="ca-label">Platelet volume →</text><text x="35" y="14" class="ca-label">Count</text></svg><figcaption>Illustrative PLT distribution</figcaption></figure>
+<figure><svg viewBox="0 0 300 190" role="img" aria-label="Schematic WBC differential scattergram with three separated illustrative clusters"><path d="M28 15 V155 H282" stroke="#9db5ca" stroke-width="2" fill="none"/><g fill="#55d9e8"><circle cx="78" cy="118" r="5"/><circle cx="88" cy="106" r="5"/><circle cx="97" cy="123" r="5"/><circle cx="105" cy="111" r="5"/></g><g fill="#ffcf70"><circle cx="158" cy="70" r="5"/><circle cx="169" cy="62" r="5"/><circle cx="179" cy="76" r="5"/><circle cx="166" cy="84" r="5"/></g><g fill="#ef8e83"><circle cx="225" cy="115" r="5"/><circle cx="235" cy="103" r="5"/><circle cx="245" cy="119" r="5"/><circle cx="252" cy="108" r="5"/></g><text x="150" y="180" text-anchor="middle" class="ca-label">Signal 1 →</text><text x="35" y="14" class="ca-label">Signal 2</text></svg><figcaption>Illustrative WBC scattergram</figcaption></figure>
+</div>
+<div class="ca-note">ये teaching schematics हैं, किसी वास्तविक patient report या specific analyzer के reference plots नहीं। Exact axes, gates, flags और reference intervals manufacturer/model पर निर्भर होते हैं।</div>
+</div>
+<div class="ca-bottom"><strong>Analyzer से report तक — सही review sequence</strong>
+<div class="ca-steps"><div class="ca-step"><b>01 · Specimen</b>Correct tube, mixing, clot check, acceptability</div><div class="ca-step"><b>02 · Run + QC</b>Calibration / controls और analyzer status</div><div class="ca-step"><b>03 · Review flags</b>Delta check, histogram, scattergram, plausibility</div><div class="ca-step"><b>04 · Correlate</b>Smear review / repeat / escalation as SOP requires</div></div>
+<p class="ca-mini">Lab principle: कोई flag अपने-आप diagnosis नहीं है। Result release local SOP, validated criteria, QC acceptance और qualified review के अनुसार होना चाहिए।</p>
+</div>
+<p class="ca-disclaimer">Educational schematic only. Analyzer designs, reagents, channels, flag logic and reporting rules vary by manufacturer and laboratory validation.</p>
+<script>
+(()=>{const root=document.getElementById('cbc-analyzer-visual-atlas');if(!root||root.dataset.tabsReady)return;root.dataset.tabsReady='1';const tabs=[...root.querySelectorAll('[role="tab"]')],panels=tabs.map(t=>root.querySelector('#'+t.getAttribute('aria-controls')));function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;panels[n].hidden=n!==i;});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;activate(n);tabs[n].focus();}});});activate(0);})();
+</script>
+</section>
+
 </body></html>
