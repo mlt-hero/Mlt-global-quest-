@@ -742,4 +742,112 @@ renderPath();
 r.querySelectorAll('[data-hm-answer]').forEach(b=>b.addEventListener('click',()=>{const good=b.dataset.hmAnswer==='b';r.querySelector('#hm-quiz-feedback').textContent=good?'Correct. A low or inappropriately normal reticulocyte response suggests production is inadequate relative to the degree of anaemia. Next, correlate iron status, B12 / folate, renal function, inflammation, medications and marrow context.':'Not correct. Reticulocytes help assess marrow response. Low or inappropriately normal reticulocytes in anaemia point toward an inadequate production response; they do not prove a specific cause.';r.querySelectorAll('[data-hm-answer]').forEach(x=>x.disabled=true)}));
 })();
 </script>
-\n</body></html>
+\n
+<section class="section" id="rbc-wbc-maturation-lab">
+<style>
+#rbc-wbc-maturation-lab .mw-shell{background:linear-gradient(145deg,#102b43,#091a2b);border:1px solid #345a76;border-radius:20px;padding:17px;margin:14px 0;overflow:hidden}
+#rbc-wbc-maturation-lab .mw-kicker{font-size:10px;letter-spacing:1.6px;color:#75e6ed;font-weight:900}
+#rbc-wbc-maturation-lab .mw-tabs,#rbc-wbc-maturation-lab .mw-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#rbc-wbc-maturation-lab button{cursor:pointer}
+#rbc-wbc-maturation-lab .mw-btn{border:1px solid #456985;border-radius:11px;background:#102b42;color:#eaf6ff;padding:9px 12px;font-size:11px;font-weight:800}
+#rbc-wbc-maturation-lab .mw-btn[aria-pressed=true]{background:linear-gradient(110deg,#176477,#514b8d);border-color:#8beaf0}
+#rbc-wbc-maturation-lab .mw-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(245px,.85fr);gap:12px}
+#rbc-wbc-maturation-lab .mw-visual{min-height:300px;border:1px solid #345a76;border-radius:16px;background:radial-gradient(circle at 50% 45%,#1b4560,#071526 75%);display:grid;place-items:center;position:relative;padding:12px}
+#rbc-wbc-maturation-lab .mw-visual svg{width:100%;max-width:520px;height:auto;max-height:300px}
+#rbc-wbc-maturation-lab .mw-tag{position:absolute;top:11px;left:13px;color:#9beef0;font-size:9px;letter-spacing:1.4px;font-weight:900}
+#rbc-wbc-maturation-lab .mw-copy{border:1px solid #34536e;border-radius:15px;padding:15px;background:#0b1d30}
+#rbc-wbc-maturation-lab .mw-copy h3{color:#8beaf0;font-size:19px}
+#rbc-wbc-maturation-lab .mw-copy p{font-size:12px;color:#bfd0df}
+#rbc-wbc-maturation-lab .mw-facts{display:grid;gap:7px;margin-top:12px}
+#rbc-wbc-maturation-lab .mw-facts div{padding:9px 10px;border-radius:9px;background:#142d45;font-size:10px;color:#c8d9e8}
+#rbc-wbc-maturation-lab .mw-facts b{color:#ffe0a0}
+#rbc-wbc-maturation-lab .mw-stage-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+#rbc-wbc-maturation-lab .mw-stage-list button{min-height:68px;text-align:left;border:1px solid #35546e;border-radius:10px;padding:8px;background:#0b1e30;color:#dceaf6;font-size:10px}
+#rbc-wbc-maturation-lab .mw-stage-list button[aria-pressed=true]{border-color:#7ce4ec;background:#173d55;box-shadow:0 0 0 1px #65e2eb35}
+#rbc-wbc-maturation-lab .mw-stage-list small{display:block;color:#8fe8ef;font-weight:900;margin-bottom:3px}
+#rbc-wbc-maturation-lab .mw-info{background:#091a2a;border:1px solid #294963;border-radius:12px;padding:12px;color:#d5e7f5;font-size:12px;min-height:65px}
+#rbc-wbc-maturation-lab .mw-compare{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+#rbc-wbc-maturation-lab .mw-compare th,#rbc-wbc-maturation-lab .mw-compare td{padding:9px;border-bottom:1px solid #294963;text-align:left;vertical-align:top}
+#rbc-wbc-maturation-lab .mw-compare th{color:#8de8ef}
+#rbc-wbc-maturation-lab .mw-callout{border-left:3px solid #ffd28a;background:#1c2b3b;padding:11px 13px;border-radius:8px;color:#d9e7f2;font-size:11px;margin-top:12px}
+@media(max-width:760px){#rbc-wbc-maturation-lab .mw-layout{grid-template-columns:1fr}#rbc-wbc-maturation-lab .mw-stage-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){#rbc-wbc-maturation-lab .mw-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#rbc-wbc-maturation-lab *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<div class="section-head"><div><h2>🔬 RBC & WBC Maturation Morphology Lab</h2><p>Stage-by-stage cell development, labelled schematic morphology and peripheral-smear correlation.</p></div><span class="status live">Interactive masterclass</span></div>
+<div class="mw-shell">
+<div class="mw-kicker">01 · SELECT A CELL LINEAGE</div>
+<div class="mw-tabs" role="group" aria-label="Choose cell maturation lineage">
+<button class="mw-btn" data-mw-line="rbc" aria-pressed="true">🔴 Erythroid series</button>
+<button class="mw-btn" data-mw-line="wbc" aria-pressed="false">🟣 Neutrophil series</button>
+</div>
+<div class="mw-layout">
+<div class="mw-visual"><span class="mw-tag" id="mw-visual-tag">ERYTHROID · SCHEMATIC CELL</span><svg id="mw-cell-svg" viewBox="0 0 520 310" role="img" aria-label="Educational schematic of a selected blood cell maturation stage"></svg></div>
+<div class="mw-copy"><div class="mw-kicker" id="mw-stage-number">STAGE 01</div><h3 id="mw-stage-title">Proerythroblast</h3><p id="mw-stage-summary">Large early erythroid precursor with a prominent nucleus and deeply basophilic cytoplasm.</p><div class="mw-facts" id="mw-stage-facts"></div></div>
+</div>
+<div class="mw-stage-list" id="mw-stage-buttons" role="group" aria-label="Select maturation stage"></div>
+<div class="mw-controls"><button class="mw-btn" id="mw-prev">← Previous stage</button><button class="mw-btn" id="mw-next">Next stage →</button><button class="mw-btn" id="mw-auto">▶ Play sequence</button></div>
+<div class="mw-info" id="mw-stage-note" aria-live="polite">Select a stage to explore the changes in cell size, nucleus, chromatin, cytoplasm and granules.</div>
+</div>
+<div class="mw-shell">
+<div class="mw-kicker">02 · MORPHOLOGY CHANGE TRACKER</div><h3 style="margin:5px 0">What changes during maturation?</h3>
+<table class="mw-compare"><thead><tr><th>Feature</th><th>Erythroid maturation</th><th>Neutrophil maturation</th></tr></thead><tbody>
+<tr><td>Cell size</td><td>Generally decreases progressively.</td><td>Generally decreases from blast to mature granulocyte.</td></tr>
+<tr><td>Nucleus</td><td>Condenses progressively; ultimately extruded at the orthochromatic stage.</td><td>Chromatin condenses; nucleus changes from round to indented, band-shaped and segmented.</td></tr>
+<tr><td>Cytoplasm</td><td>Deep blue → grey-lilac → pink as haemoglobin accumulates and RNA decreases.</td><td>Becomes less basophilic; granules develop in a defined sequence.</td></tr>
+<tr><td>Granules</td><td>Not the defining maturation feature.</td><td>Primary azurophilic granules appear in promyelocytes; specific granules emerge at myelocyte stage.</td></tr>
+<tr><td>Cell division</td><td>Occurs in earlier erythroblast stages; stops before late maturation.</td><td>Myeloblast, promyelocyte and myelocyte are mitotically active in the conventional sequence; later stages are post-mitotic.</td></tr>
+</tbody></table>
+<div class="mw-callout"><b>Peripheral smear connection:</b> A left shift means increased immature granulocytic forms in circulating blood. It is a descriptive finding—not a diagnosis by itself. Interpret with the total WBC, absolute differential, analyzer flags, clinical context and laboratory SOP.</div>
+</div>
+<div class="mw-shell">
+<div class="mw-kicker">03 · HIGH-YIELD BENCH CHECK</div><h3 style="margin:5px 0">Three points to remember</h3>
+<div class="mw-facts">
+<div><b>RBC series:</b> Proerythroblast → basophilic erythroblast → polychromatophilic erythroblast → orthochromatic erythroblast → reticulocyte → mature RBC.</div>
+<div><b>Neutrophil series:</b> Myeloblast → promyelocyte → myelocyte → metamyelocyte → band → segmented neutrophil.</div>
+<div><b>Granule landmark:</b> Primary granules begin at promyelocyte; specific granules appear at myelocyte. This is a key morphology checkpoint.</div>
+</div>
+<p class="muted" style="font-size:10px;margin-top:12px">All cell illustrations in this module are labelled educational schematics, not patient-derived smear photographs. Cell appearance can vary with preparation, staining and biological context. Use validated atlases and supervised microscopy for practical identification.</p>
+</div>
+</section>
+<script>
+(()=>{const root=document.getElementById('rbc-wbc-maturation-lab');if(!root)return;
+const lines={
+rbc:{tag:'ERYTHROID · RBC MATURATION',stages:[
+{name:'Proerythroblast',size:'Large cell; high nucleus-to-cytoplasm ratio',nucleus:'Large round nucleus; fine chromatin; nucleoli may be visible',cyto:'Deeply basophilic cytoplasm from abundant RNA',gran:'No specific granules; first morphologically recognizable erythroid precursor',note:'Earliest recognizable erythroblast. The prominent nucleus and strongly basophilic cytoplasm reflect an actively synthesizing cell.'},
+{name:'Basophilic erythroblast',size:'Smaller than proerythroblast',nucleus:'Round nucleus; chromatin becomes more condensed; nucleoli disappear',cyto:'Intensely blue cytoplasm due to abundant ribosomal RNA',gran:'No defining granules',note:'The strong basophilia is a useful clue: abundant ribosomal RNA supports globin synthesis. Cell and nuclear size decrease.'},
+{name:'Polychromatophilic erythroblast',size:'Further reduction in cell and nuclear size',nucleus:'Coarse, clumped chromatin',cyto:'Grey-blue or lilac as haemoglobin accumulates while RNA remains',gran:'No defining granules',note:'Mixed RNA and haemoglobin create polychromasia. This stage links the shift from basophilic to eosinophilic cytoplasm.'},
+{name:'Orthochromatic erythroblast',size:'Small late erythroblast',nucleus:'Very condensed, pyknotic nucleus; then extrusion',cyto:'Predominantly pink as haemoglobin content rises',gran:'No defining granules',note:'The nucleus becomes pyknotic and is extruded. The resulting reticulocyte is anucleate.'},
+{name:'Reticulocyte',size:'Slightly larger than a mature RBC in many preparations',nucleus:'Absent',cyto:'Polychromatophilic; residual ribosomal RNA remains',gran:'RNA network can be demonstrated with supravital stains',note:'A young anucleate RBC. Residual RNA is the basis of supravital reticulocyte staining; the reticulocyte count helps assess erythropoietic response.'},
+{name:'Mature erythrocyte',size:'About 7–8 µm in typical adult teaching references; method and population matter',nucleus:'Absent',cyto:'Pink, biconcave disc with central pallor',gran:'No nucleus or organelles',note:'Flexible biconcave cell specialized for gas transport. Evaluate size, colour, shape and inclusions alongside CBC indices.'}
+]},
+wbc:{tag:'GRANULOPOIESIS · NEUTROPHIL MATURATION',stages:[
+{name:'Myeloblast',size:'Large precursor; high nucleus-to-cytoplasm ratio',nucleus:'Round to oval; fine chromatin; prominent nucleoli',cyto:'Scant, deeply basophilic cytoplasm',gran:'No specific granules',note:'Earliest recognizable granulocytic precursor. Fine chromatin and nucleoli distinguish the blast stage in teaching morphology.'},
+{name:'Promyelocyte',size:'Large cell, often among the largest granulocytic precursors',nucleus:'Round or oval; nucleoli may remain visible',cyto:'Basophilic cytoplasm',gran:'Prominent primary (azurophilic) granules appear',note:'Primary granules are the key landmark. This stage remains mitotically active.'},
+{name:'Myelocyte',size:'Smaller than promyelocyte',nucleus:'Round to oval; eccentricity may increase; chromatin more condensed',cyto:'Less basophilic',gran:'Specific (secondary) granules appear; lineage identity becomes clearer',note:'The myelocyte is conventionally the last mitotically active stage. Specific granules distinguish neutrophilic, eosinophilic and basophilic pathways.'},
+{name:'Metamyelocyte',size:'Further reduced cell size',nucleus:'Indented or kidney-shaped; chromatin condensed',cyto:'More mature granulocytic cytoplasm',gran:'Specific granules are present',note:'A deep nuclear indentation is the defining change. This is a post-mitotic maturation stage.'},
+{name:'Band neutrophil',size:'Approaches mature neutrophil size',nucleus:'Curved or horseshoe-shaped; not yet segmented into distinct lobes',cyto:'Pale pink-lilac cytoplasm',gran:'Fine neutrophilic granules',note:'The nucleus is band-shaped without distinct separated lobes. Increased bands in blood may contribute to a left shift; use validated local criteria.'},
+{name:'Segmented neutrophil',size:'Mature circulating granulocyte',nucleus:'Typically 2–5 connected lobes in common teaching descriptions',cyto:'Pale cytoplasm',gran:'Fine specific granules; toxic changes may occur in reactive settings',note:'Mature neutrophil with segmented nucleus. Assess morphology alongside absolute neutrophil count, analyzer flags and clinical context.'}
+]}
+};
+let line='rbc',idx=0,timer=null;
+const $=id=>root.querySelector('#'+id);
+function svgFor(kind,i){const isR=kind==='rbc';const s=lines[kind].stages[i];const r=[59,53,47,40,37,36][i];let nucleus='';
+if(isR){if(i<4)nucleus='<circle cx="260" cy="145" r="'+[34,29,23,17][i]+'" fill="#51406f" stroke="#a99ac2" stroke-width="4"/><circle cx="248" cy="132" r="5" fill="#b6a6c9"/>';else if(i===4)nucleus='<g fill="none" stroke="#4d557e" stroke-width="5" stroke-linecap="round"><path d="M238 145q-18 -20 0 -32t32 7q12 22 -10 30t-22 -5"/></g>';}
+else{if(i<2)nucleus='<ellipse cx="260" cy="145" rx="'+(i===0?35:39)+'" ry="'+(i===0?36:32)+'" fill="#51406f" stroke="#a99ac2" stroke-width="4"/>';else if(i===2)nucleus='<ellipse cx="260" cy="145" rx="36" ry="27" transform="rotate(-18 260 145)" fill="#51406f" stroke="#a99ac2" stroke-width="4"/>';else if(i===3)nucleus='<path d="M226 128Q245 108 263 128Q282 144 300 127Q309 150 289 164Q268 179 248 158Q225 157 226 128Z" fill="#51406f" stroke="#a99ac2" stroke-width="4"/>';else if(i===4)nucleus='<path d="M222 137Q236 112 258 128Q276 144 298 126Q311 144 293 160Q268 179 247 157Q227 160 222 137Z" fill="#51406f" stroke="#a99ac2" stroke-width="4"/>';else nucleus='<g fill="#51406f" stroke="#a99ac2" stroke-width="3"><ellipse cx="226" cy="143" rx="17" ry="23"/><ellipse cx="254" cy="132" rx="17" ry="22"/><ellipse cx="281" cy="143" rx="17" ry="22"/><ellipse cx="307" cy="132" rx="15" ry="20"/></g><path d="M239 139L242 139M267 139L269 139M294 139L296 139" stroke="#a99ac2" stroke-width="7"/>';}
+const cyt=isR?['#345caa','#3869bd','#7185ba','#d18b9b','#c9798b','#c95c77'][i]:'#bd91ad';
+let gran='';if(!isR&&i>=1){const count=i===1?26:i===2?20:i===3?18:i===4?15:22;for(let k=0;k<count;k++){const a=k*2.399,rr=72+(k%4)*9,x=260+Math.cos(a)*rr,y=145+Math.sin(a)*rr*.72;gran+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i===1?3.2:2.2)+'" fill="'+(i===1?'#73517f':'#dfc5a7')+'" opacity=".9"/>';}}
+const outer=isR?'#e9a8b8':'#e4c0d0';
+return '<defs><radialGradient id="mwcyto"><stop offset="0" stop-color="'+cyt+'"/><stop offset="1" stop-color="'+outer+'"/></radialGradient><filter id="mwglow"><feGaussianBlur stdDeviation="5"/></filter></defs><g><ellipse cx="260" cy="145" rx="'+(r+7)+'" ry="'+(r*.78+7)+'" fill="#65e2eb" opacity=".12" filter="url(#mwglow)"/><ellipse cx="260" cy="145" rx="'+r+'" ry="'+(r*.78)+'" fill="url(#mwcyto)" stroke="#f2d8e2" stroke-width="4"/>'+gran+nucleus+'</g><g fill="#eaf6ff" font-size="12" font-family="system-ui"><path d="M'+(260+r*.72)+' 104L390 72" stroke="#8de8ef" stroke-width="1.5" fill="none"/><text x="397" y="70">Cytoplasm</text><path d="M260 145L390 185" stroke="#bcaee8" stroke-width="1.5" fill="none"/><text x="397" y="190">'+(isR?(i<4?'Nucleus':i===4?'Residual RNA':'No nucleus'):(i<2?'Nucleus':i===5?'Segmented nucleus':'Condensing nucleus'))+'</text><text x="260" y="265" text-anchor="middle" fill="#9ebbd0">'+(isR?'ERYTHROID SERIES':'GRANULOCYTIC SERIES')+' · STAGE '+(i+1)+'</text></g>';}
+function render(){const d=lines[line],s=d.stages[idx];$('mw-visual-tag').textContent=d.tag;$('mw-stage-number').textContent='STAGE '+String(idx+1).padStart(2,'0')+' / '+d.stages.length;$('mw-stage-title').textContent=s.name;$('mw-stage-summary').textContent=s.note;$('mw-stage-facts').innerHTML=[['Cell size',s.size],['Nucleus / chromatin',s.nucleus],['Cytoplasm',s.cyto],['Granules / key clue',s.gran]].map(x=>'<div><b>'+x[0]+':</b> '+x[1]+'</div>').join('');$('mw-cell-svg').innerHTML=svgFor(line,idx);$('mw-stage-note').textContent=line==='rbc'?'Morphology sequence: decreasing cell size, nuclear condensation and extrusion, then loss of residual RNA as the reticulocyte matures.':'Morphology sequence: primary granules → specific granules → nuclear indentation → band formation → segmentation.';$('mw-stage-buttons').innerHTML=d.stages.map((x,i)=>'<button class="mw-btn" data-mw-stage="'+i+'" aria-pressed="'+(i===idx)+'"><small>STAGE '+String(i+1).padStart(2,'0')+'</small>'+x.name+'</button>').join('');root.querySelectorAll('[data-mw-stage]').forEach(b=>b.addEventListener('click',()=>{idx=Number(b.dataset.mwStage);render()}));$('mw-prev').disabled=idx===0;$('mw-next').disabled=idx===d.stages.length-1;}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('mw-auto').textContent='▶ Play sequence'}
+root.querySelectorAll('[data-mw-line]').forEach(b=>b.addEventListener('click',()=>{stop();line=b.dataset.mwLine;idx=0;root.querySelectorAll('[data-mw-line]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+$('mw-prev').addEventListener('click',()=>{stop();idx=Math.max(0,idx-1);render()});
+$('mw-next').addEventListener('click',()=>{stop();idx=Math.min(lines[line].stages.length-1,idx+1);render()});
+$('mw-auto').addEventListener('click',()=>{if(timer){stop();return}$('mw-auto').textContent='Ⅱ Pause sequence';timer=setInterval(()=>{if(idx>=lines[line].stages.length-1){stop();return}idx++;render()},1800)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
+})();
+</script>
+
+</body></html>
