@@ -18,7 +18,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private FrameLayout root;
     private ImageView splashLogo;
-    private static final String DEMO_URL = "https://mlt-global-quest-6erk8zyqy-mlt-hero.vercel.app/sales-demo.html";
+    private static final String DEMO_URL = "https://mlt-global-quest-git-main-mlt-hero.vercel.app/sales-demo.html";
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
