@@ -2629,11 +2629,12 @@ draw();
 <div class="ha-kicker">HEMATOLOGY · TRACK 12 · ADVANCED INSTRUMENTATION & QUALITY CONTROL</div>
 <h2 id="haqc-title">Analyzer QC & Troubleshooting: Advanced Bench Masterclass</h2>
 <p>इस extension में पहले से मौजूद analyzer principles, histogram/scattergram atlas और CBC practical simulator को दोहराया नहीं गया है। यहाँ उन gaps पर focus है: 3-part vs 5-part differential, QC chart reasoning, Westgard rule patterns और documented corrective-action logic.</p>
+<nav class="ha-topic-nav" aria-label="Track 12 lesson navigation"><a href="#haq-architecture">Analyzer architecture</a><a href="#haq-differential">3-part vs 5-part</a><a href="#haq-calibration">Calibration</a><a href="#haq-validation">Method verification</a><a href="#haq-iqc">Internal QC</a><a href="#haq-westgard">Westgard rules</a><a href="#haq-corrective">Corrective action</a><a href="#haq-delta">Delta checks & flags</a><a href="#haq-troubleshoot">Troubleshooting</a><a href="#haq-quiz">Knowledge check</a></nav><style>#hematology-analyzer-qc-advanced .ha-topic-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:13px;background:#0b1b2c;border:1px solid #34536d;border-radius:14px}#hematology-analyzer-qc-advanced .ha-topic-nav a{padding:7px 10px;border:1px solid #42627d;border-radius:9px;color:#bceeff;text-decoration:none;font-size:12px;font-weight:750;background:#112a42}</style>
 <div class="ha-grid">
-<div class="ha-card"><span class="ha-tag">EXISTING MODULE</span><h3>Analyzer principles</h3><p>Impedance, optical/flow methods, hemoglobin photometry, histograms और illustrative scattergrams पहले से Visual Atlas में हैं।</p><p><a href="#cbc-analyzer-visual-atlas">Open existing visual atlas ↗</a></p></div>
+<div class="ha-card"><span class="ha-tag">EXISTING MODULE</span><h3 id="haq-architecture">Analyzer architecture</h3><p>Impedance, optical/flow methods, hemoglobin photometry, histograms और illustrative scattergrams पहले से Visual Atlas में हैं।</p><p><a href="#cbc-analyzer-visual-atlas">Open existing visual atlas ↗</a></p></div>
 <div class="ha-card"><span class="ha-tag">EXISTING MODULE</span><h3>Flag-to-smear cases</h3><p>Microcytic, macrocytic और platelet-clump simulated cases पहले से practical simulator में हैं।</p><p><a href="#hematology-analyzer-practical-simulator">Open existing practical simulator ↗</a></p></div>
 </div>
-<h3>1 · 3-part vs 5-part differential analyzers</h3>
+<h3 id="haq-differential">1 · 3-part vs 5-part differential analyzers</h3>
 <div class="ha-card">
 <table><thead><tr><th>Feature</th><th>3-part differential</th><th>5-part differential</th></tr></thead><tbody>
 <tr><td>Typical WBC groups</td><td>Three broad populations: lymphocytes, mid-sized cells (MID), granulocytes (GRAN)</td><td>Neutrophils, lymphocytes, monocytes, eosinophils and basophils reported separately</td></tr>
@@ -2643,7 +2644,7 @@ draw();
 </tbody></table>
 <p><b>Remember:</b> “3-part” and “5-part” describe differential reporting capability, not a universal analyzer architecture. Manufacturers use different channels, reagents, algorithms and flag thresholds.</p>
 </div>
-<h3>2 · Internal quality control (IQC): what the chart tells you</h3>
+<h3 id="haq-calibration">3 · Calibration & traceability</h3><div class="ha-card"><p>Calibration establishes the relationship between analyzer response and assigned reference values using an appropriate calibrator and defined model. It is distinct from daily internal QC.</p><svg viewBox="0 0 720 160" role="img" aria-label="Calibration relationship from calibrator through analyzer to measured result" style="width:100%;height:auto"><rect x="8" y="8" width="704" height="144" rx="14" fill="#0a1929" stroke="#35536d"/><g font-size="14" text-anchor="middle" fill="#eaf4ff"><rect x="24" y="48" width="145" height="64" rx="10" fill="#173650" stroke="#55d9e8"/><text x="96" y="75">Assigned</text><text x="96" y="95">calibrator value</text><path d="M169 80H205 M352 80H388 M535 80H571" stroke="#ffcf70" stroke-width="3"/><rect x="207" y="48" width="145" height="64" rx="10" fill="#173650" stroke="#55d9e8"/><text x="279" y="85">Analyzer signal</text><rect x="390" y="48" width="145" height="64" rx="10" fill="#173650" stroke="#55d9e8"/><text x="462" y="85">Calibration model</text><rect x="573" y="48" width="125" height="64" rx="10" fill="#17465b" stroke="#55d9e8"/><text x="635" y="85">Measured result</text></g></svg><p>Use defined calibration intervals and event triggers from the manufacturer and validated SOP. Review calibrator lot, expiry, storage, assigned values, instrument status and documentation. Apply the required post-calibration QC acceptance process.</p><div class="callout"><b>Remember:</b> Calibration establishes the measurement relationship; QC monitors ongoing analytical stability.</div></div><h3 id="haq-validation">4 · Method verification & performance</h3><div class="ha-card"><p>Before routine use, a laboratory establishes that a method performs acceptably for its intended use. Scope depends on whether the method is new, modified, transferred or already established.</p><table><thead><tr><th>Characteristic</th><th>Question</th><th>Concept</th></tr></thead><tbody><tr><td>Precision</td><td>How close are repeated results?</td><td>Summarize imprecision with SD and CV.</td></tr><tr><td>Bias / trueness</td><td>Is there a systematic difference?</td><td>Compare with an appropriate target or method.</td></tr><tr><td>Linearity / measuring interval</td><td>Is performance suitable across the claimed range?</td><td>Do not extrapolate beyond the verified interval.</td></tr><tr><td>Carryover</td><td>Can a preceding high sample affect a following low sample?</td><td>Assess with a predefined documented study.</td></tr><tr><td>Reference intervals</td><td>Are intervals suitable for population and method?</td><td>Adopt or verify according to applicable guidance.</td></tr></tbody></table><p><b>CV (%) = (standard deviation ÷ mean) × 100.</b> Precision is not accuracy: repeated results can agree closely and still show bias.</p></div><h3 id="haq-delta">8 · Delta checks, flags & plausibility</h3><div class="ha-card"><p>A delta check compares a current result with a previous result over a defined interval when identity and prior-result suitability are reliable. It is a screening signal, not proof of specimen error or disease.</p><div class="ha-grid"><div class="ha-card"><b>Review context</b><p>Confirm identity, collection time, specimen integrity and whether the previous result is suitable for comparison.</p></div><div class="ha-card"><b>Correlate patterns</b><p>Check related CBC parameters, analyzer flags, histogram/scattergram changes and smear-review criteria.</p></div><div class="ha-card"><b>Escalate appropriately</b><p>Follow validated delta limits, verification policy and critical-result escalation; document authorized disposition.</p></div></div><div class="callout"><b>Key distinction:</b> An analyzer flag is an instrument-generated alert; a delta check compares results across time. Neither is interpreted alone.</div></div><h3 id="haq-iqc">5 · Internal quality control (IQC): what the chart tells you</h3>
 <div class="ha-card">
 <p>Levey–Jennings chart में control result को time/run के साथ plot करते हैं. Centre line mean है; ±1 SD, ±2 SD और ±3 SD bands expected analytical variation को visualize करते हैं. नीचे का plot illustrative है.</p>
 <svg viewBox="0 0 720 300" role="img" aria-label="Illustrative Levey Jennings chart showing mean and standard deviation control limits" style="width:100%;height:auto">
@@ -2659,7 +2660,7 @@ draw();
 </svg>
 <p><b>Chart reading:</b> A gradual one-direction movement suggests a possible trend; repeated results on one side of the mean suggest a possible shift. A single point beyond a limit can indicate an out-of-control event. Always apply the laboratory’s predefined QC plan rather than judging by appearance alone.</p>
 </div>
-<h3>3 · Westgard rules: pattern recognition</h3>
+<h3 id="haq-westgard">6 · Westgard rules: pattern recognition</h3>
 <div class="ha-card">
 <table><thead><tr><th>Rule</th><th>Teaching interpretation</th><th>Typical use</th></tr></thead><tbody>
 <tr><td>1₂s</td><td>One control exceeds ±2 SD</td><td>Usually a warning trigger in a multi-rule scheme; investigate other rules/context.</td></tr>
@@ -2671,14 +2672,14 @@ draw();
 </tbody></table>
 <p>Rule sets are not universal. Select rules according to number of control levels, analytical performance, allowable error, clinical risk and the laboratory’s validated SOP. Do not apply a rule mechanically outside its defined design.</p>
 </div>
-<h3>4 · QC failure: corrective-action pathway</h3>
+<h3 id="haq-corrective">7 · QC failure: corrective-action pathway</h3>
 <div class="ha-grid">
 <div class="ha-card"><b>01 · Hold affected release</b><p>Follow local policy for results since the last acceptable QC event; do not release results that the laboratory has placed on hold.</p></div>
 <div class="ha-card"><b>02 · Verify the QC event</b><p>Check control identity, lot, expiry, preparation, storage, mixing, target/limits and transcription.</p></div>
 <div class="ha-card"><b>03 · Inspect analytical system</b><p>Review reagent status, calibration status, maintenance messages, temperature, aspiration/probe issues and instrument flags according to manufacturer instructions.</p></div>
 <div class="ha-card"><b>04 · Correct and document</b><p>Perform only approved corrective steps, rerun controls as required, document root cause and acceptance, then assess patient-result impact.</p></div>
 </div>
-<h3>5 · Troubleshooting matrix</h3>
+<h3 id="haq-troubleshoot">9 · Troubleshooting matrix</h3>
 <div class="ha-card">
 <table><thead><tr><th>Observed pattern</th><th>Possible source to investigate</th><th>Review principle</th></tr></thead><tbody>
 <tr><td>Sudden QC shift after reagent lot change</td><td>Lot-to-lot difference, target assignment, reagent condition</td><td>Verify lot acceptance and assigned ranges; compare per SOP.</td></tr>
@@ -2688,7 +2689,7 @@ draw();
 <tr><td>Unexpected platelet low with clump flag</td><td>Platelet aggregation or specimen issue</td><td>Use smear review and validated recollection/alternate-count procedure.</td></tr>
 </tbody></table>
 </div>
-<h3>6 · Interactive QC reasoning quiz</h3>
+<h3 id="haq-quiz">10 · Interactive QC reasoning quiz</h3>
 <div class="ha-card ha-quiz" id="ha-qc-quiz">
 <div class="ha-tag" id="ha-qcount">CASE 1 / 5</div><h3 id="ha-question">Loading…</h3><div id="ha-options"></div>
 <div class="ha-feedback" id="ha-feedback" aria-live="polite">Choose the best interpretation.</div>
