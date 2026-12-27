@@ -177,4 +177,103 @@ function choose(id){active=id;const d=defs[id];document.getElementById('cell-kin
 document.querySelectorAll('[data-cell]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.cell)));choose('rbc');draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
 })();
 </script>
+
+<section class="section" id="wbc-masterclass">
+<style>
+#wbc-masterclass .wbc-shell{background:linear-gradient(145deg,#102b43,#0a1929);border:1px solid #31516c;border-radius:20px;padding:clamp(14px,3vw,24px);margin:14px 0}
+#wbc-masterclass .wbc-tabs,#wbc-masterclass .wbc-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#wbc-masterclass button{cursor:pointer}
+#wbc-masterclass .wbc-tabs button,#wbc-masterclass .wbc-actions button{border:1px solid #41627c;background:#10263b;color:#eaf5ff;border-radius:10px;padding:9px 12px;font-weight:750;font-size:12px}
+#wbc-masterclass button[aria-pressed=true]{border-color:var(--cyan);background:#17445b;box-shadow:0 0 0 2px #65e2eb25}
+#wbc-masterclass .wbc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:stretch}
+#wbc-masterclass .wbc-visual{min-height:250px;border:1px solid #31516c;border-radius:16px;background:radial-gradient(circle at 50% 45%,#233d59,#091827 72%);display:grid;place-items:center;overflow:hidden}
+#wbc-masterclass canvas{width:100%;max-width:360px;height:250px}
+#wbc-masterclass .wbc-info{background:#091a2a;border:1px solid #294963;border-radius:14px;padding:15px}
+#wbc-masterclass .wbc-info p,#wbc-masterclass .wbc-info li{font-size:13px;color:#c6d9e8}
+#wbc-masterclass .wbc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#wbc-masterclass .wbc-kpi{background:#0a1c2d;border:1px solid #294963;border-radius:11px;padding:10px}
+#wbc-masterclass .wbc-kpi b{display:block;color:var(--cyan);font-size:17px}
+#wbc-masterclass .wbc-kpi span{font-size:10px;color:var(--muted)}
+#wbc-masterclass .wbc-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+#wbc-masterclass .wbc-table th,#wbc-masterclass .wbc-table td{border-bottom:1px solid #29445c;padding:9px;text-align:left}
+#wbc-masterclass .wbc-table th{color:var(--cyan)}
+#wbc-masterclass .wbc-note{border-left:3px solid var(--amber);background:#342b1c55;padding:11px 13px;border-radius:8px;color:#e8d9bd;font-size:12px;margin:12px 0}
+#wbc-masterclass .wbc-quiz{border:1px solid #42627b;background:#0b2032;border-radius:14px;padding:14px;margin-top:14px}
+#wbc-masterclass .wbc-quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border-radius:9px;border:1px solid #36536d;background:#10263b;color:#eaf5ff}
+#wbc-masterclass .wbc-feedback{min-height:38px;color:#bfe8d2;font-size:12px;margin-top:8px}
+@media(max-width:700px){#wbc-masterclass .wbc-layout{grid-template-columns:1fr}#wbc-masterclass .wbc-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){#wbc-masterclass *{animation:none!important;transition:none!important}}
+</style>
+<div class="section-head"><div><h2>WBC Differential Masterclass</h2><p>Leukocyte identification, maturation, differential count and clinical laboratory interpretation.</p></div><span class="status live">Interactive lesson</span></div>
+<div class="wbc-shell">
+<div class="eyebrow">MODULE 02 · WHITE BLOOD CELLS</div>
+<h3 style="font-size:21px">Meet the five major leukocytes</h3>
+<p class="muted" style="font-size:12px">Choose a cell. Explore its typical morphology, core function and laboratory relevance. Drawings are educational schematics, not diagnostic smear images.</p>
+<div class="wbc-tabs" role="group" aria-label="Choose white blood cell">
+<button data-wbc="neut" aria-pressed="true">Neutrophil</button><button data-wbc="lymph" aria-pressed="false">Lymphocyte</button><button data-wbc="mono" aria-pressed="false">Monocyte</button><button data-wbc="eos" aria-pressed="false">Eosinophil</button><button data-wbc="baso" aria-pressed="false">Basophil</button>
+</div>
+<div class="wbc-layout">
+<div class="wbc-visual"><canvas id="wbc-canvas" width="360" height="250" role="img" aria-label="Schematic illustration of selected white blood cell"></canvas></div>
+<div class="wbc-info" aria-live="polite"><div class="eyebrow" id="wbc-kind">GRANULOCYTE</div><h3 id="wbc-title">Neutrophil</h3><p id="wbc-desc">The most abundant circulating leukocyte in many healthy adults; an important first responder in innate immunity.</p><ul id="wbc-facts"><li>Segmented nucleus, commonly 2–5 lobes</li><li>Fine pale granules</li><li>Phagocytosis and microbial killing</li></ul></div>
+</div>
+<div class="wbc-kpis"><div class="wbc-kpi"><b>~40–70%</b><span>Neutrophils*</span></div><div class="wbc-kpi"><b>~20–40%</b><span>Lymphocytes*</span></div><div class="wbc-kpi"><b>~2–8%</b><span>Monocytes*</span></div></div>
+<div class="wbc-note">*Illustrative adult differential intervals only. Reference intervals vary by laboratory, age, population and method. Interpret the absolute count and clinical context—not percentages alone.</div>
+</div>
+<div class="wbc-shell">
+<h3>Neutrophil maturation pathway</h3>
+<p class="muted" style="font-size:12px">Select each stage to follow granulopoiesis. The pathway is simplified; marrow development includes additional biological checkpoints.</p>
+<div class="wbc-tabs" id="wbc-maturation">
+<button data-stage="0" aria-pressed="true">Myeloblast</button><button data-stage="1" aria-pressed="false">Promyelocyte</button><button data-stage="2" aria-pressed="false">Myelocyte</button><button data-stage="3" aria-pressed="false">Metamyelocyte</button><button data-stage="4" aria-pressed="false">Band</button><button data-stage="5" aria-pressed="false">Segmented</button>
+</div>
+<div class="wbc-info" aria-live="polite"><h3 id="wbc-stage-title">Myeloblast</h3><p id="wbc-stage-text">Large immature precursor with a high nuclear-to-cytoplasmic ratio, fine chromatin and visible nucleoli. It is not normally seen in healthy peripheral blood.</p></div>
+</div>
+<div class="wbc-shell">
+<h3>Differential count: percentages to absolute counts</h3>
+<p class="muted" style="font-size:12px">Absolute count = total WBC count × differential percentage ÷ 100.</p>
+<div class="wbc-kpis"><div class="wbc-kpi"><b>6,000/µL</b><span>Example total WBC</span></div><div class="wbc-kpi"><b>60%</b><span>Example neutrophils</span></div><div class="wbc-kpi"><b>3,600/µL</b><span>Absolute neutrophil count</span></div></div>
+<p style="font-size:13px;color:#c6d9e8"><b>Example:</b> 6,000 × 60 ÷ 100 = 3,600 neutrophils/µL. When bands are included in the laboratory's ANC convention, add the band percentage to the segmented neutrophil percentage before calculating.</p>
+<table class="wbc-table"><thead><tr><th>Cell</th><th>Typical adult % (approx.)</th><th>Key function</th></tr></thead><tbody><tr><td>Neutrophil</td><td>40–70</td><td>Innate defence; phagocytosis</td></tr><tr><td>Lymphocyte</td><td>20–40</td><td>Adaptive and innate lymphoid immunity</td></tr><tr><td>Monocyte</td><td>2–8</td><td>Phagocyte; tissue macrophage precursor</td></tr><tr><td>Eosinophil</td><td>1–4</td><td>Helminth defence; allergic inflammation</td></tr><tr><td>Basophil</td><td>0–1</td><td>Mediator release in hypersensitivity</td></tr></tbody></table>
+<div class="wbc-note"><b>Exam + bench point:</b> Relative neutrophilia can occur because another cell fraction falls. Always review total WBC and absolute counts. A left shift means increased immature granulocytes in blood; correlate with clinical findings and analyzer flags, then verify morphology when indicated.</div>
+</div>
+<div class="wbc-shell">
+<h3>Knowledge check · One question</h3>
+<div class="wbc-quiz"><b>Which sequence correctly shows neutrophil maturation from an early precursor to a mature circulating form?</b>
+<button data-answer="a">A. Myeloblast → myelocyte → promyelocyte → band → segmented</button>
+<button data-answer="b">B. Myeloblast → promyelocyte → myelocyte → metamyelocyte → band → segmented</button>
+<button data-answer="c">C. Promyelocyte → myeloblast → metamyelocyte → segmented → band</button>
+<div class="wbc-feedback" id="wbc-feedback" aria-live="polite">Choose one answer to check your understanding.</div></div>
+</div>
+</section>
+<script>
+(()=>{const root=document.getElementById('wbc-masterclass');if(!root)return;
+const cells={
+neut:{kind:'GRANULOCYTE',title:'Neutrophil',desc:'A major innate immune cell and commonly the most abundant circulating leukocyte in healthy adults.',facts:['Nucleus: segmented, commonly 2–5 lobes','Cytoplasm: pale with fine granules','Function: phagocytosis and microbial killing','Lab link: left shift, toxic change and ANC'],color:'#69558a'},
+lymph:{kind:'AGRANULOCYTE',title:'Lymphocyte',desc:'Includes B cells, T cells and NK cells; morphology varies with activation and subtype.',facts:['Nucleus: round to slightly indented, dense chromatin','Cytoplasm: usually a thin blue rim in small forms','Function: adaptive immunity and immune surveillance','Lab link: absolute lymphocyte count; reactive forms'],color:'#4e477e'},
+mono:{kind:'AGRANULOCYTE',title:'Monocyte',desc:'A large circulating phagocyte that can enter tissues and differentiate into macrophage or related cell populations.',facts:['Nucleus: folded, kidney- or horseshoe-shaped','Cytoplasm: abundant grey-blue, may show vacuoles','Function: phagocytosis, antigen presentation','Lab link: absolute monocyte count and morphology'],color:'#66506f'},
+eos:{kind:'GRANULOCYTE',title:'Eosinophil',desc:'A granulocyte involved in responses to helminths and in allergic and other inflammatory processes.',facts:['Nucleus: usually bilobed','Granules: coarse orange-red','Function: parasite defence and inflammatory modulation','Lab link: absolute eosinophil count'],color:'#d8784b'},
+baso:{kind:'GRANULOCYTE',title:'Basophil',desc:'A rare granulocyte with mediator-rich granules involved in immediate hypersensitivity pathways.',facts:['Nucleus: lobed; may be obscured by granules','Granules: coarse deep blue-purple','Function: mediator release including histamine','Lab link: basophilia requires clinical and hematologic correlation'],color:'#4c3976'}
+};
+const stages=[
+['Myeloblast','Large immature precursor with a high nuclear-to-cytoplasmic ratio, fine chromatin and visible nucleoli. It is not normally seen in healthy peripheral blood.'],
+['Promyelocyte','Large cell with primary (azurophilic) granules. The nucleus remains immature; this is the stage at which primary granules are prominent.'],
+['Myelocyte','Specific (secondary) granules develop. The nucleus is generally round or oval; this is the last stage capable of mitosis in the conventional sequence.'],
+['Metamyelocyte','The nucleus becomes indented or kidney-shaped. The cell is post-mitotic and continues maturation.'],
+['Band','The nucleus is curved or horseshoe-shaped without fully separated lobes. Increased bands may contribute to a left shift.'],
+['Segmented','Mature neutrophil with a segmented nucleus, usually 2–5 lobes connected by thin filaments.']
+];
+const canvas=root.querySelector('#wbc-canvas'),ctx=canvas.getContext('2d');let active='neut',raf=0;
+function draw(){const t=Date.now()/1000;ctx.clearRect(0,0,360,250);ctx.save();ctx.translate(180,125);const d=cells[active];ctx.beginPath();ctx.ellipse(0,0,105,86,0,0,Math.PI*2);ctx.fillStyle='#d9aeb7';ctx.fill();ctx.strokeStyle='#f4d8df';ctx.lineWidth=4;ctx.stroke();
+if(active==='neut'){for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse((i-1.5)*37,Math.sin(i*1.4)*8,22,28,0,0,Math.PI*2);ctx.fillStyle=d.color;ctx.fill()}for(let i=0;i<90;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.2)*91,Math.cos(i*4.7)*70,1.7,0,7);ctx.fillStyle='#a18bad';ctx.fill()}}
+if(active==='lymph'){ctx.beginPath();ctx.arc(-5,0,72,0,7);ctx.fillStyle=d.color;ctx.fill();ctx.beginPath();ctx.ellipse(75,4,22,53,0,0,7);ctx.fillStyle='#8bb3df';ctx.fill()}
+if(active==='mono'){ctx.beginPath();ctx.ellipse(-7,0,60,66,-.45,0,7);ctx.fillStyle=d.color;ctx.fill();ctx.beginPath();ctx.ellipse(37,8,39,34,.5,0,7);ctx.fillStyle='#c7a7c1';ctx.fill()}
+if(active==='eos'||active==='baso'){ctx.beginPath();ctx.ellipse(-32,0,32,43,0,0,7);ctx.ellipse(32,0,32,43,0,0,7);ctx.fillStyle=active==='eos'?'#665078':'#51406e';ctx.fill();for(let i=0;i<100;i++){ctx.beginPath();ctx.arc(Math.sin(i*8.1)*91,Math.cos(i*4.3)*70,active==='eos'?3:4,0,7);ctx.fillStyle=active==='eos'?'#db7848':(i%2?'#38295c':'#76518e');ctx.fill()}}
+ctx.restore();raf=requestAnimationFrame(draw)}
+function choose(id){active=id;const d=cells[id];root.querySelector('#wbc-kind').textContent=d.kind;root.querySelector('#wbc-title').textContent=d.title;root.querySelector('#wbc-desc').textContent=d.desc;root.querySelector('#wbc-facts').innerHTML=d.facts.map(x=>'<li>'+x+'</li>').join('');root.querySelectorAll('[data-wbc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wbc===id)))}
+root.querySelectorAll('[data-wbc]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.wbc)));choose('neut');draw();
+root.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{const d=stages[Number(b.dataset.stage)];root.querySelector('#wbc-stage-title').textContent=d[0];root.querySelector('#wbc-stage-text').textContent=d[1];root.querySelectorAll('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+root.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.answer==='b';root.querySelector('#wbc-feedback').textContent=ok?'Correct! The conventional sequence is myeloblast → promyelocyte → myelocyte → metamyelocyte → band → segmented neutrophil.':'Not quite. Remember: primary granules appear in the promyelocyte, specific granules in the myelocyte, then the nucleus indents and forms a band before segmentation.';root.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true)}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
+})();
+</script>
+
 </body></html>
