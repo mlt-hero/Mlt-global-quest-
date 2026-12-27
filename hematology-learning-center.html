@@ -2821,6 +2821,9 @@ $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('h
 <section id="hematology-integrated-exam-bank" aria-labelledby="h14-title" style="margin:34px 0;padding:clamp(16px,3vw,30px);border:1px solid #31516e;border-radius:22px;background:linear-gradient(145deg,#0a1a2b,#10263b);color:#eaf4ff">
 <style>
 #hematology-integrated-exam-bank{--h14-cyan:#55d9e8;--h14-gold:#ffcf70;--h14-muted:#a9bfd3}
+#hematology-integrated-exam-bank .h14-topic-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:16px 0 20px}
+#hematology-integrated-exam-bank .h14-topic-nav a{display:block;padding:10px 12px;border:1px solid #3b6079;border-radius:10px;background:#102a40;color:#9cebf0;text-decoration:none;font-size:12px;font-weight:800}
+#hematology-integrated-exam-bank .h14-topic-nav a:hover{border-color:#55d9e8;background:#153750}
 #hematology-integrated-exam-bank .h14-k{font-size:11px;letter-spacing:1.4px;font-weight:900;color:var(--h14-cyan)}
 #hematology-integrated-exam-bank h2{font-size:clamp(23px,4vw,34px);margin:8px 0}
 #hematology-integrated-exam-bank h3{color:#bceeff;margin:18px 0 9px}
@@ -2841,11 +2844,14 @@ $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('h
 <div class="h14-k">HEMATOLOGY · TRACK 14 · INTEGRATED DIAGNOSTIC REASONING</div>
 <h2 id="h14-title">Integrated Cases & Exam Practice</h2>
 <p>Is track का उद्देश्य facts याद करना नहीं, बल्कि CBC pattern, morphology, confirmatory testing, quality limitations और clinical context को एक साथ जोड़ना है. Earlier tracks में मौजूद topic lessons और introductory MCQs को यहाँ repeat नहीं किया गया है.</p>
+<nav class="h14-topic-nav" aria-label="Integrated hematology exam bank topic navigation">
+<a href="#h14-framework">01 · Interpretation framework</a><a href="#h14-case-bank">02 · Integrated case bank</a><a href="#h14-challenge">03 · MCQ challenge</a><a href="#h14-viva">04 · Practical viva</a><a href="#h14-revision">05 · Revision strategy</a><a href="#h14-pyq">06 · PYQ mapping</a>
+</nav>
 <div class="h14-grid">
 <div class="h14-card"><span class="h14-tag">CASE METHOD</span><h3>Read → Pattern → Verify</h3><p>पहले specimen/context देखें, फिर CBC pattern पहचानें, smear/related tests से correlate करें और limitations बताकर निष्कर्ष दें.</p></div>
 <div class="h14-card"><span class="h14-tag">EXAM METHOD</span><h3>Answer with reasoning</h3><p>हर उत्तर में likely pattern, supporting evidence, next confirmatory step और एक limitation लिखने की आदत डालें.</p></div>
 </div>
-<h3>1 · Integrated interpretation framework</h3>
+<h3 id="h14-framework">1 · Integrated interpretation framework</h3>
 <div class="h14-card">
 <table><thead><tr><th>Step</th><th>Ask yourself</th><th>Do not forget</th></tr></thead><tbody>
 <tr><td>1. Validity</td><td>Correct patient/specimen? Clot, delay, flags or QC concern?</td><td>Unreliable specimen or analytical status limits interpretation.</td></tr>
@@ -2854,8 +2860,18 @@ $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('h
 <tr><td>4. Correlation</td><td>Which related test or clinical context is needed?</td><td>Choose confirmatory testing based on the differential, not guesswork.</td></tr>
 <tr><td>5. Communication</td><td>Is review, repeat, recollection or escalation needed?</td><td>Follow validated SOP, authorization and critical-result policy.</td></tr>
 </tbody></table>
+<div class="h14-card" style="margin-top:12px">
+<b style="color:#9cebf0">Visual reasoning pathway</b>
+<svg viewBox="0 0 900 170" role="img" aria-label="Integrated hematology interpretation flow from specimen validity through CBC pattern and morphology to correlation and communication" style="width:100%;height:auto;margin-top:8px">
+<g fill="#153650" stroke="#65dce8" stroke-width="2"><rect x="12" y="34" width="160" height="76" rx="12"/><rect x="190" y="34" width="160" height="76" rx="12"/><rect x="368" y="34" width="160" height="76" rx="12"/><rect x="546" y="34" width="160" height="76" rx="12"/><rect x="724" y="34" width="164" height="76" rx="12"/></g>
+<g fill="#eaf5ff" font-size="17" text-anchor="middle" font-weight="700"><text x="92" y="64">Validity</text><text x="270" y="64">CBC pattern</text><text x="448" y="64">Morphology</text><text x="626" y="64">Correlation</text><text x="806" y="64">Communicate</text></g>
+<g fill="#b9d5e7" font-size="11" text-anchor="middle"><text x="92" y="84">Specimen + QC</text><text x="270" y="84">Which cell line?</text><text x="448" y="84">Film evidence</text><text x="626" y="84">Confirm + limits</text><text x="806" y="84">SOP + escalation</text></g>
+<g stroke="#ffcf70" stroke-width="3" fill="none"><path d="M172 72 H187 M350 72 H365 M528 72 H543 M706 72 H721"/></g>
+<g fill="#ffcf70"><path d="M183 66l8 6-8 6z M361 66l8 6-8 6z M539 66l8 6-8 6z M717 66l8 6-8 6z"/></g>
+<text x="450" y="145" fill="#a9bfd3" font-size="12" text-anchor="middle">A result is only as reliable as its specimen, method and supporting evidence.</text>
+</svg></div>
 </div>
-<h3>2 · Progressive case bank</h3>
+<h3 id="h14-case-bank">2 · Progressive case bank</h3>
 <div class="h14-grid">
 <div class="h14-card"><b>Case A · Microcytic pattern</b><p>Low Hb, reduced MCV/MCH and increased RDW. Compare iron deficiency pattern with thalassemia trait; integrate ferritin/iron studies and Hb analysis when indicated.</p><span class="h14-tag">RBC + iron studies</span></div>
 <div class="h14-card"><b>Case B · Hemolysis pattern</b><p>Falling Hb with increased reticulocyte response, indirect bilirubin and LDH, with reduced haptoglobin as a possible pattern. Correlate smear and DAT according to context.</p><span class="h14-tag">RBC + reticulocytes</span></div>
@@ -2864,14 +2880,14 @@ $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('h
 <div class="h14-card"><b>Case E · Coagulation</b><p>Prolonged PT or aPTT requires checking specimen quality, anticoagulant/medication context and pathway pattern. Mixing study interpretation belongs with the validated lab algorithm.</p><span class="h14-tag">Hemostasis</span></div>
 <div class="h14-card"><b>Case F · Transfusion compatibility</b><p>Unexpected compatibility discrepancy requires identity, historical record, grouping and antibody investigation under the transfusion service SOP.</p><span class="h14-tag">Transfusion science</span></div>
 </div>
-<h3>3 · Case-solving challenge</h3>
+<h3 id="h14-challenge">3 · Case-solving challenge</h3>
 <div class="h14-card h14-case" id="h14-quiz">
 <div class="h14-tag" id="h14-count">QUESTION 1 / 6</div><div class="h14-progress"><span id="h14-bar"></span></div>
 <h3 id="h14-question">Loading case…</h3><div id="h14-options"></div>
 <div class="h14-feedback" id="h14-feedback" aria-live="polite">Select the best next interpretation.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" id="h14-next" style="width:auto;padding:10px 16px;border-radius:9px;background:#17465b;color:#fff;border:1px solid #55d9e8">Next question →</button><button type="button" id="h14-restart" style="width:auto;padding:10px 16px;border-radius:9px;background:#142d45;color:#fff;border:1px solid #42627e">Restart</button></div>
 </div>
-<h3>4 · Practical viva prompts</h3>
+<h3 id="h14-viva">4 · Practical viva prompts</h3>
 <div class="h14-card">
 <ol>
 <li>Explain why a CBC result should be correlated with specimen quality and analyzer flags.</li>
@@ -2883,14 +2899,14 @@ $('hq13-next').addEventListener('click',()=>{i=(i+1)%cases.length;draw();});$('h
 </ol>
 <p><b>Viva scoring rubric:</b> award yourself one point each for correct principle, supporting evidence, appropriate next step, limitation/safety point and clear communication. A complete answer should cover all five—not just name a disease.</p>
 </div>
-<h3>5 · Revision and exam strategy</h3>
+<h3 id="h14-revision">5 · Revision and exam strategy</h3>
 <div class="h14-grid">
 <div class="h14-card"><b>Active recall</b><p>Close the notes and reproduce the mechanism, pattern, key test and limitation from memory.</p></div>
 <div class="h14-card"><b>Error log</b><p>For every wrong answer, record: concept gap, why the distractor looked attractive, correct reasoning and a date to retry.</p></div>
 <div class="h14-card"><b>Spaced review</b><p>Revisit difficult concepts after 1 day, 3 days, 7 days and 14 days; adjust intervals based on recall.</p></div>
 <div class="h14-card"><b>Timed practice</b><p>Practise mixed questions under the target exam's official time and marking rules. Review accuracy and reasoning after each set.</p></div>
 </div>
-<h3>6 · PYQ integrity & mapping</h3>
+<h3 id="h14-pyq">6 · PYQ integrity & mapping</h3>
 <div class="h14-card">
 <p>यहाँ अभी कोई question किसी specific recruitment exam का verified previous-year question बताकर प्रस्तुत नहीं किया जा रहा है. वास्तविक PYQ bank बनाने के लिए exam name, year, paper/source और verified question text चाहिए.</p>
 <table><thead><tr><th>PYQ record field</th><th>Why it matters</th></tr></thead><tbody>
