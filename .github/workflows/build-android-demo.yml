@@ -10,10 +10,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive (avoid Git object-format mismatch)
+        run: |
+          curl -L --fail https://api.github.com/repos/mlt-hero/Mlt-global-quest-/zipball/main -o source.zip
+          mkdir source
+          unzip -q source.zip -d source
+          shopt -s dotglob
+          mv source/*/* .
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
