@@ -173,7 +173,7 @@ if(location.hash) setTimeout(openHubHash,80);
  document.querySelectorAll('.world-level').forEach(b=>b.addEventListener('click',()=>{selectedLevel=Number(b.dataset.level);document.querySelectorAll('.world-level').forEach(x=>x.classList.toggle('active',x===b));enter(selectedLevel);}));
  const stage=document.getElementById('worldStage');let drag=false,lastX=0,lastY=0,rx=0,ry=0;
  stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
- stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lastX)*.35;rx=Math.max(-22,Math.min(22,rx+(e.clientY-lastY)*.18));lastX=e.clientX;lastY=e.clientY;stage.querySelectorAll('.world-orbit').forEach((o,i)=>o.style.transform='translate(-50%,-50%) rotateX('+(68+rx)+'deg) rotateZ('+(i?65: -18)+ry+'deg)');});
+ stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lastX)*.35;rx=Math.max(-22,Math.min(22,rx+(e.clientY-lastY)*.18));lastX=e.clientX;lastY=e.clientY;stage.querySelectorAll('.world-orbit').forEach((o,i)=>o.style.transform='translate(-50%,-50%) rotateX('+(68+rx)+'deg) rotateZ('+((i?65:-18)+ry)+'deg)');});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,()=>drag=false));
  choose(selected);
 })();
