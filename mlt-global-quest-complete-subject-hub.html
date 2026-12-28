@@ -9,7 +9,7 @@
 .universe-kicker{color:#76edf0;font-size:11px;font-weight:950;letter-spacing:3px}
 .universe h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}
 .universe-lead{color:#c6d9ea;max-width:760px}
-.world-stage{position:relative;min-height:390px;margin:20px 0 18px;border:1px solid #52758f;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#143956 0,#07172a 58%,#071222 100%);perspective:900px;isolation:isolate}
+.world-stage{touch-action:none;position:relative;min-height:390px;margin:20px 0 18px;border:1px solid #52758f;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#143956 0,#07172a 58%,#071222 100%);perspective:900px;isolation:isolate}
 .world-stage:before,.world-stage:after{content:"";position:absolute;inset:-35%;pointer-events:none;background-image:radial-gradient(#b9f5ff 1px,transparent 1.5px),radial-gradient(#7c9bff 1px,transparent 1.5px);background-size:83px 79px,137px 121px;background-position:0 0,35px 42px;opacity:.35;animation:universeDrift 35s linear infinite}
 .world-stage:after{transform:rotate(18deg);opacity:.2;animation-duration:50s}
 @keyframes universeDrift{to{transform:translate3d(-55px,35px,0) rotate(8deg)}}
@@ -171,10 +171,13 @@ if(location.hash) setTimeout(openHubHash,80);
  function enter(level){if(!selected)return;selected.open=true;const units=[...selected.querySelectorAll('.subject-body .unit')];const target=units[Math.min(level,Math.max(0,units.length-1))]||selected.querySelector('.subject-body');if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.style.outline='2px solid #62e3ed';setTimeout(()=>target.style.outline='',1800);}else selected.scrollIntoView({behavior:'smooth',block:'start'});}
  document.getElementById('enterWorld').addEventListener('click',()=>{selected.open=true;selected.scrollIntoView({behavior:'smooth',block:'start'});});
  document.querySelectorAll('.world-level').forEach(b=>b.addEventListener('click',()=>{selectedLevel=Number(b.dataset.level);document.querySelectorAll('.world-level').forEach(x=>x.classList.toggle('active',x===b));enter(selectedLevel);}));
- const stage=document.getElementById('worldStage');let drag=false,lastX=0,lastY=0,rx=0,ry=0;
- stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
- stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lastX)*.35;rx=Math.max(-22,Math.min(22,rx+(e.clientY-lastY)*.18));lastX=e.clientX;lastY=e.clientY;stage.querySelectorAll('.world-orbit').forEach((o,i)=>o.style.transform='translate(-50%,-50%) rotateX('+(68+rx)+'deg) rotateZ('+((i?65:-18)+ry)+'deg)');});
- ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,()=>drag=false));
+ const stage=document.getElementById('worldStage');let drag=false,lastX=0,lastY=0,rx=0,ry=0,zoom=1;const pointers=new Map();let pinchStart=0,pinchZoom=1;
+ function paintOrbit(){stage.querySelectorAll('.world-orbit').forEach((o,i)=>o.style.transform='translate(-50%,-50%) rotateX('+(68+rx)+'deg) rotateZ('+((i?65:-18)+ry)+'deg)');core.style.setProperty('--zoom',zoom);}
+ function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+ stage.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY;}else if(pointers.size===2){drag=false;const p=[...pointers.values()];pinchStart=distance(p[0],p[1]);pinchZoom=zoom;}});
+ stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const p=[...pointers.values()];zoom=Math.max(.72,Math.min(1.55,pinchZoom*distance(p[0],p[1])/Math.max(1,pinchStart)));paintOrbit();return;}if(!drag)return;ry+=(e.clientX-lastX)*.35;rx=Math.max(-22,Math.min(22,rx+(e.clientY-lastY)*.18));lastX=e.clientX;lastY=e.clientY;paintOrbit();});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,e=>{pointers.delete(e.pointerId);drag=pointers.size===1;}));
+ stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom-e.deltaY*.001));paintOrbit();},{passive:false});
  choose(selected);
 })();
 </script></body></html>
