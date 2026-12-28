@@ -166,6 +166,13 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 @media(max-width:800px){.map-layout{grid-template-columns:1fr}.map-universe{min-height:410px}.map-detail{min-height:0}.map-topic-list{max-height:260px}}
 @media(max-width:430px){.learning-map{padding:13px;border-radius:20px}.learning-map-head{display:block}.map-live{display:inline-block;margin-top:5px}.map-universe{min-height:390px}.map-sphere{width:112px;height:112px;font-size:36px}.map-ring{width:160px;height:160px}.map-ring.r2{width:245px;height:245px}.map-ring.r3{width:320px;height:320px}.map-node{width:36px;height:36px;margin:-18px;font-size:17px}.map-node small{top:38px;font-size:7px}.map-level-tabs{grid-template-columns:repeat(2,1fr)}.map-index-head input{width:145px}}
 @media(prefers-reduced-motion:reduce){.map-universe:before,.map-sphere,.map-ring{animation:none!important}}
+
+.map-step-nav{border:1px solid #355b75;border-radius:12px;background:#091b2e;padding:10px;margin-top:10px}
+.map-step-crumb{font-size:9px;letter-spacing:1.2px;color:#81e9e9;font-weight:950;margin-bottom:9px}
+.map-step-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.map-step-buttons button{flex:1;min-width:82px;border:1px solid #3c627e;background:#122c43;color:#d9edf6;border-radius:8px;padding:8px 6px;font-size:9px;font-weight:850;cursor:pointer}
+.map-step-buttons button:disabled{opacity:.35;cursor:not-allowed}
+.map-topic.selected{border-color:#8af1ed;background:#174453;box-shadow:inset 3px 0 #7de8e7}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
@@ -178,6 +185,11 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
    <p class="map-desc" id="mapSubjectDesc">Select a subject world to see its complete learning journey.</p>
    <div class="map-level-tabs" id="mapLevelTabs"></div>
    <div class="map-topic-heading" id="mapTopicHeading">FOUNDATION TOPICS</div><div class="map-topic-list" id="mapTopicList"></div>
+   <div class="map-step-nav" aria-label="Topic sequence navigation">
+    <div class="map-step-crumb" id="mapStepCrumb">SUBJECT MAP → BASIC → TOPIC 01</div>
+    <div class="map-step-buttons"><button type="button" id="mapPrevStep">← Previous</button><button type="button" id="mapNextStep">Next topic →</button></div>
+    <div class="map-step-buttons"><button type="button" id="mapPrevLevel">Previous level</button><button type="button" id="mapNextLevel">Next level ↓</button><button type="button" id="mapNextSubject">Next subject ⟶</button></div>
+   </div>
    <div class="map-detail-actions"><a class="primary-map" id="mapOpenRoadmap" href="mlt-global-quest-complete-subject-hub.html#hematology">OPEN COMPLETE SUBJECT ROADMAP ↗</a><button type="button" id="mapExpandSubject">Open on this page ↓</button></div>
   </section>
 <section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section>
@@ -295,30 +307,38 @@ function openDashboardTarget(id,shouldScroll=true){
   search.value='';level.value='all';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
   render();
 
-/* Complete Learning Map: bind every one of the 27 subject worlds to its roadmap. */
+/* Complete Learning Map: complete sequential navigation for all 27 subjects. */
 (()=>{
- const scene=document.getElementById('subjectMapNodes');if(!scene||!Array.isArray(subjects))return;
- const iconFallback=['🩸','🧪','🦠','🔬','🧫','🧬','🧻','🧿','🩸','🪱','⚙️','📊','🛡️','💻','📚','🩺','🌐','🫀','❤️','🔭','🧫','🧬','🩹','📐','⚗️','🫁','🏥'];
- let active=0,level=0;
- const nodes=document.getElementById('subjectMapNodes'),chips=document.getElementById('mapSubjectChips'),searchBox=document.getElementById('mapSubjectSearch');
+ const nodes=document.getElementById('subjectMapNodes');if(!nodes||!Array.isArray(subjects))return;
+ const chips=document.getElementById('mapSubjectChips'),searchBox=document.getElementById('mapSubjectSearch');
  const nameEl=document.getElementById('mapSubjectName'),descEl=document.getElementById('mapSubjectDesc'),iconEl=document.getElementById('mapSubjectIcon'),numEl=document.getElementById('mapSubjectNumber'),tabs=document.getElementById('mapLevelTabs'),topicList=document.getElementById('mapTopicList'),topicHeading=document.getElementById('mapTopicHeading'),roadmap=document.getElementById('mapOpenRoadmap');
- const stageLabels=['BASIC · FOUNDATION','CORE · INTERMEDIATE','ADVANCED · DIAGNOSTICS','PROFESSIONAL · MASTERY'];
+ const crumb=document.getElementById('mapStepCrumb'),prev=document.getElementById('mapPrevStep'),next=document.getElementById('mapNextStep'),prevLevel=document.getElementById('mapPrevLevel'),nextLevel=document.getElementById('mapNextLevel'),nextSubject=document.getElementById('mapNextSubject');
+ const stageNames=['BASIC · FOUNDATION','CORE · INTERMEDIATE','ADVANCED · DIAGNOSTICS','PROFESSIONAL · MASTERY'];
+ const stageShort=['Basic','Core','Advanced','Professional'];
+ let active=0,level=0,topic=0;
  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function activate(i){active=i;const sub=subjects[i];if(!sub)return;const ico=sub.icon||iconFallback[i]||'🔬';nameEl.textContent=sub.name;descEl.textContent=sub.desc;iconEl.textContent=ico;numEl.textContent='WORLD '+String(i+1).padStart(2,'0')+' · '+sub.cat.toUpperCase();roadmap.href='mlt-global-quest-complete-subject-hub.html#'+sub.id;
- document.querySelectorAll('.map-node').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===i));document.querySelectorAll('.map-index-chip').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===i));
- tabs.innerHTML=stageLabels.map((x,j)=>'<button type="button" class="map-level-tab '+(j===level?'active':'')+'" data-level="'+j+'">'+['01 · Basic','02 · Core','03 · Advanced','04 · Pro'][j]+'</button>').join('');
- const st=sub.stages?.[level];topicHeading.textContent=(st?.[0]||stageLabels[level])+' · TOPICS';const topics=st?.[1]||[];
- topicList.innerHTML=topics.map((t,j)=>'<button class="map-topic" type="button" data-topic="'+j+'"><span>'+String(j+1).padStart(2,'0')+'</span>'+safe(t)+' ↗</button>').join('')||'<p class="map-desc">This stage outline is being expanded. Open the subject roadmap for available lessons.</p>';
- tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{level=Number(b.dataset.level);activate(active)}));
- topicList.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>jumpToSubject(sub.id,level,b.dataset.topic)));
+ const topics=()=>subjects[active]?.stages?.[level]?.[1]||[];
+ function selectSubject(i){active=(i+subjects.length)%subjects.length;level=0;topic=0;render();}
+ function moveTopic(delta){const list=topics();if(topic+delta>=0&&topic+delta<list.length){topic+=delta;render();return;}if(delta>0&&level<3){level++;topic=0;render();return;}if(delta<0&&level>0){level--;topic=Math.max(0,(topics().length||1)-1);render();return;}if(delta>0&&level===3){selectSubject((active+1)%subjects.length);return;}if(delta<0&&level===0){selectSubject((active+subjects.length-1)%subjects.length);level=3;topic=Math.max(0,topics().length-1);render();}}
+ function openTopicInLibrary(){const sub=subjects[active];openDashboardTarget(sub.id,true);const card=document.getElementById(sub.id);if(!card)return;const stage=card.querySelectorAll('.stage')[level];if(stage){stage.scrollIntoView({behavior:'smooth',block:'center'});const li=stage.querySelectorAll('li')[topic];if(li){li.style.background='#174453';li.style.outline='1px solid #72e7e7';li.style.borderRadius='5px';li.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{li.style.background='';li.style.outline='';},2200);}}}
+ function render(){const sub=subjects[active];if(!sub)return;nameEl.textContent=sub.name;descEl.textContent=sub.desc;iconEl.textContent=sub.icon||'🔬';numEl.textContent='WORLD '+String(active+1).padStart(2,'0')+' · '+sub.cat.toUpperCase();roadmap.href='mlt-global-quest-complete-subject-hub.html#'+sub.id;
+ document.querySelectorAll('.map-node').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===active));document.querySelectorAll('.map-index-chip').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===active));
+ tabs.innerHTML=stageNames.map((x,j)=>'<button type="button" class="map-level-tab '+(j===level?'active':'')+'" data-level="'+j+'">'+String(j+1).padStart(2,'0')+' · '+stageShort[j]+'</button>').join('');
+ const st=sub.stages?.[level],list=topics();topic=Math.min(topic,Math.max(0,list.length-1));topicHeading.textContent=(st?.[0]||stageNames[level])+' · ALL TOPICS ('+list.length+')';
+ topicList.innerHTML=list.map((t,j)=>'<button class="map-topic '+(j===topic?'selected':'')+'" type="button" data-topic="'+j+'"><span>'+String(j+1).padStart(2,'0')+'</span>'+safe(t)+' ↗</button>').join('')||'<p class="map-desc">Topics are being added to this stage.</p>';
+ crumb.textContent='HOME MAP → '+sub.name.toUpperCase()+' → '+stageShort[level].toUpperCase()+' → TOPIC '+String(topic+1).padStart(2,'0')+' OF '+list.length;
+ prev.disabled=topic===0&&level===0&&active===0;next.disabled=topic===list.length-1&&level===3&&active===subjects.length-1;
+ prevLevel.disabled=level===0;nextLevel.disabled=level===3;nextSubject.disabled=active===subjects.length-1;
+ tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{level=Number(b.dataset.level);topic=0;render();}));
+ topicList.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{topic=Number(b.dataset.topic);render();openTopicInLibrary();}));
  }
- function jumpToSubject(id,stageIndex,topicIndex){const sub=subjects.find(x=>x.id===id);if(!sub)return;openDashboardTarget(id,true);const card=document.getElementById(id);if(card){const units=[...card.querySelectorAll('.stage')];const target=units[stageIndex]||card.querySelector('.subject-content');if(target){target.style.outline='2px solid #68e5e9';target.style.boxShadow='0 0 24px #68e5e933';setTimeout(()=>{target.style.outline='';target.style.boxShadow=''},2200);target.scrollIntoView({behavior:'smooth',block:'center'});}}}
- subjects.forEach((sub,i)=>{const angle=((i%9)/9)*Math.PI*2-Math.PI/2;const ring=i<9?0:i<18?1:2;const radius=[96,137,174][ring];const depth=[20,42,12][ring];const a=(angle*180/Math.PI)+'deg';const node=document.createElement('button');node.type='button';node.className='map-node';node.dataset.index=i;node.style.setProperty('--a',a);node.style.setProperty('--r',radius+'px');node.style.setProperty('--z',depth+'px');node.setAttribute('aria-label','Open '+sub.name);node.innerHTML=(sub.icon||iconFallback[i]||'🔬')+'<small>'+String(i+1).padStart(2,'0')+'</small>';node.addEventListener('click',()=>{level=0;activate(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});nodes.append(node);
- const chip=document.createElement('button');chip.type='button';chip.className='map-index-chip';chip.dataset.index=i;chip.textContent=String(i+1).padStart(2,'0')+' · '+sub.name;chip.addEventListener('click',()=>{level=0;activate(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});chips.append(chip);
- });
- searchBox.addEventListener('input',()=>{const q=searchBox.value.toLowerCase().trim();document.querySelectorAll('.map-index-chip').forEach((b,i)=>{b.hidden=!subjects[i].name.toLowerCase().includes(q)});document.querySelectorAll('.map-node').forEach((b,i)=>{b.hidden=!!q&&!subjects[i].name.toLowerCase().includes(q)});});
- document.getElementById('mapExpandSubject').addEventListener('click',()=>jumpToSubject(subjects[active].id,level,0));
- activate(0);
+ subjects.forEach((sub,i)=>{const angle=((i%9)/9)*Math.PI*2-Math.PI/2,ring=i<9?0:i<18?1:2,radius=[96,137,174][ring],a=(angle*180/Math.PI)+'deg';const node=document.createElement('button');node.type='button';node.className='map-node';node.dataset.index=i;node.style.setProperty('--a',a);node.style.setProperty('--r',radius+'px');node.style.setProperty('--z',[20,42,12][ring]+'px');node.setAttribute('aria-label','Open '+sub.name);node.innerHTML=(sub.icon||'🔬')+'<small>'+String(i+1).padStart(2,'0')+'</small>';node.addEventListener('click',()=>{selectSubject(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});nodes.append(node);
+ const chip=document.createElement('button');chip.type='button';chip.className='map-index-chip';chip.dataset.index=i;chip.textContent=String(i+1).padStart(2,'0')+' · '+sub.name;chip.addEventListener('click',()=>{selectSubject(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});chips.append(chip);});
+ searchBox.addEventListener('input',()=>{const q=searchBox.value.toLowerCase().trim();document.querySelectorAll('.map-index-chip').forEach((b,i)=>b.hidden=!subjects[i].name.toLowerCase().includes(q));document.querySelectorAll('.map-node').forEach((b,i)=>b.hidden=!!q&&!subjects[i].name.toLowerCase().includes(q));});
+ prev.addEventListener('click',()=>moveTopic(-1));next.addEventListener('click',()=>moveTopic(1));prevLevel.addEventListener('click',()=>{if(level>0){level--;topic=0;render();}});nextLevel.addEventListener('click',()=>{if(level<3){level++;topic=0;render();}});nextSubject.addEventListener('click',()=>selectSubject(active+1));
+ document.getElementById('mapExpandSubject').addEventListener('click',openTopicInLibrary);
+ document.getElementById('mapOpenRoadmap').addEventListener('click',e=>{e.preventDefault();openTopicInLibrary();});
+ render();
 })();
 target=document.getElementById(id);
  }
