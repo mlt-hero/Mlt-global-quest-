@@ -1,29 +1,46 @@
 # MLT Global Quest
 
-**Learn · Explore · Diagnose · Master**
+**International Medical Laboratory Science learning ecosystem**
 
-MLT Global Quest is an evolving medical laboratory technology learning platform designed to support structured learning from foundational concepts through advanced BMLT/MMLT-level study, diagnostic reasoning, and examination preparation.
+MLT Global Quest is an evolving education and professional-development platform for medical laboratory science. Its direction combines academic learning, virtual laboratory experiences, career development, research resources, and AI-assisted learning.
 
-> **Project status:** Early-stage static web learning platform. The repository currently contains standalone HTML learning pages. The homepage is the single subject-discovery entry point; the subject hub is a focused detail view. It is not yet a production-ready commercial app, and planned features must not be mistaken for implemented features.
+> **Project status:** Existing static HTML learning platform under active architectural expansion. The repository contains working learning pages and interactive prototypes. It is not yet a production-ready commercial platform. Planned capabilities must never be described as already implemented.
 
-## Vision
+## Product direction
 
-Build a polished, mobile-first learning product that combines:
+The platform is organized around four connected divisions:
 
-- Comprehensive subject-wise MLT education.
-- Clear explanations, morphology, principles, clinical correlations, and case-based reasoning.
-- Examination preparation, topic-wise MCQs, and verified previous-year questions.
-- Interactive visual learning for cells, tissues, microorganisms, instruments, and diagnostic concepts.
-- Reliable learner progress, accounts, and content administration in future releases.
-- A responsible, maintainable path toward a PWA and Android app.
+1. **MLT University** — foundational through advanced academic learning.
+2. **Advanced Virtual Medical Lab** — microscopy, interactive models, instrument concepts, and safe educational simulations.
+3. **Global Career Academy** — professional competencies, career pathways, communication, and specialization guidance.
+4. **AI Intelligence Center** — grounded tutoring, search, practice, feedback, and learning assistance.
+
+Research, innovation, professional standards, and the knowledge atlas are cross-platform capabilities.
+
+## Academic architecture
+
+The initial top-level taxonomy has ten branches:
+
+1. Basic Medical Sciences
+2. Hematology & Coagulation Sciences
+3. Clinical Chemistry Sciences
+4. Microbiological Sciences
+5. Histopathology & Cellular Sciences
+6. Transfusion & Immunohematology
+7. Molecular & Advanced Diagnostics
+8. Specialized Diagnostic Sciences
+9. Laboratory Technology & Management
+10. Research, Clinical & Emerging Sciences
+
+There is no fixed total subject count. Subjects and specializations may expand as scientific knowledge and professional practice evolve. See [Product Architecture](docs/product-architecture.md) for the governing principles.
 
 ## Current repository structure
 
 | File | Current purpose |
 |---|---|
 | `index.html` | Entry page that redirects to the home dashboard. |
-| `mlt-global-quest-home-dashboard.html` | Single canonical home entry: one premium Learning Map for all 27 subject worlds and their four-stage learning paths. |
-| `mlt-global-quest-complete-subject-hub.html` | Focused lesson library: one selected subject at a time, with previous/next subject navigation and local-device progress tracking. |
+| `mlt-global-quest-home-dashboard.html` | Canonical home and subject-discovery Learning Map. |
+| `mlt-global-quest-complete-subject-hub.html` | Focused subject lesson view with subject-specific navigation and local progress tracking. |
 | `mlt-global-quest-integrated-core.html` | Integrated foundational learning module. |
 | `hematology-module-1.html` | Hematology foundation module. |
 | `hematology-advanced-master.html` | Advanced hematology learning module. |
@@ -31,86 +48,68 @@ Build a polished, mobile-first learning product that combines:
 | `microbiology-master-module-1.html` | Medical microbiology learning module. |
 | `integrated-diagnostics-master-ii.html` | Integrated diagnostics module. |
 | `integrated-master-iii-biochemistry-microbiology.html` | Advanced integrated biochemistry and microbiology module. |
+| `rbc-3d-morphology-lab.html` | Interactive educational RBC morphology explorer. |
+| `docs/product-architecture.md` | Product principles, taxonomy, learning model, quality gates, and open architecture decisions. |
 
-### Subject roadmap coverage
-
-The central Learning Map organizes these 27 areas: Hematology; Clinical Biochemistry; Medical Microbiology; Clinical Pathology and Body Fluids; Immunology and Serology; Molecular Diagnostics; Histopathology; Cytology; Blood Bank and Transfusion Medicine; Parasitology; Laboratory Instrumentation; Quality Management and QC; Laboratory Safety and Biosafety; Laboratory Information Systems, Data and Automation; Research Methodology and Biostatistics; Clinical Correlation and Integrated Diagnostics; International Standards and Professional Development; Human Anatomy; Human Physiology; Histology; General Pathology; Cell Biology and Genetics; Phlebotomy and Pre-analytical Science; Laboratory Mathematics and Statistics; Clinical Toxicology and Therapeutic Drug Monitoring; Blood Gas Analysis and Point-of-Care Testing; and Laboratory Management, Ethics and Communication.
-
-**Important distinction:** a roadmap is a learning outline, not a completed textbook or fully implemented course. Each subject must be expanded with reviewed lessons, learning objectives, diagrams, practice questions, references, and assessments before it is advertised as complete.
-
-## Implemented vs planned
+## Current implementation boundary
 
 ### Present in the repository
 
 - Standalone HTML pages with responsive layout rules.
 - Home dashboard subject search and category filters.
-- Links from the dashboard to the existing modules and subject roadmaps.
 - Subject roadmap navigation and browser-local progress checklists.
 - Selected learning modules with explanations, tables, cases, and/or quizzes.
+- An interactive CSS 3D-style learning map and a standalone RBC morphology explorer.
 
 ### Not yet implemented as a complete product
 
-- Scientifically accurate, interactive 3D/WebGL learning scenes for all 27 subjects (the current home map is a CSS 3D-style navigation experience).
+- Complete, expert-reviewed content across every subject and specialization.
+- Scientifically validated interactive 3D/WebGL learning experiences across the curriculum.
 - Central user accounts, authentication, and cloud-synced progress.
-- A production backend, database, and secure content API.
-- Admin/content-authoring dashboard.
-- Payment gateway, subscriptions, and entitlement management.
-- Full PWA installation/offline support and a packaged Android app.
-- Automated test suite, accessibility audit, and formal security review.
-- A complete, expert-reviewed lesson for every topic in all 18 subject areas.
+- Production backend, database, and secure content API.
+- Admin and content-authoring dashboard with review/version workflows.
+- Payment gateway, subscription management, and access entitlements.
+- Full PWA/offline support and production Android application.
+- Production AI services with source grounding, privacy controls, and usage governance.
+- Complete automated testing, accessibility audit, and formal security review.
+- Global faculty/research network and verified professional competency services.
 
-## Learning and content quality principles
+## Learning resource quality
 
-Every substantial lesson should aim to include:
+Substantial learning resources should include relevant elements from this set:
 
-1. Learning objectives and prerequisite concepts.
-2. Definitions and foundational explanations.
-3. Scientific principles and relevant morphology.
-4. Specimen, method, and analytical considerations at an educational level.
-5. Interpretation, limitations, interferences, and clinical correlation.
-6. Common errors and quality-control concepts.
-7. Exam-focused facts, MCQs, explanations, and revision prompts.
-8. References with edition/version or access date where applicable.
+- Learning objectives and prerequisite concepts.
+- Definitions and foundational explanations.
+- Scientific principles and relevant morphology.
+- Specimen, method, and analytical considerations at an educational level.
+- Interpretation, limitations, interferences, and clinical correlation.
+- Common errors and quality-control concepts.
+- Exam-focused facts, MCQs, explanations, and revision prompts.
+- References with edition/version or access date where applicable.
 
-Medical content must be reviewed against current authoritative textbooks, professional standards, manufacturer instructions, and applicable local requirements. Avoid presenting a single universal procedure where methods or institutional SOPs differ.
+Not every topic needs every media type. Content must be reviewed against current authoritative textbooks, professional standards, manufacturer instructions, and applicable local requirements. Avoid presenting a single universal procedure where methods or institutional SOPs differ.
 
-## Technology approach
+## Learner access principles
 
-The current site is primarily a collection of static HTML documents with embedded CSS and JavaScript. Keep the current simple deployment reliable while the product requirements are clarified. Introduce frameworks, a backend, a database, or 3D libraries only when they solve a defined need and can be maintained and tested.
+The proposed membership period is 12 months. This is subscription validity only, not a prescribed learning journey. During active membership, learners may open any available subject or topic without a compulsory sequence, attendance requirement, daily target, or monthly syllabus deadline.
 
-Before choosing a production architecture, document requirements for accounts, privacy, progress synchronization, content updates, backups, analytics, payments, and access control.
+Renewal is optional and may include a returning-learner discount under clearly disclosed terms. AI usage, live support, cloud services, progress retention, and other cost-sensitive services require transparent policies before commercial launch.
 
-## Development roadmap
+## Development and release quality gates
 
-1. **Audit and stabilize:** inventory pages, verify navigation, remove dead links, document known issues, and establish backups.
-2. **Content architecture:** define a consistent lesson template, taxonomy, references, and review workflow.
-3. **Core curriculum:** expand subjects systematically from foundation to advanced level.
-4. **Assessment engine:** add question banks, explanations, mock tests, scoring, and review.
-5. **Visual learning:** add purposeful interactive diagrams and validated 3D scenes where they improve understanding.
-6. **Learner platform:** design secure accounts, cloud progress, bookmarks, and learner settings.
-7. **Admin and operations:** content management, versioning, moderation, backups, and audit logs.
-8. **Quality and launch:** accessibility, device/browser testing, performance, privacy, security, legal review, and release process.
-9. **Commercial readiness:** original branding/assets, licensing checks, support process, pricing validation, and transparent terms.
-
-## Local use and deployment
-
-- Open `index.html` in a modern browser for a basic local preview.
-- The project is currently structured as static HTML and can be hosted by a static-site provider such as Vercel or GitHub Pages.
-- The production URL and deployment status should be verified in the hosting dashboard; a successful Git commit alone does not prove that a deployment is live.
+- Preserve existing working modules and navigation while evolving the product.
+- Keep every topic under its correct subject and branch.
+- Verify internal links, anchors, subject routing, cross-module links, mobile navigation, and JavaScript-driven navigation.
+- Review scientific content, references, diagrams, and learning assessments.
+- Test responsive behavior, accessibility, performance, and basic security.
+- Clearly distinguish implemented, reviewed, planned, and unavailable capabilities.
+- Back up before substantial structural changes and develop incrementally on a dedicated branch.
+- Respect copyright and licensing for images, slides, question banks, standards, and other learning materials.
 
 ## Safety and professional scope
 
-This platform is for education. It does not replace accredited training, supervised laboratory practice, institutional SOPs, validated methods, professional judgement, or clinical advice. Real specimen handling, testing, result validation, and reporting must be performed only by trained and authorized personnel under applicable rules and supervision.
-
-## Contribution and change discipline
-
-- Back up before substantial structural changes.
-- Prefer coherent, well-documented modules over unnecessary file fragmentation.
-- Keep navigation targets valid when renaming or adding pages.
-- Test changes on mobile and desktop before release.
-- Record what is implemented, what is incomplete, and what is only planned.
-- Do not publish copyrighted course material, images, question banks, or standards without appropriate rights.
+The platform is for education. It does not replace accredited training, supervised laboratory practice, institutional SOPs, validated methods, professional judgement, or clinical advice. Real specimen handling, testing, result validation, and reporting must be performed only by trained and authorized personnel under applicable rules and supervision.
 
 ---
 
-**MLT Global Quest** — a long-term learning and product-development project. Build carefully, verify every release, and keep learning.
+**MLT Global Quest** — build carefully, verify every release, and keep learning.
