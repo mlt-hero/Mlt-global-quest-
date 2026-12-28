@@ -38,29 +38,18 @@
 .world-note{font-size:12px;color:#a9bfd4;margin-top:13px}
 @media(max-width:650px){.world-stage{min-height:430px}.world-core{width:140px;height:140px;font-size:58px;top:55%}.world-info{padding:17px}.world-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.world-chooser{grid-template-columns:1fr}.world-caption{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.world-stage:before,.world-stage:after,.world-orbit,.world-core,.world-particle{animation:none!important}}
+
+.universe,.toolbar,.side{display:none!important}.layout{grid-template-columns:1fr!important}.content{padding:clamp(12px,2.5vw,22px);border-color:#52748e;background:linear-gradient(145deg,#0d2033,#101b32)}
+.hero{border-color:#63849e;background:linear-gradient(120deg,#153f56,#202747 62%,#32244c);box-shadow:0 24px 70px #0007}.hero h1{letter-spacing:-1.5px}
+.subject-sequence-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 18px;padding:12px;border:1px solid #466984;border-radius:15px;background:linear-gradient(110deg,#102a40,#171f3a)}
+.subject-sequence-nav .seq-title{color:#dff7fb;font-size:12px;font-weight:850;flex:1;min-width:130px}.subject-sequence-nav .seq-actions{display:flex;gap:8px;flex-wrap:wrap}.subject-sequence-nav button,.subject-sequence-nav a{border:1px solid #42647d;background:#102c42;color:#eaf8ff;border-radius:10px;padding:9px 12px;font:700 11px system-ui;text-decoration:none;cursor:pointer}.subject-sequence-nav .seq-home{background:#64e5e9;color:#071722;border-color:#64e5e9}
+.subject[hidden]{display:none!important}.subject{border-color:#42627e;box-shadow:0 12px 35px #0004}.subject[open] summary{background:linear-gradient(100deg,#173a51,#172744)}
+@media(max-width:560px){.subject-sequence-nav{align-items:stretch}.subject-sequence-nav .seq-title{flex-basis:100%}.subject-sequence-nav .seq-actions{display:grid;grid-template-columns:repeat(3,1fr)}.subject-sequence-nav button,.subject-sequence-nav a{text-align:center;padding:10px 5px;font-size:10px}}
 </style></head><body><main class="wrap">
 <a class="back" href="mlt-global-quest-home-dashboard.html">← Back to Home Dashboard</a>
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><b>MLT GLOBAL QUEST</b><small>Complete Subject Master Hub</small></div></div><div class="pill">BMLT · MMLT · EXAM + PRACTICAL</div></header>
-<section class="hero"><div class="eyebrow">THE COMPLETE LEARNING MAP</div><h1>Every subject.<br>One connected pathway.</h1><p>A structured subject directory from foundational concepts to advanced diagnostic understanding. Use the topic checklists to track your learning on this device. Detailed lessons, verified references, interactive diagrams and 3D simulations will be added module by module.</p><div class="actions"><button class="btn primary" onclick="document.querySelector('#directory').scrollIntoView()">Explore subject map ↓</button><button class="btn" onclick="expandAll(true)">Expand all subjects</button><button class="btn" onclick="expandAll(false)">Collapse all</button></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4</b><small>Learning stages</small></div><div class="stat"><b>Zero → Advanced</b><small>Progression</small></div><div class="stat"><b id="doneCount">0</b><small>Topics checked</small></div></div></section>
-<section class="universe" id="medical-universe">
-<div class="universe-kicker">BEYOND THE TEXTBOOK · INTERACTIVE 3D LEARNING WORLDS</div>
-<h2>Step inside the <span style="background:linear-gradient(90deg,#65e9e8,#a9a2ff);background-clip:text;color:transparent">Medical Lab Universe</span></h2>
-<p class="universe-lead">Explore all 27 subject worlds. Select a world, rotate the animated scene, then enter any learning stage—from Basic foundations to Professional mastery. Har subject ka apna clear learning route yahin se open hoga.</p>
-<div class="world-stage" id="worldStage" aria-label="Animated 3D subject world">
-<div class="world-orbit"></div><div class="world-orbit orbit2"></div>
-<div class="world-particle p1"></div><div class="world-particle p2"></div><div class="world-particle p3"></div><div class="world-particle p4"></div>
-<div class="world-core" id="worldCore" aria-hidden="true">🩸</div>
-<div class="world-info"><div class="eyebrow" id="worldEyebrow">WORLD 01 · HEMATOLOGY</div><h3 id="worldTitle">The living world of blood</h3><p id="worldDescription">Explore red cells, plasma, platelets and the microscopic architecture of blood.</p><div class="world-actions"><button class="btn primary" id="enterWorld" type="button">Explore subject lessons ↗</button></div></div>
-<div class="world-caption">3D orbit · animated scene · choose a learning world below</div>
-</div>
-<div class="eyebrow">CHOOSE YOUR LEARNING STAGE</div>
-<div class="world-levels" id="worldLevels">
-<button class="world-level" data-level="0" type="button">01 · Basic</button><button class="world-level" data-level="1" type="button">02 · Core</button><button class="world-level" data-level="2" type="button">03 · Advanced</button><button class="world-level" data-level="3" type="button">04 · Professional</button>
-</div>
-<div class="eyebrow">CHOOSE YOUR WORLD · ALL SUBJECTS</div>
-<div class="world-chooser" id="worldChooser" aria-label="All subject learning worlds"></div>
-<p class="world-note">Navigation: select a subject → select Basic/Core/Advanced/Professional → the matching roadmap opens and scrolls to that stage. Existing lesson links remain inside each subject.</p>
-</section><div class="toolbar"><input id="search" type="search" placeholder="Search subjects or topics..."><select id="stage"><option value="all">All learning stages</option><option value="foundation">Foundation</option><option value="core">Core concepts</option><option value="advanced">Advanced diagnostics</option><option value="professional">Professional mastery</option></select></div>
+<section class="hero"><div class="eyebrow">THE COMPLETE LEARNING MAP</div><h1>Every subject.<br>One connected pathway.</h1><p>This is the detailed lesson library behind the central Learning Map. One subject opens at a time, with a clear route to the previous or next subject. Use the Home Learning Map to choose from all 27 subject worlds.</p><div class="actions"><button class="btn primary" onclick="document.querySelector('#directory').scrollIntoView()">Explore subject map ↓</button><button class="btn" onclick="expandAll(true)">Expand all subjects</button><button class="btn" onclick="expandAll(false)">Collapse all</button></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4</b><small>Learning stages</small></div><div class="stat"><b>Zero → Advanced</b><small>Progression</small></div><div class="stat"><b id="doneCount">0</b><small>Topics checked</small></div></div></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Search subjects or topics..."><select id="stage"><option value="all">All learning stages</option><option value="foundation">Foundation</option><option value="core">Core concepts</option><option value="advanced">Advanced diagnostics</option><option value="professional">Professional mastery</option></select></div>
 <div class="layout" id="directory"><aside class="side"><h3>Subject Navigation</h3><p class="muted" style="font-size:11px">Choose a subject to jump to its roadmap.</p><nav class="nav" id="nav"></nav><div class="callout">Study sequence: understand the principle → learn the method → interpret findings → connect clinically → practise exam questions.</div><button class="btn" style="width:100%;margin-top:12px" onclick="resetProgress()">Reset topic checklist</button></aside>
 <section class="content"><div class="section-title"><div><h2>Subject Roadmaps</h2><small>Open any subject to see its learning structure.</small></div><span class="pill" id="visibleCount">27 domains</span></div><div id="subjects">
 <details class="subject" id="hematology" data-stage="core"><summary><span class="ico">🩸</span><div><h3>1. Hematology</h3><p>Blood cells, hematopoiesis, CBC, anemia, coagulation and morphology</p></div></summary><div class="subject-body"><div class="meta"><span class="chip">Core subject</span><span class="chip">Morphology + interpretation</span><span class="chip">Existing modules available</span></div><div class="columns"><div class="unit"><h4>Foundation</h4><ul><li>Blood composition, plasma and formed elements</li><li>Hematopoiesis and bone marrow organization</li><li>RBC, WBC and platelet structure and functions</li><li>Anticoagulants, specimen collection and pre-analytical variables</li></ul></div><div class="unit"><h4>Core laboratory concepts</h4><ul><li>Hemoglobin, hematocrit, RBC count and indices</li><li>Total and differential leukocyte counts</li><li>Peripheral blood smear preparation and staining principles</li><li>ESR, reticulocyte count and automated CBC parameters</li></ul></div><div class="unit"><h4>Advanced interpretation</h4><ul><li>Microcytic, normocytic and macrocytic anemia patterns</li><li>Hemolytic processes and reticulocyte response</li><li>Leukocyte disorders and abnormal cell morphology</li><li>Platelet disorders, hemostasis and coagulation screening</li></ul></div><div class="unit"><h4>Professional practice</h4><ul><li>Peripheral smear correlation with CBC flags</li><li>Internal quality control and delta checks</li><li>Critical result escalation and report review</li><li>Case-based reasoning and examination revision</li></ul></div></div><div class="callout">Existing learning files: <a href="hematology-module-1.html">Hematology Foundation</a> · <a href="hematology-advanced-master.html">Hematology Advanced Master</a></div><div class="checklist" data-list="hematology"></div></div></details>
@@ -130,54 +119,26 @@ document.addEventListener('click',event=>{
 });
 if(location.hash) setTimeout(openHubHash,80);
 
-/* Medical Lab Universe navigation: all subject worlds connect to the existing roadmaps. */
+</script><script>
 (()=>{
- const all=[...document.querySelectorAll('.subject')],chooser=document.getElementById('worldChooser');
- const descriptions={
- hematology:'RBCs, WBCs, platelets, plasma, morphology and blood diagnostics.',
- biochemistry:'Biomolecules, enzymes, metabolism, organ function and analytical chemistry.',
- microbiology:'Bacteria, viruses, fungi, parasites, culture and identification.',
- 'clinical-pathology':'Urine, stool, CSF, body fluids and microscopic examination.',
- immunology:'Immune cells, antibodies, antigen reactions and serological testing.',
- molecular:'DNA, RNA, genes, PCR, sequencing and molecular diagnostics.',
- histopathology:'Tissue architecture, fixation, processing, sectioning and staining.',
- cytology:'Cells, smears, cytopreparation and microscopic interpretation.',
- 'blood-bank':'Blood groups, compatibility, transfusion science and component preparation.',
- parasitology:'Protozoa, helminths, vectors and diagnostic parasitology.',
- instrumentation:'Laboratory instruments, measurement systems and analyser principles.',
- quality:'Quality assurance, QC, validation, accreditation and continual improvement.',
- biosafety:'Risk assessment, containment, safe handling and laboratory protection.',
- lis:'Laboratory information systems, data flow and result management.',
- research:'Research methods, biostatistics, evidence and scientific communication.',
- 'clinical-correlation':'Integrated case interpretation and laboratory-clinical correlation.',
- international:'Global standards, professional practice and international pathways.',
- anatomy:'Human body structure, systems, organs and microscopic anatomy.',
- physiology:'Normal body functions, regulation, feedback and homeostasis.',
- histology:'Normal cells, tissues, organ microanatomy and microscopy.',
- 'general-pathology':'Cell injury, inflammation, repair, haemodynamic disorders and neoplasia.',
- 'cell-genetics':'Cell biology, chromosomes, inheritance and genetic variation.',
- phlebotomy:'Patient identification, specimen collection and pre-analytical science.',
- 'lab-maths':'Units, solutions, calculations, statistics and analytical performance.',
- toxicology:'Toxicology, therapeutic drug monitoring and analytical interpretation.',
- 'blood-gas-poc':'Blood gases, acid-base assessment and point-of-care testing.',
- 'management-ethics':'Laboratory leadership, ethics, communication and governance.'
- };
- const icons={hematology:'🩸',biochemistry:'🧪',microbiology:'🦠','clinical-pathology':'🔬',immunology:'🧫',molecular:'🧬',histopathology:'🧻',cytology:'🧿','blood-bank':'🩸',parasitology:'🪱',instrumentation:'⚙️',quality:'📊',biosafety:'🛡️',lis:'💻',research:'📚','clinical-correlation':'🩺',international:'🌐',anatomy:'🫀',physiology:'❤️',histology:'🔭','general-pathology':'🧫','cell-genetics':'🧬',phlebotomy:'🩹','lab-maths':'📐',toxicology:'⚗️','blood-gas-poc':'🫁','management-ethics':'🤝'};
- let selected=all.find(d=>d.id==='hematology')||all[0],selectedLevel=0;
- const core=document.getElementById('worldCore'),eyebrow=document.getElementById('worldEyebrow'),title=document.getElementById('worldTitle'),desc=document.getElementById('worldDescription');
- function nameOf(d){return d.querySelector('h3')?.textContent.replace(/^\d+\.\s*/,'')||d.id}
- function choose(d){selected=d;all.forEach(x=>x.classList.toggle('world-selected',x===d));document.querySelectorAll('.world-card').forEach(b=>b.classList.toggle('active',b.dataset.subject===d.id));core.textContent=icons[d.id]||'🔬';eyebrow.textContent='WORLD '+String(all.indexOf(d)+1).padStart(2,'0')+' · '+nameOf(d).toUpperCase();title.textContent='Explore '+nameOf(d);desc.textContent=descriptions[d.id]||d.querySelector('summary p')?.textContent||'Explore the complete learning pathway.';}
- all.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='world-card';b.dataset.subject=d.id;b.innerHTML='<span class="world-icon"></span><span class="world-copy"><b></b><small></small></span><span class="world-number"></span>';b.querySelector('.world-icon').textContent=icons[d.id]||'🔬';b.querySelector('b').textContent=nameOf(d);b.querySelector('small').textContent=descriptions[d.id]||d.querySelector('summary p')?.textContent||'Explore subject roadmap';b.querySelector('.world-number').textContent=String(i+1).padStart(2,'0');b.addEventListener('click',()=>choose(d));chooser.append(b);});
- function enter(level){if(!selected)return;selected.open=true;const units=[...selected.querySelectorAll('.subject-body .unit')];const target=units[Math.min(level,Math.max(0,units.length-1))]||selected.querySelector('.subject-body');if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.style.outline='2px solid #62e3ed';setTimeout(()=>target.style.outline='',1800);}else selected.scrollIntoView({behavior:'smooth',block:'start'});}
- document.getElementById('enterWorld').addEventListener('click',()=>{selected.open=true;selected.scrollIntoView({behavior:'smooth',block:'start'});});
- document.querySelectorAll('.world-level').forEach(b=>b.addEventListener('click',()=>{selectedLevel=Number(b.dataset.level);document.querySelectorAll('.world-level').forEach(x=>x.classList.toggle('active',x===b));enter(selectedLevel);}));
- const stage=document.getElementById('worldStage');let drag=false,lastX=0,lastY=0,rx=0,ry=0,zoom=1;const pointers=new Map();let pinchStart=0,pinchZoom=1;
- function paintOrbit(){stage.querySelectorAll('.world-orbit').forEach((o,i)=>o.style.transform='translate(-50%,-50%) rotateX('+(68+rx)+'deg) rotateZ('+((i?65:-18)+ry)+'deg)');core.style.setProperty('--zoom',zoom);}
- function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
- stage.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY;}else if(pointers.size===2){drag=false;const p=[...pointers.values()];pinchStart=distance(p[0],p[1]);pinchZoom=zoom;}});
- stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const p=[...pointers.values()];zoom=Math.max(.72,Math.min(1.55,pinchZoom*distance(p[0],p[1])/Math.max(1,pinchStart)));paintOrbit();return;}if(!drag)return;ry+=(e.clientX-lastX)*.35;rx=Math.max(-22,Math.min(22,rx+(e.clientY-lastY)*.18));lastX=e.clientX;lastY=e.clientY;paintOrbit();});
- ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,e=>{pointers.delete(e.pointerId);drag=pointers.size===1;}));
- stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom-e.deltaY*.001));paintOrbit();},{passive:false});
- choose(selected);
+ const cards=[...document.querySelectorAll('.content .subject')];if(!cards.length)return;
+ const nav=document.createElement('nav');nav.className='subject-sequence-nav';nav.setAttribute('aria-label','Subject sequence navigation');
+ nav.innerHTML='<div class="seq-title" id="seqTitle">SUBJECT 01 / 27</div><div class="seq-actions"><a class="seq-home" href="mlt-global-quest-home-dashboard.html#complete-learning-map">⌂ Learning Map</a><button type="button" id="seqPrev">← Previous</button><button type="button" id="seqNext">Next →</button></div>';
+ const hero=document.querySelector('.hero');if(hero)hero.after(nav);
+ let current=0;
+ function showFromHash(scroll=true){
+  const id=decodeURIComponent(location.hash.slice(1));const found=cards.findIndex(x=>x.id===id);current=found>=0?found:0;
+  cards.forEach((card,i)=>{card.hidden=i!==current;card.open=true;});
+  const name=cards[current].querySelector('h3')?.textContent||cards[current].id;
+  document.getElementById('seqTitle').textContent='SUBJECT '+String(current+1).padStart(2,'0')+' / '+cards.length+' · '+name;
+  document.title=name+' | MLT Global Quest';
+  if(!id&&cards[current].id)history.replaceState(null,'','#'+cards[current].id);
+  if(scroll&&location.hash)cards[current].scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function move(delta){current=(current+delta+cards.length)%cards.length;location.hash=cards[current].id;}
+ document.getElementById('seqPrev').addEventListener('click',()=>move(-1));
+ document.getElementById('seqNext').addEventListener('click',()=>move(1));
+ window.addEventListener('hashchange',()=>showFromHash(true));
+ showFromHash(false);
 })();
 </script></body></html>
