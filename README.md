@@ -4,7 +4,7 @@
 
 MLT Global Quest is an evolving medical laboratory technology learning platform designed to support structured learning from foundational concepts through advanced BMLT/MMLT-level study, diagnostic reasoning, and examination preparation.
 
-> **Project status:** Early-stage static web learning platform. The repository currently contains standalone HTML learning pages. It is not yet a production-ready commercial app, and planned features must not be mistaken for implemented features.
+> **Project status:** Early-stage static web learning platform. The repository currently contains standalone HTML learning pages. The homepage is the single subject-discovery entry point; the subject hub is a focused detail view. It is not yet a production-ready commercial app, and planned features must not be mistaken for implemented features.
 
 ## Vision
 
@@ -22,8 +22,8 @@ Build a polished, mobile-first learning product that combines:
 | File | Current purpose |
 |---|---|
 | `index.html` | Entry page that redirects to the home dashboard. |
-| `mlt-global-quest-home-dashboard.html` | Main subject dashboard with search, filters, and links. |
-| `mlt-global-quest-complete-subject-hub.html` | Directory of 18 subject roadmaps with local-device progress tracking. |
+| `mlt-global-quest-home-dashboard.html` | Single canonical home entry: one premium Learning Map for all 27 subject worlds and their four-stage learning paths. |
+| `mlt-global-quest-complete-subject-hub.html` | Focused lesson library: one selected subject at a time, with previous/next subject navigation and local-device progress tracking. |
 | `mlt-global-quest-integrated-core.html` | Integrated foundational learning module. |
 | `hematology-module-1.html` | Hematology foundation module. |
 | `hematology-advanced-master.html` | Advanced hematology learning module. |
@@ -34,7 +34,7 @@ Build a polished, mobile-first learning product that combines:
 
 ### Subject roadmap coverage
 
-The subject hub currently organizes 18 areas: Hematology; Clinical Biochemistry; Medical Microbiology; Clinical Pathology and Body Fluids; Immunology and Serology; Molecular Diagnostics; Histopathology; Cytology; Blood Bank and Transfusion Medicine; Parasitology; Laboratory Instrumentation; Quality Management and QC; Laboratory Safety and Biosafety; LIS, Data and Automation; Research Methodology and Biostatistics; Clinical Correlation and Integrated Diagnostics; Government Exams, PYQs and Career Preparation; and International Standards and Professional Development.
+The central Learning Map organizes 27 subject areas: Hematology; Clinical Biochemistry; Medical Microbiology; Clinical Pathology and Body Fluids; Immunology and Serology; Molecular Diagnostics; Histopathology; Cytology; Blood Bank and Transfusion Medicine; Parasitology; Laboratory Instrumentation; Quality Management and QC; Laboratory Safety and Biosafety; LIS, Data and Automation; Research Methodology and Biostatistics; Clinical Correlation and Integrated Diagnostics; Government Exams, PYQs and Career Preparation; and International Standards and Professional Development.
 
 **Important distinction:** a roadmap is a learning outline, not a completed textbook or fully implemented course. Each subject must be expanded with reviewed lessons, learning objectives, diagrams, practice questions, references, and assessments before it is advertised as complete.
 
@@ -50,7 +50,7 @@ The subject hub currently organizes 18 areas: Hematology; Clinical Biochemistry;
 
 ### Not yet implemented as a complete product
 
-- Real 3D/WebGL learning scenes.
+- Scientifically accurate, interactive 3D/WebGL learning scenes for all 27 subjects (the current home map is a CSS 3D-style navigation experience).
 - Central user accounts, authentication, and cloud-synced progress.
 - A production backend, database, and secure content API.
 - Admin/content-authoring dashboard.
