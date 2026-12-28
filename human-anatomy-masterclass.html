@@ -32,11 +32,19 @@ footer{text-align:center;color:var(--muted);padding:20px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.torso{animation:none}}
 </style>
-</head>
+<style id="anatomy-module-nav-style">
+.module-switch{max-width:1400px;margin:18px auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#0d2038;border:1px solid #47718e;border-radius:14px;color:#edf7ff}
+.module-switch a{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:10px;border:1px solid #47718e;background:#153a5c;color:#edf7ff;text-decoration:none;font-weight:700}
+.module-switch a:hover,.module-switch a:focus{background:#205078;outline:2px solid #5bdcf0;outline-offset:2px}
+.module-switch .current{color:#bdefff;font-weight:800;text-align:center;flex:1;min-width:180px}
+.module-switch .disabled{opacity:.55}
+@media(max-width:560px){.module-switch{margin:12px;display:grid;grid-template-columns:1fr 1fr}.module-switch .current{grid-column:1/-1;grid-row:1}.module-switch a{justify-content:center;text-align:center;font-size:.84rem}}
+</style></head>
 <body>
 <header><div class="kicker">MLT Global Quest · Core Sciences</div><h1>🦴 Human Anatomy Masterclass</h1>
 <p><strong>Module 1 · Body Organisation, Anatomical Language & Organ-System Map</strong><br>Build a reliable mental map of the human body before moving into region-wise and system-wise anatomy.</p>
 <div class="pills"><span class="pill">Beginner → Advanced pathway</span><span class="pill">Theory + Visual learning</span><span class="pill">80% English · 20% Hinglish</span><span class="pill">MLT correlations</span></div></header>
+<nav class="module-switch" aria-label="Anatomy module navigation"><a href="mlt-global-quest-complete-subject-hub.html">↗ Subject Hub</a><span class="current">Module 1 · Anatomy Foundations · Anatomy Learning Path</span><a href="human-anatomy-skeletal-system.html" rel="next" aria-label="Next module">Next →</a></nav>
 <div class="layout">
 <nav aria-label="Lesson navigation"><strong>📚 LESSON NAVIGATION</strong>
 <a href="#outcomes">Learning outcomes</a><a href="#organisation">Levels of organisation</a><a href="#position">Anatomical position</a><a href="#directions">Directional terms</a><a href="#planes">Planes & sections</a><a href="#regions">Body regions</a><a href="#cavities">Body cavities</a><a href="#systems">Organ systems</a><a href="#visual">3D body map</a><a href="#mlt">MLT connections</a><a href="#revision">Quick revision</a><a href="#quiz">Knowledge check</a><a href="#roadmap">Next modules</a></nav>
@@ -128,4 +136,4 @@ footer{text-align:center;color:var(--muted);padding:20px}
 function checkAnswer(correct){const box=document.getElementById('feedback');box.textContent=correct?'Correct! The frontal (coronal) plane separates anterior and posterior portions.':'Try again. Think of the plane that separates the front from the back of the body.';}
 const stage=document.getElementById('bodyStage');stage.addEventListener('pointerenter',()=>stage.querySelector('.torso').style.animationPlayState='paused');stage.addEventListener('pointerleave',()=>stage.querySelector('.torso').style.animationPlayState='running');stage.addEventListener('focusin',()=>stage.querySelector('.torso').style.animationPlayState='paused');stage.addEventListener('focusout',()=>stage.querySelector('.torso').style.animationPlayState='running');
 </script>
-</body></html>
+<nav class="module-switch" aria-label="Anatomy module navigation"><a href="mlt-global-quest-complete-subject-hub.html">↗ Subject Hub</a><span class="current">Module 1 · Anatomy Foundations · Anatomy Learning Path</span><a href="human-anatomy-skeletal-system.html" rel="next" aria-label="Next module">Next →</a></nav></body></html>
