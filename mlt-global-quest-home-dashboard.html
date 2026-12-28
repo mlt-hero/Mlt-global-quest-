@@ -137,10 +137,54 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 .quest-lock-backdrop.open{display:flex}
 .quest-lock-card{width:min(100%,430px);padding:24px;border:1px solid #806c50;border-radius:22px;background:linear-gradient(145deg,#172d43,#211d39);box-shadow:0 25px 90px #000b;position:relative}
 .quest-lock-card .lock-icon{font-size:35px}.quest-lock-card h2{margin:8px 0;font-size:25px}.quest-lock-card p{color:#bfd0df;font-size:13px}.quest-price{font-size:36px;font-weight:950;color:#ffdc9c;margin:12px 0}.quest-qr-placeholder{margin:15px 0;padding:18px;border:1px dashed #a18a64;border-radius:14px;text-align:center;color:#e4d2ae;background:#161d2a;font-size:12px}.quest-lock-actions{display:flex;gap:9px;flex-wrap:wrap}.quest-lock-actions button{border:1px solid #647d91;border-radius:10px;padding:11px 14px;background:#122c41;color:#eef7ff;font-weight:800}.quest-lock-actions .close{background:#67e7e9;color:#071725;border-color:#67e7e9}
+
+/* COMPLETE LEARNING MAP — 27 connected subject worlds */
+.learning-map{margin:22px 0 34px;padding:clamp(15px,3vw,28px);border:1px solid #4c7894;border-radius:26px;background:radial-gradient(ellipse at 50% 5%,#174b67 0,#10243c 42%,#0b172b 100%);box-shadow:0 22px 65px #0007;overflow:hidden}
+.learning-map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.learning-map-head h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:7px 0}.learning-map-head p{max-width:650px;color:#c0d3e4;font-size:12px}.map-live{white-space:nowrap;border:1px solid #397b73;background:#103b3a;color:#a8f2d4;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:900}
+.map-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(260px,.85fr);gap:14px;align-items:stretch;margin-top:18px}
+.map-universe{position:relative;min-height:450px;border:1px solid #456b87;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1b5268 0,#0b2038 54%,#071526 100%);perspective:900px;isolation:isolate}
+.map-universe:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c4f7ff 1px,transparent 1.5px),radial-gradient(#92aaff 1px,transparent 1.5px);background-size:53px 57px,91px 83px;opacity:.35;animation:mapStars 32s linear infinite}
+@keyframes mapStars{to{background-position:120px 80px,-80px 90px}}
+.map-sphere{position:absolute;width:145px;height:145px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 32% 25%,#d9ffff,#4ab7c755 17%,#183d61 50%,#061326 76%);border:1px solid #9bf3f4aa;box-shadow:inset -20px -18px 30px #020a1caa,0 0 55px #61e8f366;animation:mapCore 5s ease-in-out infinite;z-index:2}
+@keyframes mapCore{50%{translate:0 -9px;scale:1.04}}
+.map-ring{position:absolute;left:50%;top:50%;width:190px;height:190px;border:1px solid #6ceaf055;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);animation:mapRing 24s linear infinite}
+.map-ring.r2{width:280px;height:280px;border-color:#b7a6ff55;animation-duration:34s;animation-direction:reverse}
+.map-ring.r3{width:370px;height:370px;border-color:#77d7ef33;animation-duration:45s}
+@keyframes mapRing{to{rotate:360deg}}
+.map-node{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border:1px solid #79dce9;background:linear-gradient(145deg,#244d67,#101e39);color:white;border-radius:50%;display:grid;place-items:center;font-size:20px;cursor:pointer;z-index:4;box-shadow:0 0 16px #49d7e855;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1)) translateZ(var(--z));transition:filter .2s,scale .2s,border-color .2s}
+.map-node:hover,.map-node:focus-visible,.map-node.active{scale:1.2;border-color:#b6ffff;filter:brightness(1.35);outline:2px solid #72e8ed;outline-offset:3px;z-index:7}
+.map-node small{position:absolute;left:50%;top:44px;transform:translateX(-50%);font-size:8px;white-space:nowrap;color:#d7eaf5;background:#071526d9;border:1px solid #34536c;border-radius:20px;padding:2px 6px;pointer-events:none}
+.map-hint{position:absolute;z-index:5;bottom:12px;left:0;right:0;text-align:center;color:#a9c6d9;font-size:9px;letter-spacing:1.4px}
+.map-detail{border:1px solid #405d7b;border-radius:20px;background:linear-gradient(145deg,#122d46,#101b34);padding:18px;min-height:450px;display:flex;flex-direction:column}
+.map-detail-top{display:flex;align-items:center;gap:12px}.map-detail-icon{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#28566d,#27294e)}
+.map-detail h3{font-size:20px;margin:0}.map-detail .map-desc{color:#b9cddd;font-size:11px;margin:10px 0 14px}
+.map-level-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.map-level-tab{padding:9px 4px;border:1px solid #385a75;background:#0b2035;color:#cfe3ef;border-radius:10px;font-size:10px;font-weight:850;cursor:pointer}.map-level-tab.active{background:linear-gradient(120deg,#1b6570,#35325e);border-color:#7debf0;color:white}
+.map-topic-heading{font-size:10px;color:#82ebed;letter-spacing:1.5px;font-weight:950;margin:16px 0 8px}.map-topic-list{display:grid;gap:6px;overflow:auto;max-height:220px;padding-right:3px}.map-topic{display:flex;align-items:center;gap:8px;text-align:left;width:100%;border:1px solid #2b4863;background:#0a1b2d;color:#d7e6f1;padding:9px 10px;border-radius:9px;font-size:10px;cursor:pointer}.map-topic:hover{border-color:#68e2e9;background:#143247}.map-topic span{color:#75e8ec;font-weight:900}
+.map-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:13px}.map-detail-actions a,.map-detail-actions button{border:1px solid #47718a;background:#12354a;color:#c8f6f5;padding:9px 11px;border-radius:9px;font-size:10px;font-weight:850;cursor:pointer}.map-detail-actions .primary-map{background:linear-gradient(100deg,#68e7e9,#a5b7ff);color:#071a2a;border:0}
+.map-subject-index{margin-top:18px;border-top:1px solid #ffffff18;padding-top:14px}.map-index-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.map-index-head b{font-size:11px;color:#bfe8ef}.map-index-head input{min-width:0;width:180px;background:#091a2b;border:1px solid #34536d;border-radius:9px;color:white;padding:8px;font-size:10px}.map-index-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.map-index-chip{border:1px solid #36536d;background:#0d2034;color:#c9dbe8;border-radius:20px;padding:6px 9px;font-size:9px;cursor:pointer}.map-index-chip:hover,.map-index-chip.active{border-color:#71e7e9;color:white;background:#174453}
+.map-bottom-note{color:#9eb8cb;font-size:10px;margin-top:12px}
+@media(max-width:800px){.map-layout{grid-template-columns:1fr}.map-universe{min-height:410px}.map-detail{min-height:0}.map-topic-list{max-height:260px}}
+@media(max-width:430px){.learning-map{padding:13px;border-radius:20px}.learning-map-head{display:block}.map-live{display:inline-block;margin-top:5px}.map-universe{min-height:390px}.map-sphere{width:112px;height:112px;font-size:36px}.map-ring{width:160px;height:160px}.map-ring.r2{width:245px;height:245px}.map-ring.r3{width:320px;height:320px}.map-node{width:36px;height:36px;margin:-18px;font-size:17px}.map-node small{top:38px;font-size:7px}.map-level-tabs{grid-template-columns:repeat(2,1fr)}.map-index-head input{width:145px}}
+@media(prefers-reduced-motion:reduce){.map-universe:before,.map-sphere,.map-ring{animation:none!important}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
-<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section><div class="scroll-cue" aria-hidden="true">SCROLL TO ENTER THE QUEST <span>↓</span></div>
+<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section>
+<section class="learning-map" id="complete-learning-map" aria-label="Complete interactive MLT learning map">
+ <div class="learning-map-head"><div><div class="section-kicker">YOUR COMPLETE COURSE · ONE CONNECTED MAP</div><h2>Explore all 27 subject worlds</h2><p>Choose any subject from the 3D constellation. Open its four learning levels, explore every listed topic and jump directly into the matching subject roadmap. Yahin se poori journey start hogi.</p></div><span class="map-live">● ALL SUBJECTS CONNECTED</span></div>
+ <div class="map-layout">
+  <div class="map-universe" id="subjectMapScene"><div class="map-ring"></div><div class="map-ring r2"></div><div class="map-ring r3"></div><div class="map-sphere">🧬</div><div id="subjectMapNodes"></div><div class="map-hint">TAP ANY ORBITING SUBJECT · EXPLORE ITS LEARNING PATH</div></div>
+  <section class="map-detail" id="subjectMapDetail" aria-live="polite">
+   <div class="map-detail-top"><div class="map-detail-icon" id="mapSubjectIcon">🩸</div><div><div class="section-kicker" id="mapSubjectNumber">WORLD 01</div><h3 id="mapSubjectName">Hematology</h3></div></div>
+   <p class="map-desc" id="mapSubjectDesc">Select a subject world to see its complete learning journey.</p>
+   <div class="map-level-tabs" id="mapLevelTabs"></div>
+   <div class="map-topic-heading" id="mapTopicHeading">FOUNDATION TOPICS</div><div class="map-topic-list" id="mapTopicList"></div>
+   <div class="map-detail-actions"><a class="primary-map" id="mapOpenRoadmap" href="mlt-global-quest-complete-subject-hub.html#hematology">OPEN COMPLETE SUBJECT ROADMAP ↗</a><button type="button" id="mapExpandSubject">Open on this page ↓</button></div>
+  </section>
+ </div>
+ <div class="map-subject-index"><div class="map-index-head"><b>QUICK SUBJECT NAVIGATION · ALL 27</b><input id="mapSubjectSearch" type="search" placeholder="Find any subject…"></div><div class="map-index-chips" id="mapSubjectChips"></div></div>
+ <p class="map-bottom-note">Every map node, level and topic is linked to the subject roadmap. Existing lesson modules remain accessible from their roadmap pages.</p>
+</section><div class="scroll-cue" aria-hidden="true">SCROLL TO ENTER THE QUEST <span>↓</span></div>
 
 
 <section class="universe" id="quest-universe" aria-label="Interactive medical laboratory universe">
@@ -248,7 +292,34 @@ function openDashboardTarget(id,shouldScroll=true){
   const item=subjects.find(s=>s.id===id);
   if(!item) return false;
   search.value='';level.value='all';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
-  render();target=document.getElementById(id);
+  render();
+
+/* Complete Learning Map: bind every one of the 27 subject worlds to its roadmap. */
+(()=>{
+ const scene=document.getElementById('subjectMapNodes');if(!scene||!Array.isArray(subjects))return;
+ const iconFallback=['🩸','🧪','🦠','🔬','🧫','🧬','🧻','🧿','🩸','🪱','⚙️','📊','🛡️','💻','📚','🩺','🌐','🫀','❤️','🔭','🧫','🧬','🩹','📐','⚗️','🫁','🏥'];
+ let active=0,level=0;
+ const nodes=document.getElementById('subjectMapNodes'),chips=document.getElementById('mapSubjectChips'),searchBox=document.getElementById('mapSubjectSearch');
+ const nameEl=document.getElementById('mapSubjectName'),descEl=document.getElementById('mapSubjectDesc'),iconEl=document.getElementById('mapSubjectIcon'),numEl=document.getElementById('mapSubjectNumber'),tabs=document.getElementById('mapLevelTabs'),topicList=document.getElementById('mapTopicList'),topicHeading=document.getElementById('mapTopicHeading'),roadmap=document.getElementById('mapOpenRoadmap');
+ const stageLabels=['BASIC · FOUNDATION','CORE · INTERMEDIATE','ADVANCED · DIAGNOSTICS','PROFESSIONAL · MASTERY'];
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function activate(i){active=i;const sub=subjects[i];if(!sub)return;const ico=sub.icon||iconFallback[i]||'🔬';nameEl.textContent=sub.name;descEl.textContent=sub.desc;iconEl.textContent=ico;numEl.textContent='WORLD '+String(i+1).padStart(2,'0')+' · '+sub.cat.toUpperCase();roadmap.href='mlt-global-quest-complete-subject-hub.html#'+sub.id;
+ document.querySelectorAll('.map-node').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===i));document.querySelectorAll('.map-index-chip').forEach(b=>b.classList.toggle('active',Number(b.dataset.index)===i));
+ tabs.innerHTML=stageLabels.map((x,j)=>'<button type="button" class="map-level-tab '+(j===level?'active':'')+'" data-level="'+j+'">'+['01 · Basic','02 · Core','03 · Advanced','04 · Pro'][j]+'</button>').join('');
+ const st=sub.stages?.[level];topicHeading.textContent=(st?.[0]||stageLabels[level])+' · TOPICS';const topics=st?.[1]||[];
+ topicList.innerHTML=topics.map((t,j)=>'<button class="map-topic" type="button" data-topic="'+j+'"><span>'+String(j+1).padStart(2,'0')+'</span>'+safe(t)+' ↗</button>').join('')||'<p class="map-desc">This stage outline is being expanded. Open the subject roadmap for available lessons.</p>';
+ tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{level=Number(b.dataset.level);activate(active)}));
+ topicList.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>jumpToSubject(sub.id,level,b.dataset.topic)));
+ }
+ function jumpToSubject(id,stageIndex,topicIndex){const sub=subjects.find(x=>x.id===id);if(!sub)return;const card=openDashboardTarget(id,true);if(card){const units=[...card.querySelectorAll('.stage')];const target=units[stageIndex]||card.querySelector('.subject-content');if(target){target.style.outline='2px solid #68e5e9';target.style.boxShadow='0 0 24px #68e5e933';setTimeout(()=>{target.style.outline='';target.style.boxShadow=''},2200);target.scrollIntoView({behavior:'smooth',block:'center'});}}}
+ subjects.forEach((sub,i)=>{const angle=(i/subjects.length)*Math.PI*2-Math.PI/2;const ring=i<9?0:i<18?1:2;const radius=[96,137,174][ring];const depth=[20,42,12][ring];const a=(angle*180/Math.PI)+'deg';const node=document.createElement('button');node.type='button';node.className='map-node';node.dataset.index=i;node.style.setProperty('--a',a);node.style.setProperty('--r',radius+'px');node.style.setProperty('--z',depth+'px');node.setAttribute('aria-label','Open '+sub.name);node.innerHTML=(sub.icon||iconFallback[i]||'🔬')+'<small>'+String(i+1).padStart(2,'0')+'</small>';node.addEventListener('click',()=>{level=0;activate(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});nodes.append(node);
+ const chip=document.createElement('button');chip.type='button';chip.className='map-index-chip';chip.dataset.index=i;chip.textContent=String(i+1).padStart(2,'0')+' · '+sub.name;chip.addEventListener('click',()=>{level=0;activate(i);document.getElementById('subjectMapDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});chips.append(chip);
+ });
+ searchBox.addEventListener('input',()=>{const q=searchBox.value.toLowerCase().trim();document.querySelectorAll('.map-index-chip').forEach((b,i)=>{b.hidden=!subjects[i].name.toLowerCase().includes(q)});document.querySelectorAll('.map-node').forEach((b,i)=>{b.hidden=!!q&&!subjects[i].name.toLowerCase().includes(q)});});
+ document.getElementById('mapExpandSubject').addEventListener('click',()=>jumpToSubject(subjects[active].id,level,0));
+ activate(0);
+})();
+target=document.getElementById(id);
  }
  if(!target) return false;
  target.open=true;
