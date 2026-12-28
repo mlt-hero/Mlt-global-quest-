@@ -173,6 +173,27 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 .map-step-buttons button{flex:1;min-width:82px;border:1px solid #3c627e;background:#122c43;color:#d9edf6;border-radius:8px;padding:8px 6px;font-size:9px;font-weight:850;cursor:pointer}
 .map-step-buttons button:disabled{opacity:.35;cursor:not-allowed}
 .map-topic.selected{border-color:#8af1ed;background:#174453;box-shadow:inset 3px 0 #7de8e7}
+
+/* SINGLE SOURCE OF TRUTH: one premium Learning Map on the home screen */
+#complete-learning-map .hero,#quest-universe,.learning-cockpit,#all-subjects,.map-subject-index,.scroll-cue,section:has(>.path){display:none!important}
+#complete-learning-map{margin:14px 0 28px;border-color:#5b8aa7;box-shadow:0 28px 85px #0009,0 0 45px #56dce51c}
+.learning-map-head{align-items:center;padding:5px 4px 12px}
+.learning-map-head h2{font-size:clamp(29px,4.4vw,46px);letter-spacing:-1.3px;background:linear-gradient(95deg,#efffff 0%,#8feef0 48%,#c6b6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.learning-map-head p{font-size:13px;line-height:1.8;max-width:760px}
+.map-live{box-shadow:0 0 22px #66e9c51c}
+.map-layout{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:16px;margin-top:14px}
+.map-universe{min-height:610px;border-color:#5a819e;box-shadow:inset 0 0 90px #56d8ed12,0 16px 45px #0005}
+.map-sphere{width:170px;height:170px;font-size:54px;box-shadow:inset -20px -18px 30px #020a1caa,0 0 70px #61e8f388}
+.map-node{width:46px;height:46px;margin:-23px;font-size:21px;box-shadow:0 0 19px #49d7e877,0 5px 20px #0007}
+.map-node small{top:48px;font-size:9px;padding:3px 8px;backdrop-filter:blur(8px)}
+.map-detail{min-height:610px;padding:21px;border-color:#557894;background:linear-gradient(155deg,#163750f2,#111d38f5 72%,#201c40f2);box-shadow:0 18px 48px #0006,inset 0 1px #ffffff12}
+.map-detail h3{font-size:23px}.map-desc{font-size:12px!important;line-height:1.7}
+.map-level-tab{padding:11px 5px;font-size:10px;min-height:42px}
+.map-topic-list{max-height:290px;gap:8px}.map-topic{padding:11px 12px;border-radius:11px;font-size:11px}
+.map-step-nav{margin-top:auto;padding-top:15px}.map-step-buttons button{min-height:39px;border-radius:10px}
+.map-detail-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.map-detail-actions a,.map-detail-actions button{min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:11px;padding:9px 12px}
+@media(max-width:800px){.map-layout{grid-template-columns:1fr}.map-universe{min-height:500px}.map-detail{min-height:0}}
+@media(max-width:520px){#complete-learning-map{margin:8px 0 18px}.learning-map-head h2{font-size:28px}.learning-map-head p{font-size:11px}.map-universe{min-height:435px}.map-sphere{width:112px;height:112px;font-size:39px}.map-node{width:39px;height:39px;margin:-19.5px;font-size:18px}.map-node small{top:41px;font-size:7px;padding:2px 5px}.map-detail{padding:14px}.map-detail-actions{grid-template-columns:1fr}.map-level-tabs{gap:4px}.map-level-tab{font-size:9px;padding:9px 2px}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="logo">MLT</div><div><strong>MLT GLOBAL QUEST</strong><small>Learn deeply. Think clinically. Grow professionally.</small></div></div><div class="top-pill">BMLT · MMLT · GLOBAL LEARNING</div></header>
@@ -200,19 +221,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 </section><div class="scroll-cue" aria-hidden="true">SCROLL TO ENTER THE QUEST <span>↓</span></div>
 
 
-<section class="universe" id="quest-universe" aria-label="Interactive medical laboratory universe">
- <div class="universe-head"><div><div class="section-kicker">BEYOND THE TEXTBOOK</div><h2>Step inside the <span>Medical Lab Universe</span></h2><p>Explore the science in motion. Rotate the 3D scene, switch learning worlds and discover what is waiting inside.</p></div><div class="universe-live"><i></i> INTERACTIVE 3D</div></div>
- <div class="universe-stage">
-  <div class="universe-canvas-wrap"><canvas id="universe-canvas" aria-label="Interactive 3D educational scene"></canvas><div class="universe-overlay"><span class="universe-kicker" id="universe-kicker">WORLD 01 · HEMATOLOGY</span><strong id="universe-title">The living world of blood</strong><small id="universe-description">Explore red cells, plasma and the microscopic architecture of blood.</small><a class="universe-explore" id="universe-explore" href="hematology-learning-center.html">EXPLORE THIS LEARNING WORLD <span>↗</span></a></div><div class="universe-hint">DRAG TO ROTATE · PINCH TO ZOOM</div></div>
-  <div class="universe-side"><div class="universe-side-label">CHOOSE YOUR WORLD</div>
-   <button class="world-choice active" data-world="blood"><span>🩸</span><span><b>Blood universe</b><small>RBC forms · plasma · platelets</small></span><em>01</em></button>
-   <button class="world-choice" data-world="dna"><span>🧬</span><span><b>Molecular world</b><small>DNA · genes · cell structures</small></span><em>02</em></button>
-   <button class="world-choice locked" data-world="lab" aria-label="Laboratory world locked, subscription preview"><span>🔬</span><span><b>Laboratory world</b><small>Microscope · instruments · discovery</small></span><em>🔒 ₹499</em></button>
-   <div class="universe-note"><b>Built to explore, not just to look at.</b><p>Each world will connect to detailed lessons, labelled diagrams, animations and practical laboratory concepts.</p></div>
-  </div>
- </div>
- <div class="universe-foot"><span>✦ 3D learning experience</span><span>✦ Touch-friendly controls</span><span>✦ Scientific models are illustrative</span></div>
-</section>
+
 <section class="learning-cockpit" aria-label="Learning dashboard">
  <div class="cockpit-heading"><div><div class="section-kicker">YOUR COMMAND CENTRE</div><h2>Your learning journey</h2><p>One clear next step. Build strong concepts, then connect them to real laboratory practice.</p></div><span class="live-chip"><i></i> READY TO LEARN</span></div>
  <div class="cockpit-grid">
@@ -346,43 +355,5 @@ window.addEventListener('hashchange',()=>openDashboardTarget(decodeURIComponent(
 if(location.hash){setTimeout(()=>openDashboardTarget(decodeURIComponent(location.hash.slice(1)),false),80);}
 
 </script>
-<script type="module">
-(()=>{const canvas=document.getElementById('universe-canvas');if(!canvas)return;
-const titles={blood:['WORLD 01 · HEMATOLOGY','The living world of blood','Explore red cells, plasma and the microscopic architecture of blood.'],dna:['WORLD 02 · MOLECULAR SCIENCE','The architecture of life','Explore a molecular-inspired DNA helix and cellular structures.'],lab:['WORLD 03 · LABORATORY SCIENCE','Where discovery happens','Explore a stylised microscope and the world of laboratory analysis.']};
-const destinations={blood:'hematology-learning-center.html',dna:'mlt-global-quest-complete-subject-hub.html#cell-genetics',lab:'#instrumentation'};
-const buttons=[...document.querySelectorAll('.world-choice')];let scene,renderer,camera,root,raf,resizeObserver;
-function fallback(){canvas.style.display='none';const wrap=canvas.parentElement;const msg=document.createElement('div');msg.className='universe-fallback';msg.textContent='3D view needs WebGL and a modern browser. The learning worlds remain available as visual previews.';msg.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:35px;color:#c5d9e8;font-size:13px;background:radial-gradient(circle,#1c5263,#09172b)';wrap.appendChild(msg)}
-function label(id){const t=titles[id];document.getElementById('universe-kicker').textContent=t[0];document.getElementById('universe-title').textContent=t[1];document.getElementById('universe-description').textContent=t[2];const link=document.getElementById('universe-explore');link.href=destinations[id];link.innerHTML=(id==='blood'?'EXPLORE HEMATOLOGY LESSONS':id==='dna'?'EXPLORE CELL BIOLOGY & GENETICS':'EXPLORE LAB INSTRUMENTATION')+' <span>↗</span>';buttons.forEach(b=>b.classList.toggle('active',b.dataset.world===id))}
-function build(T,id){root=new T.Group();scene.add(root);const mat=(color,metalness=.15,roughness=.35)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive:color,emissiveIntensity:.08});
-const add=(geo,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);root.add(o);return o};
-if(id==='blood'){
- const red=mat(0xe64d70,.22,.28),light=mat(0xff9aab,.1,.4),blue=mat(0x68d8f2),gold=mat(0xffd27b);
- for(let i=0;i<9;i++){const g=new T.Group();const profile=[[0.0,.05],[.28,.16],[.52,.30],[.72,.29],[.9,.18],[1,.04]];const points=profile.map(p=>new T.Vector2(p[1],p[0]-.5));const geo=new T.LatheGeometry(points,48);geo.scale(1,1,.28);const cell=new T.Mesh(geo,red);g.add(cell);const dimple=new T.Mesh(new T.SphereGeometry(.16,24,16),light);dimple.scale.set(1,.3,.65);dimple.position.z=.035;g.add(dimple);g.position.set(Math.sin(i*2.4)*1.9,Math.cos(i*1.7)*1.1,(i%3-1)*.8);g.rotation.set(i*.4,i*.6,i*.2);g.userData.phase=i;root.add(g)}
- for(let i=0;i<24;i++){const p=add(new T.SphereGeometry(.035,10,8),i%4===0?gold:blue,Math.sin(i*7.1)*2.7,Math.cos(i*3.4)*1.8,Math.sin(i*1.9)*1.5);p.userData.phase=i}
- }else if(id==='dna'){
- const a=mat(0x65e7ed,.35),b=mat(0xb99aff,.35),rung=mat(0xffd27b,.3);
- for(let i=0;i<42;i++){const t=i/41*Math.PI*5,y=(i/41-.5)*4.3,x=Math.cos(t)*.85,z=Math.sin(t)*.85;add(new T.SphereGeometry(.075,16,12),a,x,y,z);add(new T.SphereGeometry(.075,16,12),b,-x,y,-z);if(i%3===0){const mid=add(new T.CylinderGeometry(.025,.025,1.7,8),rung,0,y,0);mid.rotation.z=Math.PI/2;mid.rotation.y=t}}
- }else{
- const dark=mat(0x6d9bb7,.6,.28),silver=mat(0xc5d9e9,.75,.22),cyan=mat(0x62e7ec,.3,.25),lens=mat(0x3e9ac7,.55,.18);
- const base=add(new T.CylinderGeometry(1.25,1.4,.16,48),dark,0,-1.45,0,1.2,1,.75);
- const arm=add(new T.TorusGeometry(.85,.12,16,48,Math.PI*1.35),silver,-.45,-.2,0);arm.rotation.z=-.35;arm.scale.set(1,1.35,1);
- add(new T.CylinderGeometry(.12,.12,.9,24),silver,-.1,.55,0,1,1,1);
- const head=add(new T.CylinderGeometry(.2,.27,.7,24),cyan,-.1,1.1,0);head.rotation.z=-.35;
- const tube=add(new T.CylinderGeometry(.13,.13,.75,24),lens,-.48,1.35,0);tube.rotation.z=-.35;
- add(new T.CylinderGeometry(.55,.55,.12,32),silver,.15,-.85,0,1,1,.8);
- add(new T.SphereGeometry(.18,24,16),cyan,.15,-.68,0,1,.35,1);
- add(new T.CylinderGeometry(.18,.25,.3,24),dark,-.45,-1.05,0);
- }
-}
-async function start(){try{const T=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');scene=new T.Scene();scene.background=new T.Color(0x09172b);camera=new T.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0,7.5);renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=T.SRGBColorSpace;scene.add(new T.AmbientLight(0xffffff,1.6));const key=new T.PointLight(0x78eaf2,38,18);key.position.set(3,4,5);scene.add(key);const fill=new T.PointLight(0xa98aff,22,18);fill.position.set(-4,-2,3);scene.add(fill);const starGeo=new T.BufferGeometry(),arr=[];for(let i=0;i<450;i++)arr.push((Math.random()-.5)*13,(Math.random()-.5)*8,(Math.random()-.5)*7);starGeo.setAttribute('position',new T.Float32BufferAttribute(arr,3));scene.add(new T.Points(starGeo,new T.PointsMaterial({color:0x9acfe8,size:.018,transparent:true,opacity:.7})));
-let current='blood';build(T,current);
-function resize(){const w=canvas.clientWidth||320,h=canvas.clientHeight||300;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
-let down=false,px=0,py=0,rotX=0,rotY=0,zoom=7.5;canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotY+=(e.clientX-px)*.008;rotX+=(e.clientY-py)*.008;px=e.clientX;py=e.clientY});canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(4.8,Math.min(10,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:false});
-const lockModal=document.getElementById('quest-lock');const closeLock=()=>lockModal.classList.remove('open');document.getElementById('quest-lock-close').addEventListener('click',closeLock);lockModal.addEventListener('click',e=>{if(e.target===lockModal)closeLock()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLock()});
-buttons.forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.world;if(id==='lab'){closeLock();lockModal.classList.add('open');return}if(id===current)return;current=id;label(id);scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});build(T,id);rotX=0;rotY=0}));
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function animate(){raf=requestAnimationFrame(animate);if(!down&&!reduced)rotY+=.0025;root.rotation.x=rotX;root.rotation.y=rotY;root.children.forEach((o,i)=>{if(o.userData.phase!==undefined&&o.type==='Group')o.position.y+=Math.sin(Date.now()*.001+o.userData.phase)*.0008});renderer.render(scene,camera)}animate();
-}catch(e){fallback()}}
-buttons.forEach(b=>b.addEventListener('click',()=>label(b.dataset.world)));label('blood');start();
-})();
-</script>
+
 </body></html>
