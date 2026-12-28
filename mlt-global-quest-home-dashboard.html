@@ -85,7 +85,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
 .feature h3{font-size:17px}
 .feature p{font-size:12px;line-height:1.65}
 .feature a{font-size:12px}
-#all-subjects{scroll-margin-top:16px}
+#all-subjects{display:none!important;scroll-margin-top:16px}
 .subject-grid{gap:13px}
 .subject{backdrop-filter:blur(8px)}
 .path{gap:13px}
@@ -192,7 +192,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
    </div>
    <div class="map-detail-actions"><a class="primary-map" id="mapOpenRoadmap" href="mlt-global-quest-complete-subject-hub.html#hematology">OPEN COMPLETE SUBJECT ROADMAP ↗</a><button type="button" id="mapExpandSubject">Open on this page ↓</button></div>
   </section>
-<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#all-subjects').scrollIntoView({behavior:'smooth'})">Explore subjects ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section>
+<section class="hero"><div class="eyebrow">THE NEXT-GENERATION MEDICAL LABORATORY LEARNING UNIVERSE</div><h1>MASTER THE SCIENCE.<br><span>SHAPE THE FUTURE.</span></h1><p>Every cell has a story. Every test reveals a clue. Every discovery makes you stronger. Explore medical laboratory science from first principles to advanced diagnostics, practical understanding, quality systems and examination preparation.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#complete-learning-map').scrollIntoView({behavior:'smooth'})">Explore 27 subject worlds ↓</button><a class="btn" href="mlt-global-quest-complete-subject-hub.html">Open complete learning map ↗</a></div><div class="stats"><div class="stat"><b>27</b><small>Subject domains</small></div><div class="stat"><b>4 stages</b><small>Foundation → professional</small></div><div class="stat"><b>Interactive</b><small>Lessons + visual labs</small></div><div class="stat"><b>One journey</b><small>BMLT · MMLT · Exams</small></div></div></section>
 
  </div>
  <div class="map-subject-index"><div class="map-index-head"><b>QUICK SUBJECT NAVIGATION · ALL 27</b><input id="mapSubjectSearch" type="search" placeholder="Find any subject…"></div><div class="map-index-chips" id="mapSubjectChips"></div></div>
@@ -223,17 +223,6 @@ body{background:radial-gradient(ellipse at 8% 5%,#123e55 0,transparent 34%),radi
  <div class="cockpit-bottom"><span>✦ Learn step by step</span><span>✦ Connect theory with laboratory practice</span><span>✦ Progress from BMLT foundations to MMLT-level reasoning</span></div>
 </section>
 
-<section><div class="section-head"><div><div class="section-kicker">START HERE</div><h2>Core learning areas</h2><p>Begin with the major laboratory disciplines.</p></div></div><div class="featured">
-<article class="feature"><div class="symbol">🩸</div><h3>Hematology</h3><p>Blood cells, CBC, morphology, anemia and coagulation.</p><a href="#hematology">Explore Hematology ↓</a></article>
-<article class="feature"><div class="symbol">🧪</div><h3>Clinical Biochemistry</h3><p>Metabolism, enzymes, organ function and analytical methods.</p><a href="#biochemistry">Explore Biochemistry ↓</a></article>
-<article class="feature"><div class="symbol">🦠</div><h3>Medical Microbiology</h3><p>Microorganisms, culture, identification and susceptibility.</p><a href="#microbiology">Explore Microbiology ↓</a></article>
-<article class="feature"><div class="symbol">🔬</div><h3>Clinical Pathology</h3><p>Urine, stool, CSF and body-fluid analysis.</p><a href="#clinical-pathology">Explore Clinical Pathology ↓</a></article>
-<article class="feature"><div class="symbol">🅱️</div><h3>Blood Bank</h3><p>Immunohematology, compatibility and transfusion safety.</p><a href="#blood-bank">Explore Blood Bank ↓</a></article>
-<article class="feature"><div class="symbol">🧻</div><h3>Histopathology & Cytology</h3><p>Tissue processing, staining and cellular examination.</p><a href="#histopathology">Explore Histopathology ↓</a></article>
-<article class="feature"><div class="symbol">🦴</div><h3>Human Anatomy</h3><p>Organs, systems, body regions and structural relationships.</p><a href="#anatomy">Explore Anatomy ↓</a></article>
-<article class="feature"><div class="symbol">❤️</div><h3>Human Physiology</h3><p>How body systems function and maintain homeostasis.</p><a href="#physiology">Explore Physiology ↓</a></article>
-<article class="feature"><div class="symbol">🔭</div><h3>Histology</h3><p>Normal tissues, cells, microscopic structure and identification.</p><a href="#histology">Explore Histology ↓</a></article>
-</div></section>
 <section id="all-subjects"><div class="section-head"><div><div class="section-kicker">THE SUBJECT LIBRARY</div><h2>All 27 subject domains</h2><p>Tap any subject to open its subtopics and learning stages.</p></div></div>
 <div class="controls"><input id="search" type="search" placeholder="Search subject or subtopic…"><select id="level"><option value="all">All learning levels</option><option value="core">Core laboratory</option><option value="diagnostics">Diagnostics</option><option value="systems">Lab systems</option><option value="career">Research & career</option></select></div>
 <div class="filters"><button class="filter active" data-filter="all">All subjects</button><button class="filter" data-filter="core">Core lab</button><button class="filter" data-filter="diagnostics">Diagnostics</button><button class="filter" data-filter="systems">Lab systems</button><button class="filter" data-filter="career">Research & career</button></div>
