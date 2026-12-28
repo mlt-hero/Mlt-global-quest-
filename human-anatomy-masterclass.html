@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>Human Anatomy Masterclass | MLT Global Quest</title>
+<style>
+:root{--bg:#071326;--panel:#10233d;--panel2:#153252;--ink:#edf6ff;--muted:#b4c6dc;--cyan:#54d9ee;--violet:#b59aff;--gold:#ffd477;--green:#65e0b4;--line:#2a4968}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3b63 0,transparent 35%),linear-gradient(145deg,#061224,#0b1a31 60%,#111d39);color:var(--ink);font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:42px 18px 32px;text-align:center;background:linear-gradient(120deg,#123b5eaa,#3b286e88);border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;margin:12px 0}header p{max-width:780px;margin:12px auto;color:#d4e5f7}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #4c7595;background:#102d4b;padding:5px 11px;border-radius:99px;font-size:.8rem}
+.layout{max-width:1200px;margin:auto;padding:20px 14px 60px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:#0d2038eF;border:1px solid var(--line);border-radius:17px;padding:14px}
+nav strong{display:block;color:var(--cyan);margin:2px 8px 8px}nav a{display:block;color:#d8e8fa;text-decoration:none;padding:8px 10px;border-radius:9px;font-size:.91rem}nav a:hover,nav a:focus{background:#1a3d5c;outline:1px solid #4b8bb2}
+main{min-width:0}.section,.panel{background:linear-gradient(145deg,#132b49,#0c1e35);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 12px 30px #0003}
+h2{color:#91eafa;margin:0 0 12px;font-size:1.5rem}h3{color:#e5f8ff;margin:8px 0}p{margin:8px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.card{background:#0c2038;border:1px solid #2c4b69;border-radius:14px;padding:15px}.card p{color:var(--muted);font-size:.94rem}
+.callout{border-left:4px solid var(--gold);background:#42371955;padding:12px 14px;border-radius:9px;margin:14px 0}.hinglish{border-left-color:var(--green);background:#123d3855}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}th,td{border:1px solid #365574;padding:10px;text-align:left;vertical-align:top}th{background:#1a4265;color:#d6f8ff}td{background:#0c1d33}
+.diagram{background:#08192d;border:1px solid #315271;border-radius:15px;padding:14px;margin:14px 0;text-align:center;overflow:hidden}.diagram svg{max-width:100%;height:auto}
+.body-stage{min-height:310px;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:hidden}.torso{position:relative;width:180px;height:270px;transform-style:preserve-3d;animation:turn 12s linear infinite}.torso:hover{animation-play-state:paused}
+.head{position:absolute;top:0;left:65px;width:50px;height:57px;border-radius:45% 45% 42% 42%;background:linear-gradient(120deg,#f2c5a7,#9c6d60);box-shadow:inset -9px -4px 10px #553c4b55;transform:translateZ(12px)}
+.neck{position:absolute;top:49px;left:79px;width:23px;height:30px;background:#c48f7d}
+.trunk{position:absolute;top:70px;left:33px;width:112px;height:145px;border-radius:38px 38px 28px 28px;background:linear-gradient(100deg,#d98d8a,#f0b8a0 45%,#9b626f);clip-path:polygon(20% 0,80% 0,100% 18%,84% 100%,16% 100%,0 18%);box-shadow:inset -15px -5px 18px #432c4a66;transform:translateZ(8px)}
+.arm{position:absolute;top:83px;width:25px;height:126px;border-radius:18px;background:linear-gradient(90deg,#9f6b72,#e6ad95);transform-origin:top}.arm.left{left:15px;transform:rotate(12deg)}.arm.right{right:15px;transform:rotate(-12deg)}
+.leg{position:absolute;top:198px;width:43px;height:72px;border-radius:12px 12px 18px 18px;background:linear-gradient(90deg,#8e6170,#dba08e)}.leg.left{left:48px}.leg.right{right:48px}
+.organ{position:absolute;z-index:3;filter:drop-shadow(0 3px 4px #0008)}.heart{top:107px;left:82px;color:#ff647d;font-size:26px}.lungs{top:105px;left:48px;color:#8ad7f4;font-size:31px}.liver{top:145px;left:53px;color:#d89c55;font-size:22px}.stomach{top:151px;left:99px;color:#e8b66e;font-size:22px}
+@keyframes turn{0%,100%{transform:rotateY(-14deg) rotateX(2deg)}50%{transform:rotateY(14deg) rotateX(-2deg)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.step{padding:12px;background:#163656;border:1px solid #3b6688;border-radius:12px;text-align:center;font-weight:700}.step small{display:block;color:#bdd3e8;font-weight:400}
+button{border:1px solid #47799a;background:#153a5c;color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit}button:hover{background:#205078}.quiz button{display:block;width:100%;text-align:left;margin:8px 0}.feedback{min-height:26px;color:var(--green);font-weight:700}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.torso{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="kicker">MLT Global Quest · Core Sciences</div><h1>🦴 Human Anatomy Masterclass</h1>
+<p><strong>Module 1 · Body Organisation, Anatomical Language & Organ-System Map</strong><br>Build a reliable mental map of the human body before moving into region-wise and system-wise anatomy.</p>
+<div class="pills"><span class="pill">Beginner → Advanced pathway</span><span class="pill">Theory + Visual learning</span><span class="pill">80% English · 20% Hinglish</span><span class="pill">MLT correlations</span></div></header>
+<div class="layout">
+<nav aria-label="Lesson navigation"><strong>📚 LESSON NAVIGATION</strong>
+<a href="#outcomes">Learning outcomes</a><a href="#organisation">Levels of organisation</a><a href="#position">Anatomical position</a><a href="#directions">Directional terms</a><a href="#planes">Planes & sections</a><a href="#regions">Body regions</a><a href="#cavities">Body cavities</a><a href="#systems">Organ systems</a><a href="#visual">3D body map</a><a href="#mlt">MLT connections</a><a href="#revision">Quick revision</a><a href="#quiz">Knowledge check</a><a href="#roadmap">Next modules</a></nav>
+<main>
+<section class="section" id="outcomes"><h2>1. Learning outcomes</h2><div class="grid">
+<div class="card"><h3>🧭 Use anatomical language</h3><p>Describe location and relationships using standard directional terms rather than vague everyday wording.</p></div>
+<div class="card"><h3>🧩 Explain body organisation</h3><p>Connect cells, tissues, organs, organ systems and the whole organism.</p></div>
+<div class="card"><h3>✂️ Understand planes</h3><p>Recognise sagittal, frontal and transverse sections in diagrams and imaging orientation.</p></div>
+<div class="card"><h3>🧪 Link anatomy to MLT</h3><p>Relate organ structure and body regions to specimen collection and diagnostic testing.</p></div></div>
+<div class="callout hinglish"><strong>Hinglish concept:</strong> Anatomy ka main focus “body ki structure kaisi hai aur organs ek-doosre ke relative kahan hain?” par hota hai. Physiology next step mein batayegi ki ye structures kaam kaise karte hain.</div></section>
+
+<section class="section" id="organisation"><h2>2. Levels of structural organisation</h2><p>The human body is organised in a hierarchy. Each level builds on the previous one, and specialised structures work together to maintain life.</p>
+<div class="steps"><div class="step">Chemical level<small>Atoms & molecules</small></div><div class="step">Cellular level<small>Smallest living units</small></div><div class="step">Tissue level<small>Similar cells + matrix</small></div><div class="step">Organ level<small>Multiple tissue types</small></div><div class="step">System level<small>Organs working together</small></div><div class="step">Organism<small>Complete human body</small></div></div>
+<div class="callout hinglish"><strong>Easy example:</strong> Cardiac muscle cells milkar cardiac muscle tissue banate hain; different tissues milkar heart banate hain; heart circulatory system ka part hai. Matlab small level se whole body tak connection samjho.</div>
+<table><thead><tr><th>Level</th><th>Definition</th><th>Example</th></tr></thead><tbody><tr><td>Chemical</td><td>Atoms and molecules that form body materials</td><td>Water, glucose, proteins, DNA</td></tr><tr><td>Cellular</td><td>Cells are the basic structural and functional units</td><td>Neuron, erythrocyte, hepatocyte</td></tr><tr><td>Tissue</td><td>Groups of cells and extracellular material with shared functions</td><td>Epithelial, connective, muscle, nervous tissue</td></tr><tr><td>Organ</td><td>Structure made of two or more tissue types performing specific functions</td><td>Heart, kidney, liver</td></tr><tr><td>Organ system</td><td>Related organs working together</td><td>Urinary or respiratory system</td></tr><tr><td>Organism</td><td>All systems integrated as one living individual</td><td>Human being</td></tr></tbody></table></section>
+
+<section class="section" id="position"><h2>3. Standard anatomical position</h2><p>Directional terms are based on a standard reference position: the body stands upright, head and eyes facing forward, upper limbs at the sides, palms facing forward, and feet directed forward.</p>
+<div class="diagram"><svg viewBox="0 0 560 260" role="img" aria-label="Simplified front-view anatomical position diagram"><circle cx="280" cy="38" r="23" fill="#d9a58d"/><path d="M245 68 Q280 56 315 68 L330 150 L305 158 L300 112 L300 205 L260 205 L260 112 L255 158 L230 150Z" fill="#69b9d7" stroke="#d7f3ff" stroke-width="2"/><path d="M238 78 L195 165 M322 78 L365 165 M265 202 L245 250 M295 202 L315 250" stroke="#d9a58d" stroke-width="16" stroke-linecap="round"/><path d="M180 165 L195 165 M365 165 L380 165" stroke="#d9a58d" stroke-width="12" stroke-linecap="round"/><g fill="#dff8ff" font-size="15" font-weight="700"><text x="18" y="35">Front view</text><text x="18" y="58" fill="#9dbbd5" font-size="12">Palms face forward</text><text x="390" y="90">Upright</text><text x="390" y="112" fill="#9dbbd5" font-size="12">Eyes forward</text><text x="390" y="145">Arms at sides</text></g><path d="M380 95 L325 95 M380 145 L355 145" stroke="#54d9ee" stroke-width="2" stroke-dasharray="4 4"/></svg><p class="muted">Reference posture used consistently in anatomy, clinical communication and imaging orientation.</p></div>
+<div class="callout hinglish">Right aur left hamesha patient/subject ke perspective se define hote hain, viewer ke perspective se nahi. Diagram dekhte waqt ye common confusion yaad rakhna.</div></section>
+
+<section class="section" id="directions"><h2>4. Anatomical directional terms</h2><p>These paired terms describe where one structure lies in relation to another.</p>
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Superior / Inferior</td><td>Toward the head / toward the feet</td><td>The chest is superior to the abdomen.</td></tr>
+<tr><td>Anterior / Posterior</td><td>Toward the front / toward the back</td><td>The sternum is anterior to the heart.</td></tr>
+<tr><td>Medial / Lateral</td><td>Toward the midline / away from the midline</td><td>The nose is medial to the eyes.</td></tr>
+<tr><td>Proximal / Distal</td><td>Nearer to / farther from the trunk or point of origin</td><td>The elbow is proximal to the wrist.</td></tr>
+<tr><td>Superficial / Deep</td><td>Near the body surface / farther inside</td><td>Skin is superficial to skeletal muscle.</td></tr>
+<tr><td>Ipsilateral / Contralateral</td><td>Same side / opposite side</td><td>Right arm and right leg are ipsilateral.</td></tr>
+</tbody></table><div class="callout hinglish">Shortcut: “Medial” = midline ke paas; “lateral” = side ki taraf. “Proximal” aur “distal” limbs par distance samjhane ke liye useful hain.</div></section>
+
+<section class="section" id="planes"><h2>5. Anatomical planes and sections</h2><p>Imaginary planes divide the body to describe internal structures and interpret cross-sectional images.</p>
+<div class="grid">
+<div class="card"><h3>Sagittal plane</h3><p>Divides the body into right and left portions. A midsagittal plane creates equal right and left halves.</p><svg viewBox="0 0 180 110" aria-label="Sagittal plane diagram"><ellipse cx="88" cy="55" rx="34" ry="48" fill="#d4a18b"/><path d="M88 7 L88 103" stroke="#54d9ee" stroke-width="5" opacity=".9"/><text x="7" y="105" fill="#cdefff" font-size="10">Right | Left</text></svg></div>
+<div class="card"><h3>Frontal (coronal) plane</h3><p>Divides the body into anterior and posterior portions.</p><svg viewBox="0 0 180 110" aria-label="Frontal plane diagram"><ellipse cx="88" cy="55" rx="34" ry="48" fill="#d4a18b"/><path d="M54 55 L122 55" stroke="#b59aff" stroke-width="7"/><text x="8" y="105" fill="#cdefff" font-size="10">Front | Back</text></svg></div>
+<div class="card"><h3>Transverse (horizontal) plane</h3><p>Divides the body into superior and inferior portions.</p><svg viewBox="0 0 180 110" aria-label="Transverse plane diagram"><ellipse cx="88" cy="55" rx="34" ry="48" fill="#d4a18b"/><path d="M55 55 L121 55" stroke="#ffd477" stroke-width="7"/><text x="8" y="105" fill="#cdefff" font-size="10">Upper | Lower</text></svg></div></div>
+<div class="callout hinglish">CT aur MRI images mein transverse/cross-sectional views common hote hain. Plane identify karne se image orientation aur organ location samajhna easier hota hai.</div></section>
+
+<section class="section" id="regions"><h2>6. Body regions and surface anatomy</h2><p>Regional anatomy studies the body by named areas. Surface landmarks help clinicians communicate location and plan examination or specimen collection.</p>
+<div class="grid"><div class="card"><h3>Axial region</h3><p>Head, neck and trunk. Includes thoracic, abdominal and pelvic regions.</p></div><div class="card"><h3>Appendicular region</h3><p>Upper and lower limbs, including their girdles and joints.</p></div><div class="card"><h3>Abdominal quadrants</h3><p>Right upper, left upper, right lower and left lower quadrants are used to describe abdominal locations.</p></div><div class="card"><h3>Clinical landmarks</h3><p>Surface veins, bony points and anatomical regions support examination and safe clinical communication.</p></div></div>
+<p class="muted">Regional terminology is more detailed in later lessons: back, thorax, abdomen, pelvis, perineum, upper limb, lower limb, head and neck.</p></section>
+
+<section class="section" id="cavities"><h2>7. Major body cavities and protective membranes</h2><p>Body cavities are internal spaces that contain and protect organs. The dorsal cavity contains the central nervous system; the ventral cavity contains many thoracic and abdominopelvic organs.</p>
+<div class="diagram"><svg viewBox="0 0 650 300" role="img" aria-label="Simplified body cavity map"><circle cx="325" cy="35" r="22" fill="#d9a58d"/><path d="M285 64 Q325 48 365 64 L380 155 L360 160 L355 270 L295 270 L290 160 L270 155Z" fill="#c58c80" opacity=".7" stroke="#f1d0c4" stroke-width="2"/><rect x="307" y="72" width="36" height="50" rx="15" fill="#b59aff"/><rect x="292" y="128" width="66" height="58" rx="18" fill="#54d9ee"/><rect x="292" y="190" width="66" height="53" rx="16" fill="#ffd477"/><g fill="#edf6ff" font-size="14"><text x="405" y="95">Cranial cavity</text><text x="405" y="150">Thoracic cavity</text><text x="405" y="213">Abdominal cavity</text><text x="405" y="250">Pelvic cavity</text></g><g stroke="#9dc7e4" stroke-width="1.5"><path d="M345 92 L395 92 M358 150 L395 150 M358 210 L395 210 M358 238 L395 238"/></g></svg><p class="muted">Schematic overview only; not to scale. The vertebral canal lies posteriorly within the vertebral column.</p></div>
+<table><thead><tr><th>Cavity</th><th>Major contents</th><th>Membrane / lining concept</th></tr></thead><tbody><tr><td>Cranial</td><td>Brain</td><td>Meninges surround the brain and spinal cord.</td></tr><tr><td>Vertebral (spinal)</td><td>Spinal cord</td><td>Meninges and cerebrospinal fluid provide protection.</td></tr><tr><td>Thoracic</td><td>Lungs, heart and mediastinal structures</td><td>Pleura surrounds lungs; pericardium surrounds heart.</td></tr><tr><td>Abdominal</td><td>Many digestive organs, spleen and kidneys (retroperitoneal)</td><td>Peritoneum lines much of the abdominopelvic cavity and covers many organs.</td></tr><tr><td>Pelvic</td><td>Urinary bladder, reproductive organs and rectum</td><td>Continuous with the abdominopelvic cavity.</td></tr></tbody></table>
+<div class="callout hinglish">Thoracic cavity chest ke andar hoti hai; abdominal cavity mein digestive organs ka major part hota hai; pelvic cavity lower trunk mein hoti hai. Organ location ko cavity + region dono se describe kar sakte hain.</div></section>
+
+<section class="section" id="systems"><h2>8. Major organ systems: structural map</h2><div class="grid">
+<div class="card"><h3>🦴 Skeletal</h3><p>Bones, cartilage, joints and ligaments. Support, protection and movement framework; marrow is important for blood-cell formation.</p></div>
+<div class="card"><h3>💪 Muscular</h3><p>Skeletal muscles and associated structures produce movement and help maintain posture.</p></div>
+<div class="card"><h3>❤️ Cardiovascular</h3><p>Heart and blood vessels form the transport network for blood, gases, nutrients and waste products.</p></div>
+<div class="card"><h3>🫁 Respiratory</h3><p>Airways and lungs conduct air and provide the surface for gas exchange.</p></div>
+<div class="card"><h3>🍽️ Digestive</h3><p>Gastrointestinal tract and accessory organs process food, absorb nutrients and support metabolism.</p></div>
+<div class="card"><h3>🧬 Urinary</h3><p>Kidneys, ureters, bladder and urethra form the urinary tract; kidneys regulate fluid balance and produce urine.</p></div>
+<div class="card"><h3>🧠 Nervous</h3><p>Brain, spinal cord, peripheral nerves and sensory structures coordinate rapid communication.</p></div>
+<div class="card"><h3>⚗️ Endocrine</h3><p>Hormone-producing glands and tissues regulate growth, metabolism, reproduction and homeostasis.</p></div>
+<div class="card"><h3>🛡️ Lymphatic / immune</h3><p>Lymphatic vessels, nodes, spleen, thymus and immune cells support fluid return and defence.</p></div>
+<div class="card"><h3>🧴 Integumentary</h3><p>Skin, hair, nails and glands form the external protective barrier.</p></div>
+<div class="card"><h3>👶 Reproductive</h3><p>Organs and associated structures support gamete production and reproduction.</p></div>
+<div class="card"><h3>🩸 Hematopoietic</h3><p>Bone marrow and lymphoid tissues support blood-cell production and immune-cell development.</p></div>
+</div><div class="callout hinglish">Body systems alag-alag chapters hain, lekin actual body mein ye connected network ki tarah kaam karte hain. Example: kidney anatomy ko samajhne ke baad renal physiology aur renal biochemistry tests connect karna easy hota hai.</div></section>
+
+<section class="section" id="visual"><h2>9. Interactive 3D-style body map</h2><p>Hover/tap the model area to pause its gentle rotation. This is a learning illustration, not a diagnostic or anatomically precise 3D model.</p>
+<div class="diagram body-stage" id="bodyStage" tabindex="0" aria-label="Rotating simplified human body illustration"><div class="torso"><div class="head"></div><div class="neck"></div><div class="trunk"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><span class="organ heart">♥</span><span class="organ lungs">◖◗</span><span class="organ liver">◆</span><span class="organ stomach">◉</span></div></div>
+<div class="grid"><div class="card"><h3>Heart</h3><p>Located in the mediastinum within the thoracic cavity, between the lungs.</p></div><div class="card"><h3>Lungs</h3><p>Occupy right and left pleural cavities within the thorax.</p></div><div class="card"><h3>Liver</h3><p>Located mainly in the right upper abdominal region.</p></div><div class="card"><h3>Stomach</h3><p>Located mainly in the upper left abdominal region.</p></div></div></section>
+
+<section class="section" id="mlt"><h2>10. Why anatomy matters in Medical Laboratory Technology</h2><div class="grid">
+<div class="card"><h3>Specimen collection</h3><p>Knowledge of veins, skin layers and anatomical landmarks supports correct communication and supervised collection practice.</p></div>
+<div class="card"><h3>Hematology</h3><p>Bone marrow, spleen, lymph nodes and blood vessels provide structural context for blood-cell production and distribution.</p></div>
+<div class="card"><h3>Clinical biochemistry</h3><p>Understanding liver, kidney, pancreas and endocrine organs helps connect organ structure with laboratory investigations.</p></div>
+<div class="card"><h3>Histopathology</h3><p>Organ location and tissue architecture help orient biopsies and understand which tissue is represented in a specimen.</p></div></div>
+<div class="callout hinglish">MLT mein anatomy ratne ke liye nahi, lab results ko body ke actual organs aur tissues se connect karne ke liye padhi jaati hai.</div></section>
+
+<section class="section" id="revision"><h2>11. Quick revision table</h2><table><thead><tr><th>Prompt</th><th>Remember</th></tr></thead><tbody><tr><td>Structure and form?</td><td>Anatomy</td></tr><tr><td>Function and mechanism?</td><td>Physiology</td></tr><tr><td>Midline toward?</td><td>Medial</td></tr><tr><td>Farther from trunk?</td><td>Distal</td></tr><tr><td>Front/back division?</td><td>Frontal (coronal) plane</td></tr><tr><td>Right/left division?</td><td>Sagittal plane</td></tr><tr><td>Upper/lower division?</td><td>Transverse plane</td></tr><tr><td>Lungs are in?</td><td>Thoracic cavity, pleural cavities</td></tr></tbody></table></section>
+
+<section class="section quiz" id="quiz"><h2>12. Knowledge check · MCQ</h2><p><strong>Question:</strong> Which anatomical plane divides the body into anterior and posterior portions?</p><button onclick="checkAnswer(false)">A. Sagittal plane</button><button onclick="checkAnswer(true)">B. Frontal (coronal) plane</button><button onclick="checkAnswer(false)">C. Transverse plane</button><button onclick="checkAnswer(false)">D. Oblique plane</button><div class="feedback" id="feedback" aria-live="polite"></div></section>
+
+<section class="section" id="roadmap"><h2>13. Human Anatomy learning roadmap</h2><p>This first module establishes the common language and body map. The subject continues through dedicated lessons so each region and organ system receives proper depth.</p><div class="grid">
+<div class="card"><h3>Module 2 · Skeletal system</h3><p>Bone classification, axial and appendicular skeleton, joints, landmarks and bone marrow.</p></div>
+<div class="card"><h3>Module 3 · Muscular system</h3><p>Muscle types, major groups, attachments, actions and regional relationships.</p></div>
+<div class="card"><h3>Module 4 · Thorax</h3><p>Thoracic wall, pleura, lungs, mediastinum, heart and great vessels.</p></div>
+<div class="card"><h3>Module 5 · Abdomen & pelvis</h3><p>Peritoneum, digestive organs, urinary structures and pelvic anatomy.</p></div>
+<div class="card"><h3>Module 6 · Head, neck & neuroanatomy</h3><p>Brain, spinal cord, cranial structures, vessels, glands and special senses.</p></div>
+<div class="card"><h3>Module 7 · Lymphatic & surface anatomy</h3><p>Lymphoid organs, drainage pathways, surface landmarks and imaging orientation.</p></div></div>
+<div class="callout">Progression rule: complete the foundational language first, then study each region with structure → relationships → blood/lymph supply → clinical relevance → MLT correlation.</div>
+</section>
+<footer>MLT Global Quest · Human Anatomy Masterclass · Educational resource. Use current institutional protocols and supervised instruction for clinical procedures.</footer>
+</main></div>
+<script>
+function checkAnswer(correct){const box=document.getElementById('feedback');box.textContent=correct?'Correct! The frontal (coronal) plane separates anterior and posterior portions.':'Try again. Think of the plane that separates the front from the back of the body.';}
+const stage=document.getElementById('bodyStage');stage.addEventListener('pointerenter',()=>stage.querySelector('.torso').style.animationPlayState='paused');stage.addEventListener('pointerleave',()=>stage.querySelector('.torso').style.animationPlayState='running');stage.addEventListener('focusin',()=>stage.querySelector('.torso').style.animationPlayState='paused');stage.addEventListener('focusout',()=>stage.querySelector('.torso').style.animationPlayState='running');
+</script>
+</body></html>
